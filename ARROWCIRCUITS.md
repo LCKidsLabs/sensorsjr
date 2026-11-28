@@ -1,10 +1,18 @@
-# Arrow Sensors (Arrow Circuits build of the Scratch editor)
+# Arrow Sensors Junior (Arrow Circuits build of the Scratch editor)
 
 This is the `arrowcircuits` branch (the default branch) of the LCKidsLabs fork of the Scratch editor (https://github.com/LCKidsLabs/sensors), a rebranded fork of scratchfoundation/scratch-editor. It is based on upstream tag `v15.3.0`, commit `ba0da34a331ddf4dc0d2d713b8e0d8ec0486746e`.
 
-It is served as static files at https://sensors.arrowcircuits.com and is part of Arrow Circuits (portal repo `LCKidsLabs/arrowcircuits.com`). The commit that is deployed is always pushed to this public fork first.
+It is served as static files at https://sensorsjr.arrowcircuits.com and is part of Arrow Circuits (portal repo `LCKidsLabs/arrowcircuits.com`). The commit that is deployed is always pushed to this public fork first.
 
-Status: built and deployed 2026-11-28 (live commit `0eeb530`). Owner live test pending.
+Status: built and deployed 2026-11-28 (live commit `0eeb530`). Owner live test pending. The rename below is committed but not yet deployed; the new host needs the owner's subdomain and DNS setup first.
+
+## Rename (2026-11-28)
+
+- This build was "Arrow Sensors" at sensors.arrowcircuits.com. It is now "Arrow Sensors Junior" at sensorsjr.arrowcircuits.com.
+- The BIPES build (`LCKidsLabs/BIPES`) took the name "Arrow Sensors" and the sensors host. User messages here that name that other editor (board busy, the setup page) now say Arrow Sensors.
+- Kept on purpose: the repo and branch names, the packages `arc-sensors-app` and `arc-library`, the extension id `arcSensors`, the folder `arc_sensors`, all message ids, and file names such as `arc-sensors-logo.svg`.
+- The block category stays "Sensors" (it never said "Arrow Sensors"). The About credit line is unchanged.
+- The menu-bar wordmark text now reads Arrow Sensors Junior (viewBox widened from 1700 to 2240, icon art unchanged). This is provisional and easy to revert.
 
 ## License and trademarks
 
@@ -16,7 +24,7 @@ Status: built and deployed 2026-11-28 (live commit `0eeb530`). Owner live test p
 ## What changed from upstream, and why
 
 - App shell, workspace `packages/arc-sensors-app`: loads the standalone GUI dist (`@scratch/scratch-gui/standalone`) by script tag with `createStandaloneRoot`; our own storage (`arc-storage.js`, with a portal asset store for saved projects, library media at `library/<assetId>.<ext>`); a plain DOM About dialog (credit line, AGPL notice, Source code link, deployed commit); `web.config` for IIS 10; the no-phone-home scan (`scripts/check-no-phone-home.js`, run at the end of its build, fails the build on a hit); jest tests. Its build is added to the root `npm run build`.
-- Rebrand: logo (`arc-sensors-logo.svg`), page title, favicon, `rebrandMessages` (`src/lib/arc-rebrand.js`) applied over the scratch-l10n editor messages, English strings that said Scratch now say Arrow Sensors.
+- Rebrand: logo (`arc-sensors-logo.svg`), page title, favicon, `rebrandMessages` (`src/lib/arc-rebrand.js`) applied over the scratch-l10n editor messages, English strings that said Scratch now say Arrow Sensors Junior.
 - No phone-home: analytics are a no-op and GTM stays unset; the Wistia player is gone; the text2speech, translate, microbit, gdxfor, ev3, boost and wedo2 extensions are removed (music, pen, videoSensing, faceSensing and makeymakey are kept); every `scratch.mit.edu` literal reachable from the bundle is neutralized, including the scratch-parser schema `$id`, which is rewritten in the app's copy step; the micro:bit hex is not shipped.
 - Libraries: the sprite, costume, backdrop and sound indexes are swapped for `packages/arc-library/index/*.json` through a `NormalModuleReplacementPlugin`; the places that pick the first library item are guarded against an empty library. `packages/arc-library` holds the mascots (under `MASCOTS.md`, outside the AGPL), original art and synthesized sounds (under this repo's AGPL), and the manifests `manifest/*.json`. `scripts/build-library.js` generates `index/*.json` and `LICENSES.md` (both committed) and `build/library/<md5>.<ext>` (not committed), and refuses any upstream library md5. Root `npm run library` runs it, and root `npm run build` runs it first. Counts: 44 sprites, 104 costumes, 20 backdrops, 44 sounds, 168 files, about 2.1 MB. The Traffic Light sprite (electronics, after LED; costumes `traffic-light-off`, `-red`, `-yellow`, `-green`) is original art for the `trafficLight` deck. The app's `copy-library.js` copies the files to `/library/<md5>.<ext>` and fails on an upstream md5.
 - Library tags: the tag tabs are sprites (mascots, electronics, space, shapes, fantasy), backdrops (space, indoors, outdoors, patterns, fantasy) and sounds (effects, space, notes, wacky).
@@ -31,7 +39,7 @@ Status: built and deployed 2026-11-28 (live commit `0eeb530`). Owner live test p
   - Board detection: `os.uname().machine` picks a profile: `pico`, `picow`, `pico2`, `pico2w`, `generic` or `sim`. ESP32 and other MicroPython boards use `generic`.
   - 12 opcodes: `connect`, `whenConnected`, `temperature`, `analogRead`, `digitalRead`, `buttonPressed`, `whenPin`, `setPin`, `setLed`, `setPwm`, `distance`, `dht`, with their menus (temperature unit, analog pin and scale, digital pin, level, on/off, DHT type and value).
   - The hats poll at about 20 Hz, and only while a script uses them. Readings are cached within one frame. DHT readings are cached for 2 s. When no board is connected, reporters give 0 or false and commands do nothing.
-  - Board control in the menu bar: "Board: not connected", "connecting…", the board name, or "simulated". Its menu has Connect a board, Use the simulated board, Disconnect and How to set up a board. It shows an error message when a connection fails, including "only one page can use a board at a time" when BIPES or another tab has the port, no Web Serial (Firefox, Safari) and no MicroPython.
+  - Board control in the menu bar: "Board: not connected", "connecting…", the board name, or "simulated". Its menu has Connect a board, Use the simulated board, Disconnect and How to set up a board. It shows an error message when a connection fails, including "only one page can use a board at a time" when Arrow Sensors or another tab has the port, no Web Serial (Firefox, Safari) and no MicroPython.
   - Simulated board panel under the stage. `?board=sim` starts the editor with the simulated board. The Distance slider is logarithmic (2 to 400 cm, left half 2 to 28 cm, position 0 to 2500, every whole cm reachable) so projects can hit thresholds like 5 and 10 cm. Every pin in Outputs has a lamp lit while the pin is on. Writing a pin never changes the simulated inputs (writing GP14 leaves Switch GP14 alone).
   - Strings are in `packages/scratch-gui/src/lib/arc-l10n/sensors.json` (en, es, fr, ru).
 - Portal integration (Phase 5), in `packages/arc-sensors-app/src/portal/`:
@@ -53,7 +61,7 @@ Every upstream file that is modified or deleted, with the reason. Paths are rela
 | `.gitignore` | Ignore `packages/arc-sensors-app/build/` and `packages/arc-library/build/`. |
 | `package.json` | Add the `packages/arc-sensors-app` workspace so the root build builds it; `build` runs `build-library.js` first; new `library` and `screenshots` scripts. |
 | `package-lock.json` | Lock entries for the new workspace. |
-| `packages/scratch-gui/src/components/alerts/alert.jsx` | "Scratch" to "Arrow Sensors" in the English message. |
+| `packages/scratch-gui/src/components/alerts/alert.jsx` | "Scratch" to "Arrow Sensors Junior" in the English message. |
 | `packages/scratch-gui/src/components/browser-modal/browser-modal.jsx` | Product name; FAQ link now points at arrowcircuits.com. |
 | `packages/scratch-gui/src/components/cards/cards.jsx` | Wistia video player removed; `VideoStep` is a stub that renders nothing; unused propTypes removed. |
 | `packages/scratch-gui/src/components/coming-soon/coming-soon.jsx` | Cat PNG imports replaced by a transparent pixel. |
@@ -98,7 +106,7 @@ Every upstream file that is modified or deleted, with the reason. Paths are rela
 | `packages/scratch-gui/src/lib/libraries/extensions/index.jsx` | Removed text2speech, translate, microbit, gdxfor, ev3, boost, wedo2 entries and their icons. Added the Sensors entry first, with its icons. |
 | `packages/scratch-gui/src/lib/microbit-update.js` | Micro:bit hex import replaced by `''`; micro:bit removed. |
 | `packages/scratch-gui/src/lib/project-fetcher-hoc.jsx` | Default asset and project hosts are empty. |
-| `packages/scratch-gui/src/lib/titled-hoc.jsx` | Default title "Arrow Sensors Project". |
+| `packages/scratch-gui/src/lib/titled-hoc.jsx` | Default title "Arrow Sensors Junior Project". |
 | `packages/scratch-gui/src/reducers/locales.js` | Run editor messages through `rebrandMessages`, then merge our messages with `withArcMessages`. |
 | `packages/scratch-gui/test/unit/components/cards.test.jsx` | Video test skipped (Wistia removed). |
 | `packages/scratch-gui/test/unit/util/translate-video.test.js` | Rewritten for the emptied module. |
@@ -117,7 +125,7 @@ Our own workspaces and files: `packages/arc-sensors-app/` (the app shell above, 
 - `packages/arc-sensors-app/test`: jest (storage, version file, no-phone-home scan, `arc-library.test.js` for the library, and the portal modules). 14 suites, 125 passed, 0 skipped.
 - scratch-gui unit tests: `cards.test.jsx` video test skipped, `translate-video.test.js` rewritten, `arc-rebrand.test.js` added, `arc-default-project.test.js` updated for the new default project, `util/arc-decks.test.js` added (four decks; trafficLight photos shared, screenshots per locale), `arc-sim-panel.test.jsx` covers the logarithmic Distance slider and the output lamps. 58 suites, 386 passed, 2 skipped (the Phase 1 skips).
 - scratch-vm `tap:unit`: 3,078 passed (including the traffic light pins on the simulated board).
-- `packages/arc-sensors-app/e2e/portal.e2e.js` (`npm run e2e` in the app, after a build): Playwright in the container against a fake portal (`page.route`). 8 of 8 pass: (a) signed-out gate and links, (b) resume with the title, (c) an edit saves (asset PUTs, then the project PUT), (d) share copy, (e) teaching read-only view, (f) `?board=sim` panel, Board says simulated, the temperature reporter reads the slider, (g) `?tutorial=getStarted` opens the deck at step 1, (h) `?tutorial=trafficLight` opens the deck at step 1 and its parts photo loads. `ARC_E2E_BASE_URL=https://sensors.arrowcircuits.com npm run e2e` runs only case (a) against the live site, read-only.
+- `packages/arc-sensors-app/e2e/portal.e2e.js` (`npm run e2e` in the app, after a build): Playwright in the container against a fake portal (`page.route`). 8 of 8 pass: (a) signed-out gate and links, (b) resume with the title, (c) an edit saves (asset PUTs, then the project PUT), (d) share copy, (e) teaching read-only view, (f) `?board=sim` panel, Board says simulated, the temperature reporter reads the slider, (g) `?tutorial=getStarted` opens the deck at step 1, (h) `?tutorial=trafficLight` opens the deck at step 1 and its parts photo loads. `ARC_E2E_BASE_URL=https://sensorsjr.arrowcircuits.com npm run e2e` runs only case (a) against the live site, read-only.
 - scratch-gui `test:lint`: 0 errors. The three Phase 1 `no-useless-escape` errors in `webpack.config.js` were fixed in `82147151ab`.
 
 ## Setting up a board (MicroPython)
@@ -127,10 +135,10 @@ Our own workspaces and files: `packages/arc-sensors-app/` (the app shell above, 
 3. A drive appears: RPI-RP2 (Pico, Pico W) or RP2350 (Pico 2, Pico 2 W).
 4. Download the MicroPython UF2 for that exact board from https://www.raspberrypi.com/documentation/microcontrollers/micropython.html and drag it onto the drive.
 5. The board restarts as a MicroPython board.
-6. In Arrow Sensors choose Board > Connect a board, pick the port and allow it.
+6. In Arrow Sensors Junior choose Board > Connect a board, pick the port and allow it.
 7. The Board control shows the board name.
 
-Only one page can use the board at a time. Close BIPES (or Thonny, or another tab) first. Other MicroPython boards connect as "MicroPython board" (generic pins, and no temperature unless it is an ESP32). With no hardware, use Board > Use the simulated board, or open `/?board=sim`. The same steps are on `/micropython-setup.html` in en, es, fr and ru.
+Only one page can use the board at a time. Close Arrow Sensors (or Thonny, or another tab) first. Other MicroPython boards connect as "MicroPython board" (generic pins, and no temperature unless it is an ESP32). With no hardware, use Board > Use the simulated board, or open `/?board=sim`. The same steps are on `/micropython-setup.html` in en, es, fr and ru.
 
 ## Build and deploy
 
