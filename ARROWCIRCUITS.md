@@ -4,6 +4,8 @@ This is the `arrowcircuits` branch (the default branch) of the LCKidsLabs fork o
 
 It is served as static files at https://sensors.arrowcircuits.com and is part of Arrow Circuits (portal repo `LCKidsLabs/arrowcircuits.com`). The commit that is deployed is always pushed to this public fork first.
 
+Status: built and deployed 2026-11-28 (live commit `0eeb530`). Owner live test pending.
+
 ## License and trademarks
 
 - License: AGPL-3.0-only. The upstream `LICENSE` is unchanged. The deployed site links to the exact deployed commit (About, Source code, taken from `/arrowcircuits-version.json`).
@@ -13,7 +15,7 @@ It is served as static files at https://sensors.arrowcircuits.com and is part of
 
 ## What changed from upstream, and why
 
-- App shell, workspace `packages/arc-sensors-app`: loads the standalone GUI dist (`@scratch/scratch-gui/standalone`) by script tag with `createStandaloneRoot`; our own storage (`arc-storage.js`, saves nothing to a server in Phase 1, library media at `library/<assetId>.<ext>`); a plain DOM About dialog (credit line, AGPL notice, Source code link, deployed commit); `web.config` for IIS 10; the no-phone-home scan (`scripts/check-no-phone-home.js`, run at the end of its build, fails the build on a hit); jest tests. Its build is added to the root `npm run build`.
+- App shell, workspace `packages/arc-sensors-app`: loads the standalone GUI dist (`@scratch/scratch-gui/standalone`) by script tag with `createStandaloneRoot`; our own storage (`arc-storage.js`, with a portal asset store for saved projects, library media at `library/<assetId>.<ext>`); a plain DOM About dialog (credit line, AGPL notice, Source code link, deployed commit); `web.config` for IIS 10; the no-phone-home scan (`scripts/check-no-phone-home.js`, run at the end of its build, fails the build on a hit); jest tests. Its build is added to the root `npm run build`.
 - Rebrand: logo (`arc-sensors-logo.svg`), page title, favicon, `rebrandMessages` (`src/lib/arc-rebrand.js`) applied over the scratch-l10n editor messages, English strings that said Scratch now say Arrow Sensors.
 - No phone-home: analytics are a no-op and GTM stays unset; the Wistia player is gone; the text2speech, translate, microbit, gdxfor, ev3, boost and wedo2 extensions are removed (music, pen, videoSensing, faceSensing and makeymakey are kept); every `scratch.mit.edu` literal reachable from the bundle is neutralized, including the scratch-parser schema `$id`, which is rewritten in the app's copy step; the micro:bit hex is not shipped.
 - Libraries: the sprite, costume, backdrop and sound indexes are swapped for `packages/arc-library/index/*.json` through a `NormalModuleReplacementPlugin`; the places that pick the first library item are guarded against an empty library. `packages/arc-library` holds the mascots (under `MASCOTS.md`, outside the AGPL), original art and synthesized sounds (under this repo's AGPL), and the manifests `manifest/*.json`. `scripts/build-library.js` generates `index/*.json` and `LICENSES.md` (both committed) and `build/library/<md5>.<ext>` (not committed), and refuses any upstream library md5. Root `npm run library` runs it, and root `npm run build` runs it first. Counts: 43 sprites, 100 costumes, 20 backdrops, 44 sounds, 164 files, about 2.1 MB. The app's `copy-library.js` copies the files to `/library/<md5>.<ext>` and fails on an upstream md5.
@@ -109,10 +111,11 @@ Our own workspaces and files: `packages/arc-sensors-app/` (the app shell above, 
 
 ## Tests
 
-- `packages/arc-sensors-app/test`: jest (storage, version file, no-phone-home scan, `arc-library.test.js` for the library).
-- scratch-gui unit tests: `cards.test.jsx` video test skipped, `translate-video.test.js` rewritten, `arc-rebrand.test.js` added, `arc-default-project.test.js` updated for the new default project, `util/arc-decks.test.js` added.
-- `packages/arc-sensors-app/e2e/portal.e2e.js` (`npm run e2e` in the app, after a build): Playwright against a fake portal (`page.route`). It checks the signed-out gate and its links, resume with the title, an edit that uploads assets and then saves, a share link that copies and drops the hash, and a read-only view that never writes. With `ARC_E2E_BASE_URL` set it runs only the signed-out check against that site.
-- Test counts (Phase 5): scratch-vm `tap:unit` 3,068 passed, 0 failed; scratch-gui unit 58 suites, 378 passed, 2 skipped (the Phase 1 skips); arc-sensors-app jest 14 suites, 125 passed; e2e 5 of 5 cases passed. The scratch-gui `test:lint` run reports 3 `no-useless-escape` errors in `packages/scratch-gui/webpack.config.js:83`. That line is from Phase 1 (`0dc8484`); earlier phases linted only the changed source files.
+- `packages/arc-sensors-app/test`: jest (storage, version file, no-phone-home scan, `arc-library.test.js` for the library, and the portal modules). 14 suites, 125 passed, 0 skipped.
+- scratch-gui unit tests: `cards.test.jsx` video test skipped, `translate-video.test.js` rewritten, `arc-rebrand.test.js` added, `arc-default-project.test.js` updated for the new default project, `util/arc-decks.test.js` added. 58 suites, 378 passed, 2 skipped (the Phase 1 skips).
+- scratch-vm `tap:unit`: 3,068 passed.
+- `packages/arc-sensors-app/e2e/portal.e2e.js` (`npm run e2e` in the app, after a build): Playwright in the container against a fake portal (`page.route`). 7 of 7 pass: (a) signed-out gate and links, (b) resume with the title, (c) an edit saves (asset PUTs, then the project PUT), (d) share copy, (e) teaching read-only view, (f) `?board=sim` panel, Board says simulated, the temperature reporter reads the slider, (g) `?tutorial=getStarted` opens the deck at step 1. `ARC_E2E_BASE_URL=https://sensors.arrowcircuits.com npm run e2e` runs only case (a) against the live site, read-only.
+- scratch-gui `test:lint`: 0 errors. The three Phase 1 `no-useless-escape` errors in `webpack.config.js` were fixed in `82147151ab`.
 
 ## Setting up a board (MicroPython)
 
