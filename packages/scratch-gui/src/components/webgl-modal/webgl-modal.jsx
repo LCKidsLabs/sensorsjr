@@ -34,7 +34,7 @@ const WebGlModal = props => {
                     <p>
                         { /* eslint-disable @stylistic/max-len */ }
                         <FormattedMessage
-                            defaultMessage="Unfortunately it looks like your browser or computer <a>{webGlLink}</a>. This technology is needed for Arrow Sensors to run."
+                            defaultMessage="Unfortunately it looks like your browser or computer <a>{webGlLink}</a>. This technology is needed for Arrow Sensors Junior to run."
                             description="WebGL missing message"
                             id="gui.webglModal.description"
                             values={{

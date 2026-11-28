@@ -1,6 +1,6 @@
 /**
  * @file
- * Arrow Sensors: no hosted tutorial videos. Kept so existing imports keep working.
+ * Arrow Sensors Junior: no hosted tutorial videos. Kept so existing imports keep working.
  */
 
 /**

@@ -195,8 +195,8 @@ class UpdatePeripheralStep extends React.Component {
                     {!showResults &&
                         <BalancedFormattedMessage
                             className={styles.bottomAreaItem}
-                            defaultMessage={'Do not leave or reload Arrow Sensors or disconnect your {extensionName} ' +
-                                'until the update is complete.'}
+                            defaultMessage={'Do not leave or reload Arrow Sensors Junior or disconnect ' +
+                                'your {extensionName} until the update is complete.'}
                             description="Notice to not disrupt the peripheral update process"
                             id="gui.connection.updatePeripheral.doNotDisconnect"
                             values={{

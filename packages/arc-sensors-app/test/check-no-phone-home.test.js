@@ -45,7 +45,7 @@ describe('check-no-phone-home', () => {
     });
 
     test('a clean tree exits 0', () => {
-        fs.writeFileSync(path.join(dir, 'index.html'), '<title>Arrow Sensors</title>');
+        fs.writeFileSync(path.join(dir, 'index.html'), '<title>Arrow Sensors Junior</title>');
         expect(run(dir, []).status).toBe(0);
     });
 });

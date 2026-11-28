@@ -7,7 +7,7 @@ import keyMirror from 'keymirror';
 
 import log from './log.js';
 
-// Arrow Sensors: micro:bit extension removed; do not bundle the firmware image.
+// Arrow Sensors Junior: micro:bit extension removed; do not bundle the firmware image.
 const hexUrl = '';
 
 /**

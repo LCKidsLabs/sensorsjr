@@ -1,4 +1,4 @@
-// Arrow Sensors: how the GUI reaches the board manager that the extension keeps on the runtime
+// Arrow Sensors Junior: how the GUI reaches the board manager that the extension keeps on the runtime
 // (`vm.runtime.arcSensors`). Only that object's public API is used, never the VM's internals.
 
 const EXTENSION_ID = 'arcSensors';

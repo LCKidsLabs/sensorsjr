@@ -1,5 +1,5 @@
 /*
- * Arrow Sensors storage. Saves nothing to a server in Phase 1.
+ * Arrow Sensors Junior storage. Saves nothing to a server in Phase 1.
  * Library media (sprites, costumes, backdrops, sounds) is served from library/<assetId>.<ext>, relative to the page.
  *
  * The scratch-gui exports are injected (see createArcStorage) so this module has no dependency on the

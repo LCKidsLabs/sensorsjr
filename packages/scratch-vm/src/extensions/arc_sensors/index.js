@@ -17,7 +17,7 @@ const DHT_CACHE_MS = 2000;
 const round1 = n => Math.round(n * 10) / 10;
 
 /**
- * Class for the Arrow Sensors blocks.
+ * Class for the Arrow Sensors Junior blocks.
  */
 class Scratch3ArcSensorsBlocks {
     constructor (runtime) {

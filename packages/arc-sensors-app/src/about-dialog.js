@@ -65,10 +65,10 @@ const openAbout = () => {
         'div',
         {class: 'arc-about-dialog', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'arc-about-title'},
         [
-            el('h2', {id: 'arc-about-title', text: 'About Arrow Sensors'}),
+            el('h2', {id: 'arc-about-title', text: 'About Arrow Sensors Junior'}),
             el('p', {text: CREDIT}),
             el('p', {}, [
-                'Arrow Sensors is free software under the GNU Affero General Public License v3.0. ',
+                'Arrow Sensors Junior is free software under the GNU Affero General Public License v3.0. ',
                 link('LICENSE', 'License text'),
                 ' | ',
                 link(AGPL_URL, 'About the AGPL')

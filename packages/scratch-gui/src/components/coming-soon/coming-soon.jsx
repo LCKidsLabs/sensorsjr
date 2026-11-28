@@ -8,7 +8,7 @@ import ReactTooltip from 'react-tooltip';
 
 import styles from './coming-soon.css';
 
-// Arrow Sensors: no Scratch Cat art; a transparent pixel stands in.
+// Arrow Sensors Junior: no Scratch Cat art; a transparent pixel stands in.
 const awwCatIcon = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
 const coolCatIcon = awwCatIcon;
 

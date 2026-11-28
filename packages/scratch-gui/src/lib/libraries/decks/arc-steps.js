@@ -1,4 +1,4 @@
-// Arrow Sensors: tutorial step images by locale (en, es, fr, ru for every deck).
+// Arrow Sensors Junior: tutorial step images by locale (en, es, fr, ru for every deck).
 // Screenshots are written by packages/arc-sensors-app/screenshots (npm run screenshots).
 import getStartedMoveEn from './arc-steps/getStarted-1-move.en.png';
 import getStartedMoveEs from './arc-steps/getStarted-1-move.es.png';

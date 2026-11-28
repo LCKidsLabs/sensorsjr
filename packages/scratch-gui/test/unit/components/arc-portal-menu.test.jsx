@@ -14,7 +14,7 @@ import {PLATFORM} from '../../../src/lib/platform';
 import {MenuRefProvider} from '../../../src/contexts/menu-ref-context.jsx';
 import portal from '../../../src/lib/arc-l10n/portal.json';
 
-describe('Arrow Sensors portal menu', () => {
+describe('Arrow Sensors Junior portal menu', () => {
     const store = configureStore()({
         locales: {
             isRtl: false,

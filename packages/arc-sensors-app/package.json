@@ -1,7 +1,7 @@
 {
   "name": "arc-sensors-app",
   "version": "15.3.0",
-  "description": "Arrow Sensors static site: the standalone editor plus Arrow Circuits storage, About dialog and no-phone-home scan",
+  "description": "Arrow Sensors Junior static site: the standalone editor plus Arrow Circuits storage, About dialog and no-phone-home scan",
   "private": true,
   "license": "AGPL-3.0-only",
   "author": "Arrow Circuits",

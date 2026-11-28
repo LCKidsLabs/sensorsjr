@@ -14,7 +14,7 @@ const messages = defineMessages({
     defaultProjectTitle: {
         id: 'gui.gui.defaultProjectTitle',
         description: 'Default title for project',
-        defaultMessage: 'Arrow Sensors Project'
+        defaultMessage: 'Arrow Sensors Junior Project'
     }
 });
 

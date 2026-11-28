@@ -1,4 +1,4 @@
-// Arrow Sensors: no remote library host; library media is served relative to the page.
+// Arrow Sensors Junior: no remote library host; library media is served relative to the page.
 
 /**
  * Build the URL a library asset is fetched from, in the shape Scratch's asset service uses.

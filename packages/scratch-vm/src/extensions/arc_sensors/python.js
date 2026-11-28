@@ -1,5 +1,5 @@
 /**
- * MicroPython snippets for the Arrow Sensors serial driver.
+ * MicroPython snippets for the Arrow Sensors Junior serial driver.
  *
  * PRELUDE is exec'd once after connect and defines helpers (prefix _arc). Every command snippet is
  * one short call to a helper and prints exactly one line: the result as JSON.

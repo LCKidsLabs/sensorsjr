@@ -170,7 +170,7 @@ class ArcBoard extends EventEmitter {
             kind: 'sim',
             profileId: 'sim',
             boardName: PROFILES.sim.name,
-            machine: 'Arrow Sensors simulated board',
+            machine: 'Arrow Sensors Junior simulated board',
             error: null
         });
         return this.getState();

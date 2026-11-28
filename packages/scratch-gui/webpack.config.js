@@ -78,7 +78,7 @@ const baseConfig = new ScratchWebpackConfigBuilder(
         'process.env.GTM_ENV_AUTH': `"${process.env.GTM_ENV_AUTH || ''}"`,
         'process.env.GTM_ID': process.env.GTM_ID ? `"${process.env.GTM_ID}"` : null
     }))
-    // Arrow Sensors: swap Scratch's media libraries (CDN cat art) for our own indexes
+    // Arrow Sensors Junior: swap Scratch's media libraries (CDN cat art) for our own indexes
     .addPlugin(new webpack.NormalModuleReplacementPlugin(
         /[\\/]lib[\\/]libraries[\\/](sprites|costumes|backdrops|sounds)\.json$/,
         resource => {

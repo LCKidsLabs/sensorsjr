@@ -22,9 +22,9 @@ const CrashMessage = props => (
             </h2>
             <p>
                 <FormattedMessage
-                    defaultMessage={'We are so sorry, but it looks like Arrow Sensors has crashed. This bug has been' +
-                        ' automatically reported to the Arrow Sensors team. Please refresh your page to try' +
-                        ' again.'}
+                    defaultMessage={'We are so sorry, but it looks like Arrow Sensors Junior has crashed. ' +
+                        'This bug has been automatically reported to the Arrow Sensors Junior team. ' +
+                        'Please refresh your page to try again.'}
                     description="Message to inform the user that page has crashed."
                     id="gui.crashMessage.description"
                 />

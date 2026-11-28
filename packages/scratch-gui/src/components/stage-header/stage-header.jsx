@@ -217,7 +217,7 @@ const StageHeaderComponent = function (props) {
                     data-focusable
                 >
                     <img
-                        alt="Arrow Sensors"
+                        alt="Arrow Sensors Junior"
                         src={scratchLogo}
                     />
                 </a>

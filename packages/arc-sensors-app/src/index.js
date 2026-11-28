@@ -1,4 +1,4 @@
-/* Entry: mounts the standalone editor (global GUI, loaded by index.html) with Arrow Sensors storage and the Arrow Circuits sign-in, gate and project session. */
+/* Entry: mounts the standalone editor (global GUI, loaded by index.html) with Arrow Sensors Junior storage and the Arrow Circuits sign-in, gate and project session. */
 const {
     EditorState, createStandaloneRoot, setAppElement, ScratchStorage, buildDefaultProject,
     setProjectId, requestNewProject, defaultProjectId

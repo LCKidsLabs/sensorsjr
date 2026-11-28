@@ -137,7 +137,7 @@ const CardHeader = ({onCloseCards, onShrinkExpandCards, onShowAll, totalSteps, s
     </div>);
 };
 
-// Arrow Sensors: no hosted video player. Video steps render nothing.
+// Arrow Sensors Junior: no hosted video player. Video steps render nothing.
 const VideoStep = () => null;
 
 const ImageStep = ({title, image}) => (<Fragment>

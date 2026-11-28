@@ -1,5 +1,5 @@
 /**
- * Web Serial + MicroPython raw REPL transport for Arrow Sensors.
+ * Web Serial + MicroPython raw REPL transport for Arrow Sensors Junior.
  *
  * Protocol (MicroPython raw REPL): Ctrl-C Ctrl-C interrupts, Ctrl-A enters raw REPL (banner
  * "raw REPL; CTRL-B to exit\r\n>"), the host sends code then Ctrl-D, the board answers "OK",

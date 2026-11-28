@@ -1,5 +1,5 @@
 /**
- * A navigator.serial stand-in driven by a transcript, for the Arrow Sensors tests.
+ * A navigator.serial stand-in driven by a transcript, for the Arrow Sensors Junior tests.
  *
  * Transcript: {description, exchanges: [{host, match, board}]}. The fake port collects the bytes the
  * host writes. It looks at them only after a write that ends in a raw REPL control byte (Ctrl-A..D),

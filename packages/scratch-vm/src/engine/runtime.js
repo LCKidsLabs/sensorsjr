@@ -1640,7 +1640,7 @@ class Runtime extends EventEmitter {
         this.storage = storage;
         fetchWithTimeout.setFetch(storage.scratchFetch.scratchFetch);
         this.resetRunId();
-        // Arrow Sensors: the hosted extension services (text-to-speech, translate) are not bundled,
+        // Arrow Sensors Junior: the hosted extension services (text-to-speech, translate) are not bundled,
         // so no per-service fetch queues are created.
     }
 

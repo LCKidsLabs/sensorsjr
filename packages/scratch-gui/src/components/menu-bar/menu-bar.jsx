@@ -179,7 +179,7 @@ class MenuBar extends React.Component {
         document.removeEventListener('keydown', this.handleKeyPress);
     }
     handleClickNew () {
-        if (this.props.arcOnNew) { // Arrow Sensors: the app owns New (no confirm, no redux new)
+        if (this.props.arcOnNew) { // Arrow Sensors Junior: the app owns New (no confirm, no redux new)
             this.props.arcOnNew();
             return;
         }
@@ -342,7 +342,7 @@ class MenuBar extends React.Component {
                         >
                             <img
                                 id="logo_img"
-                                alt="Arrow Sensors"
+                                alt="Arrow Sensors Junior"
                                 className={classNames(styles.scratchLogo, {
                                     [styles.clickable]: typeof this.props.onClickLogo !== 'undefined'
                                 })}
@@ -554,7 +554,7 @@ class MenuBar extends React.Component {
                                         onClick={this.props.onOpenRegistration}
                                     >
                                         <FormattedMessage
-                                            defaultMessage="Join Arrow Sensors"
+                                            defaultMessage="Join Arrow Sensors Junior"
                                             description="Link for creating a Scratch account"
                                             id="gui.menuBar.joinScratch"
                                         />

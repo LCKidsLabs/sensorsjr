@@ -22,7 +22,7 @@ const md5 = buffer => crypto.createHash('md5').update(buffer)
 
 const assetFiles = fs.readdirSync(defaultProjectDir).filter(name => /\.(svg|wav)$/.test(name));
 
-describe('Arrow Sensors default project assets', () => {
+describe('Arrow Sensors Junior default project assets', () => {
     test('the default project has exactly the three expected assets', () => {
         expect([...assetFiles].sort()).toEqual([`${BEEP}.wav`, `${STANDING}.svg`, `${BACKDROP}.svg`].sort());
     });

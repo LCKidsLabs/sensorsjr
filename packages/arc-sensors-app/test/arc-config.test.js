@@ -5,7 +5,7 @@ const loc = (hostname, search) => ({hostname, search});
 describe('config', () => {
     test('default base', () => {
         expect(DEFAULT_PORTAL_BASE).toBe('https://arrowcircuits.com');
-        expect(resolvePortalBase(loc('sensors.arrowcircuits.com', ''))).toBe(DEFAULT_PORTAL_BASE);
+        expect(resolvePortalBase(loc('sensorsjr.arrowcircuits.com', ''))).toBe(DEFAULT_PORTAL_BASE);
     });
 
     test('override honoured on localhost and 127.0.0.1', () => {
@@ -14,7 +14,7 @@ describe('config', () => {
     });
 
     test('override ignored on any other host', () => {
-        expect(resolvePortalBase(loc('sensors.arrowcircuits.com', '?portal=https://evil.test'))).toBe(DEFAULT_PORTAL_BASE);
+        expect(resolvePortalBase(loc('sensorsjr.arrowcircuits.com', '?portal=https://evil.test'))).toBe(DEFAULT_PORTAL_BASE);
         expect(resolvePortalBase(loc('evil.test', '?portal=https://evil.test'))).toBe(DEFAULT_PORTAL_BASE);
         expect(resolvePortalBase(loc('localhost.evil.test', '?portal=https://evil.test'))).toBe(DEFAULT_PORTAL_BASE);
     });

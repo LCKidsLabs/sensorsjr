@@ -1,7 +1,7 @@
-// Arrow Sensors: replaces the upstream product name in editor messages.
+// Arrow Sensors Junior: replaces the upstream product name in editor messages.
 // Names, logos and mascot art are Arrow Circuits', not covered by the AGPL (see ARROWCIRCUITS.md).
 
-const PRODUCT_NAME = 'Arrow Sensors';
+const PRODUCT_NAME = 'Arrow Sensors Junior';
 const HOME_URL = 'https://arrowcircuits.com/';
 
 // The upstream product's full name, version included, becomes just the product name.

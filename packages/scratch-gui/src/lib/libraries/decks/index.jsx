@@ -1,7 +1,7 @@
 import React from 'react';
 import {FormattedMessage} from 'react-intl';
 
-// Arrow Sensors tutorial decks. Thumbnails carry no text (nothing to translate).
+// Arrow Sensors Junior tutorial decks. Thumbnails carry no text (nothing to translate).
 import thumbGetStarted from './arc-thumbnails/getStarted.png';
 import thumbSensorsIntro from './arc-thumbnails/sensorsIntro.png';
 import thumbButtonGame from './arc-thumbnails/buttonGame.png';

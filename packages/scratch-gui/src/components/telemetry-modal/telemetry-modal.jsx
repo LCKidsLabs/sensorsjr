@@ -12,13 +12,14 @@ import styles from './telemetry-modal.css';
 const messages = defineMessages({
     label: {
         id: 'gui.telemetryOptIn.label',
-        defaultMessage: 'Report statistics to improve Arrow Sensors',
+        defaultMessage: 'Report statistics to improve Arrow Sensors Junior',
         description: 'Scratch 3.0 telemetry modal label - for accessibility'
     },
     bodyText1: {
-        defaultMessage: 'The Arrow Sensors team is always looking to better understand how Arrow Sensors is used ' +
-            'around the world. To help support this effort, you can allow Arrow Sensors to ' +
-            'automatically send usage information to the Arrow Sensors team.',
+        defaultMessage: 'The Arrow Sensors Junior team is always looking to better understand how ' +
+            'Arrow Sensors Junior is used around the world. To help support this effort, ' +
+            'you can allow Arrow Sensors Junior to ' +
+            'automatically send usage information to the Arrow Sensors Junior team.',
         description: 'First paragraph of body text for telemetry opt-in modal',
         id: 'gui.telemetryOptIn.body1'
     },
@@ -35,7 +36,7 @@ const messages = defineMessages({
         id: 'gui.telemetryOptIn.privacyPolicyLink'
     },
     optInText: {
-        defaultMessage: 'Share my usage data with the Arrow Sensors team',
+        defaultMessage: 'Share my usage data with the Arrow Sensors Junior team',
         description: 'Text for telemetry modal opt-in button',
         id: 'gui.telemetryOptIn.optInText'
     },
@@ -45,7 +46,7 @@ const messages = defineMessages({
         id: 'gui.telemetryOptIn.optInTooltip'
     },
     optOutText: {
-        defaultMessage: 'Do not share my usage data with the Arrow Sensors team',
+        defaultMessage: 'Do not share my usage data with the Arrow Sensors Junior team',
         description: 'Text for telemetry modal opt-in button',
         id: 'gui.telemetryOptIn.optOutText'
     },

@@ -133,6 +133,6 @@ dist
 .yarn/install-state.gz
 .pnp.*
 
-# Arrow Sensors static site output
+# Arrow Sensors Junior static site output
 packages/arc-sensors-app/build/
 packages/arc-library/build/

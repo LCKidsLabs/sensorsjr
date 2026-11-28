@@ -14,7 +14,7 @@ const messageIds = deck => {
     return ids;
 };
 
-describe('Arrow Sensors tutorial decks', () => {
+describe('Arrow Sensors Junior tutorial decks', () => {
     test('the default export is the four visible decks, getStarted first', () => {
         expect(Object.keys(decks)).toEqual(['getStarted', 'sensorsIntro', 'buttonGame', 'trafficLight']);
         expect(decks.getStarted.category).toBe('gettingStarted');

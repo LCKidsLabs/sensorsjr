@@ -1,5 +1,5 @@
 /**
- * Error type for the Arrow Sensors extension. Every failure the transport, the board manager or the
+ * Error type for the Arrow Sensors Junior extension. Every failure the transport, the board manager or the
  * Python layer reports carries one of ERROR_CODES in `code`.
  */
 const ERROR_CODES = [

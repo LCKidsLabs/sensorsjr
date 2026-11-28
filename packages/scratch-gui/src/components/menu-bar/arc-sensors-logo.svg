@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1700 512" width="1700" height="512">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2240 512" width="2240" height="512">
 <g transform="translate(20 0)">
 <g fill="#ffffff">
 <g transform="rotate(12 345 205)">
@@ -15,5 +15,5 @@
 <path d="M138 462L178 412M186 462L226 412" fill="none" stroke-width="16"/>
 </g>
 </g>
-<text x="560" y="330" fill="#ffffff" font-family="Arial, Helvetica, sans-serif" font-size="150" font-weight="700" textLength="1080" lengthAdjust="spacingAndGlyphs">Arrow Sensors</text>
+<text x="560" y="330" fill="#ffffff" font-family="Arial, Helvetica, sans-serif" font-size="150" font-weight="700" textLength="1660" lengthAdjust="spacingAndGlyphs">Arrow Sensors Junior</text>
 </svg>

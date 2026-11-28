@@ -193,7 +193,7 @@ describe('portal client: keepalive and bytes', () => {
 
 describe('portal client: URL helpers keep the hash', () => {
     const {client} = makeClient(standard());
-    const href = 'https://sensors.arrowcircuits.com/?a=1#AbCdEfGhIjKlMnOpQrStUv';
+    const href = 'https://sensorsjr.arrowcircuits.com/?a=1#AbCdEfGhIjKlMnOpQrStUv';
 
     test('login, register and logout', () => {
         expect(client.loginUrl(href)).toBe(`${BASE}/Portal/Account/Login?returnUrl=${encodeURIComponent(href)}`);

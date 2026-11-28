@@ -1,6 +1,6 @@
 # arc-library
 
-The Arrow Sensors media library: sprites, costumes, backdrops and sounds that the editor's library
+The Arrow Sensors Junior media library: sprites, costumes, backdrops and sounds that the editor's library
 pickers show. It is a plain folder, not an npm workspace (no `package.json`). Everything in it is
 original art or synthesized audio; nothing is copied from upstream Scratch. Mascot terms are in
 [MASCOTS.md](MASCOTS.md).

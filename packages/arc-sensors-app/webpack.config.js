@@ -1,5 +1,5 @@
 /*
- * Builds the Arrow Sensors static site into build/.
+ * Builds the Arrow Sensors Junior static site into build/.
  *
  * The prebuilt standalone editor (scratch-gui dist/scratch-gui-standalone.js) is NOT re-bundled. It is a
  * self-contained webpack library (global `GUI`) whose own runtime loads its lazy chunks (chunks/...) and
@@ -94,7 +94,7 @@ module.exports = {
         new HtmlWebpackPlugin({
             template: path.resolve(__dirname, 'src/index.html'),
             filename: 'index.html',
-            title: 'Arrow Sensors',
+            title: 'Arrow Sensors Junior',
             favicon: path.resolve(__dirname, 'src/favicon.svg'),
             inject: 'body',
             scriptLoading: 'blocking',

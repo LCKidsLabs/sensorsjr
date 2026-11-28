@@ -58,7 +58,7 @@ class SimBoard extends EventEmitter {
         const s = this._state;
         switch (command.op) {
         case 'identify':
-            return {machine: 'Arrow Sensors simulated board', implementation: 'micropython'};
+            return {machine: 'Arrow Sensors Junior simulated board', implementation: 'micropython'};
         case 'temperature':
             return s.temperatureC;
         case 'analogRead': {

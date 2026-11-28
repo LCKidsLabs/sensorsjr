@@ -1,5 +1,5 @@
 /**
- * Arrow Sensors sound synthesizer.
+ * Arrow Sensors Junior sound synthesizer.
  *
  * Writes the 44 library sounds to packages/arc-library/media/sounds/<slug>.wav:
  * RIFF/WAVE PCM 16-bit mono 22050 Hz, peak about -3 dBFS, 5 ms fades.

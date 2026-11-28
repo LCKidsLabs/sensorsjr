@@ -1,7 +1,7 @@
 /**
  * @file
  * Utility functions for handling tutorial images in multiple languages.
- * Arrow Sensors bundles en, es, fr and ru; any other locale falls back to en.
+ * Arrow Sensors Junior bundles en, es, fr and ru; any other locale falls back to en.
  */
 
 import {enImages, esImages, frImages, ruImages} from './arc-steps.js';

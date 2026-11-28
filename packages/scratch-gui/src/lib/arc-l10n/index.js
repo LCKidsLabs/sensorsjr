@@ -1,4 +1,4 @@
-// Arrow Sensors: our own messages (tutorial decks, library tags, default project) that upstream's
+// Arrow Sensors Junior: our own messages (tutorial decks, library tags, default project) that upstream's
 // locale files do not have. en/es/fr/ru are translated; every other locale falls back to defaultMessage.
 import decks from './decks.json';
 import library from './library.json';
