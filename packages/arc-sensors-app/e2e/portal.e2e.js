@@ -482,7 +482,7 @@ const caseTrafficLightTutorial = async (browser, baseUrl) => {
             await page.waitForSelector('[class*="card_step-title"]', {timeout: 60000});
         });
         const title = ((await page.locator('[class*="card_step-title"]').first().textContent()) || '').trim();
-        assert(/^Get the parts: a breadboard, a Pico W, an HC-SR04 distance sensor/.test(title), `the first card says "${title}"`);
+        assert(/^Get the parts: a breadboard, a Pico W, an RCWL-1601 distance sensor/.test(title), `the first card says "${title}"`);
         // The parts photo is bundled and loads.
         const image = page.locator('[class*="card_step-image"]').first();
         await waitUntil(() => image.evaluate(img => img.complete && img.naturalWidth > 0), 15000, 'the step 1 photo');
