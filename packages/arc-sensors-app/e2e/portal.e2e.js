@@ -411,6 +411,67 @@ const caseReadOnlyView = async (browser, baseUrl) => {
     }
 };
 
+const caseSimulatedBoard = async (browser, baseUrl) => {
+    const {context, page} = await open(
+        browser, baseUrl, {signedIn: true, current: dto(CURRENT_ID, 'My e2e project', 'E2ESprite')}, '?board=sim'
+    );
+    try {
+        await waitForEditor(page, 'My e2e project');
+        await withDiagnostics(page, async () => {
+            await page.waitForSelector('[data-arc="sim-panel"]', {timeout: 60000});
+            await page.waitForFunction(
+                () => /simulated/.test(document.querySelector('[data-arc="board-button"]').textContent),
+                null, {timeout: 30000}
+            );
+        });
+        const label = await page.locator('[data-arc="board-button"]').textContent();
+        assert(/simulated/.test(label), `the Board control reads "${label}"`);
+        // Set the simulated temperature to a value the default does not have, then read it through the block.
+        const slider = page.locator('[data-arc="sim-temperature"]');
+        await slider.evaluate(input => {
+            const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set;
+            setter.call(input, '31');
+            input.dispatchEvent(new Event('input', {bubbles: true}));
+            input.dispatchEvent(new Event('change', {bubbles: true}));
+        });
+        await waitUntil(async () => (await slider.inputValue()) === '31', 5000, 'the temperature slider at 31');
+        await withDiagnostics(page, async () => {
+            await page.waitForSelector('.blocklyToolboxCategory', {timeout: 60000});
+            await page.locator('.blocklyToolboxCategory', {hasText: 'Sensors'}).first().click({timeout: 20000});
+            const block = page.locator('.blocklyFlyout .blocklyDraggable', {hasText: 'temperature in'}).first();
+            await block.waitFor({timeout: 30000});
+            await sleep(1000); // let the flyout finish scrolling
+            await block.locator('text').first().click();
+            await page.waitForSelector('.valueReportBox', {timeout: 15000});
+        });
+        let reported = '';
+        await waitUntil(async () => {
+            reported = ((await page.locator('.valueReportBox').first().textContent()) || '').trim();
+            return reported !== '';
+        }, 10000, 'a reported value');
+        assert(reported === '31', `the temperature block reported "${reported}", expected 31`);
+        return `temperature block reported ${reported} C`;
+    } finally {
+        await context.close();
+    }
+};
+
+const caseTutorialLink = async (browser, baseUrl) => {
+    const {context, page} = await open(
+        browser, baseUrl, {signedIn: true, current: dto(CURRENT_ID, 'My e2e project', 'E2ESprite')}, '?tutorial=getStarted'
+    );
+    try {
+        await waitForEditor(page, 'My e2e project');
+        await withDiagnostics(page, async () => {
+            await page.waitForSelector('[class*="card_step-title"]', {timeout: 60000});
+        });
+        const title = ((await page.locator('[class*="card_step-title"]').first().textContent()) || '').trim();
+        assert(title === 'Drag a move block into the code area', `the first card says "${title}"`);
+    } finally {
+        await context.close();
+    }
+};
+
 const caseLive = async (browser, baseUrl) => {
     const response = await fetch(baseUrl);
     assert(response.ok, `${baseUrl} answered ${response.status}`);
@@ -471,6 +532,8 @@ const main = async () => {
             }
             await run('(d) share token: copy POST, copy opens, hash dropped', () => caseShareCopy(browser, baseUrl));
             await run('(e) read-only view: teaching GET, player mode, no writes', () => caseReadOnlyView(browser, baseUrl));
+            await run('(f) simulated board: panel shows, Board says simulated, block reads the slider', () => caseSimulatedBoard(browser, baseUrl));
+            await run('(g) tutorial deep link: the getStarted deck opens at step 1', () => caseTutorialLink(browser, baseUrl));
         }
     } finally {
         await browser.close();
