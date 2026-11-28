@@ -696,6 +696,88 @@
     "blocks": {}
   },
   {
+    "name": "Traffic Light",
+    "tags": [
+      "electronics",
+      "light",
+      "traffic"
+    ],
+    "isStage": false,
+    "costumes": [
+      {
+        "name": "traffic-light-off",
+        "assetId": "b9b55b53c2db488730579595057d94e0",
+        "md5ext": "b9b55b53c2db488730579595057d94e0.svg",
+        "dataFormat": "svg",
+        "bitmapResolution": 1,
+        "rotationCenterX": 40,
+        "rotationCenterY": 85,
+        "tags": [
+          "electronics",
+          "light",
+          "traffic"
+        ]
+      },
+      {
+        "name": "traffic-light-red",
+        "assetId": "96d69befe92e668d5aef7b8e8013677d",
+        "md5ext": "96d69befe92e668d5aef7b8e8013677d.svg",
+        "dataFormat": "svg",
+        "bitmapResolution": 1,
+        "rotationCenterX": 40,
+        "rotationCenterY": 85,
+        "tags": [
+          "electronics",
+          "light",
+          "traffic"
+        ]
+      },
+      {
+        "name": "traffic-light-yellow",
+        "assetId": "6508bdaa517caea5f8cb56cae11e0370",
+        "md5ext": "6508bdaa517caea5f8cb56cae11e0370.svg",
+        "dataFormat": "svg",
+        "bitmapResolution": 1,
+        "rotationCenterX": 40,
+        "rotationCenterY": 85,
+        "tags": [
+          "electronics",
+          "light",
+          "traffic"
+        ]
+      },
+      {
+        "name": "traffic-light-green",
+        "assetId": "953f2ee7b0b09837567a4dd4404b3cc2",
+        "md5ext": "953f2ee7b0b09837567a4dd4404b3cc2.svg",
+        "dataFormat": "svg",
+        "bitmapResolution": 1,
+        "rotationCenterX": 40,
+        "rotationCenterY": 85,
+        "tags": [
+          "electronics",
+          "light",
+          "traffic"
+        ]
+      }
+    ],
+    "sounds": [
+      {
+        "name": "Ding",
+        "assetId": "2d10c30680703872be76196728e2448d",
+        "md5ext": "2d10c30680703872be76196728e2448d.wav",
+        "dataFormat": "wav",
+        "tags": [
+          "effects"
+        ],
+        "rate": 22050,
+        "sampleCount": 30870
+      }
+    ],
+    "variables": {},
+    "blocks": {}
+  },
+  {
     "name": "Thermometer",
     "tags": [
       "electronics",

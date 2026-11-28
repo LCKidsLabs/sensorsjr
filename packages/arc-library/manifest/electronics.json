@@ -89,6 +89,38 @@
       ]
     },
     {
+      "name": "Traffic Light",
+      "tags": [
+        "electronics",
+        "light",
+        "traffic"
+      ],
+      "costumes": [
+        {
+          "name": "traffic-light-off",
+          "file": "media/costumes/traffic-light-off.svg"
+        },
+        {
+          "name": "traffic-light-red",
+          "file": "media/costumes/traffic-light-red.svg"
+        },
+        {
+          "name": "traffic-light-yellow",
+          "file": "media/costumes/traffic-light-yellow.svg"
+        },
+        {
+          "name": "traffic-light-green",
+          "file": "media/costumes/traffic-light-green.svg"
+        }
+      ],
+      "sounds": [
+        {
+          "name": "Ding",
+          "file": "media/sounds/ding.wav"
+        }
+      ]
+    },
+    {
       "name": "Thermometer",
       "tags": [
         "electronics",
