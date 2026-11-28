@@ -1,0 +1,1572 @@
+{
+  "deckId": "trafficLight",
+  "board": "sim",
+  "viewport": {
+    "width": 1600,
+    "height": 1100
+  },
+  "stage": {
+    "backdrop": "City Night"
+  },
+  "sprite": {
+    "name": "Traffic Light",
+    "x": 0,
+    "y": 0,
+    "costume": "traffic-light-off"
+  },
+  "costumes": [
+    "traffic-light-off",
+    "traffic-light-red",
+    "traffic-light-yellow",
+    "traffic-light-green"
+  ],
+  "variables": {
+    "tl-var-distance": [
+      "distance",
+      0
+    ]
+  },
+  "thumbnail": {
+    "costume": "traffic-light-green"
+  },
+  "steps": [
+    {
+      "n": 7,
+      "slug": "sprite",
+      "crop": "library",
+      "openSpriteLibrary": true,
+      "libraryTag": 2,
+      "rawBlocks": {}
+    },
+    {
+      "n": 8,
+      "slug": "variable",
+      "crop": "code",
+      "openCategory": "variables",
+      "rawBlocks": {}
+    },
+    {
+      "n": 9,
+      "slug": "read",
+      "crop": "script+stage+sim",
+      "clickFlag": true,
+      "rawBlocks": {
+        "flag": {
+          "opcode": "event_whenflagclicked",
+          "next": "fv",
+          "parent": null,
+          "inputs": {},
+          "fields": {},
+          "shadow": false,
+          "topLevel": true,
+          "x": 60,
+          "y": 40
+        },
+        "fv": {
+          "opcode": "control_forever",
+          "next": null,
+          "parent": "flag",
+          "inputs": {
+            "SUBSTACK": [
+              2,
+              "set"
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "set": {
+          "opcode": "data_setvariableto",
+          "next": "say",
+          "parent": "fv",
+          "inputs": {
+            "VALUE": [
+              3,
+              "dist",
+              [
+                10,
+                "0"
+              ]
+            ]
+          },
+          "fields": {
+            "VARIABLE": [
+              "distance",
+              "tl-var-distance"
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        },
+        "dist": {
+          "opcode": "arcSensors_distance",
+          "next": null,
+          "parent": "set",
+          "inputs": {
+            "TRIG": [
+              1,
+              "dist-trig"
+            ],
+            "ECHO": [
+              1,
+              "dist-echo"
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "dist-trig": {
+          "opcode": "arcSensors_menu_digitalPin",
+          "next": null,
+          "parent": "dist",
+          "inputs": {},
+          "fields": {
+            "digitalPin": [
+              "16",
+              null
+            ]
+          },
+          "shadow": true,
+          "topLevel": false
+        },
+        "dist-echo": {
+          "opcode": "arcSensors_menu_digitalPin",
+          "next": null,
+          "parent": "dist",
+          "inputs": {},
+          "fields": {
+            "digitalPin": [
+              "17",
+              null
+            ]
+          },
+          "shadow": true,
+          "topLevel": false
+        },
+        "say": {
+          "opcode": "looks_say",
+          "next": null,
+          "parent": "set",
+          "inputs": {
+            "MESSAGE": [
+              3,
+              [
+                12,
+                "distance",
+                "tl-var-distance"
+              ],
+              [
+                10,
+                ""
+              ]
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        }
+      }
+    },
+    {
+      "n": 10,
+      "slug": "red",
+      "crop": "script",
+      "rawBlocks": {
+        "flag": {
+          "opcode": "event_whenflagclicked",
+          "next": "fv",
+          "parent": null,
+          "inputs": {},
+          "fields": {},
+          "shadow": false,
+          "topLevel": true,
+          "x": 60,
+          "y": 40
+        },
+        "fv": {
+          "opcode": "control_forever",
+          "next": null,
+          "parent": "flag",
+          "inputs": {
+            "SUBSTACK": [
+              2,
+              "set"
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "set": {
+          "opcode": "data_setvariableto",
+          "next": "say",
+          "parent": "fv",
+          "inputs": {
+            "VALUE": [
+              3,
+              "dist",
+              [
+                10,
+                "0"
+              ]
+            ]
+          },
+          "fields": {
+            "VARIABLE": [
+              "distance",
+              "tl-var-distance"
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        },
+        "dist": {
+          "opcode": "arcSensors_distance",
+          "next": null,
+          "parent": "set",
+          "inputs": {
+            "TRIG": [
+              1,
+              "dist-trig"
+            ],
+            "ECHO": [
+              1,
+              "dist-echo"
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "dist-trig": {
+          "opcode": "arcSensors_menu_digitalPin",
+          "next": null,
+          "parent": "dist",
+          "inputs": {},
+          "fields": {
+            "digitalPin": [
+              "16",
+              null
+            ]
+          },
+          "shadow": true,
+          "topLevel": false
+        },
+        "dist-echo": {
+          "opcode": "arcSensors_menu_digitalPin",
+          "next": null,
+          "parent": "dist",
+          "inputs": {},
+          "fields": {
+            "digitalPin": [
+              "17",
+              null
+            ]
+          },
+          "shadow": true,
+          "topLevel": false
+        },
+        "say": {
+          "opcode": "looks_say",
+          "next": "if1",
+          "parent": "set",
+          "inputs": {
+            "MESSAGE": [
+              3,
+              [
+                12,
+                "distance",
+                "tl-var-distance"
+              ],
+              [
+                10,
+                ""
+              ]
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "if1": {
+          "opcode": "control_if_else",
+          "next": null,
+          "parent": "say",
+          "inputs": {
+            "CONDITION": [
+              2,
+              "lt5"
+            ],
+            "SUBSTACK": [
+              2,
+              "red-p14"
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "lt5": {
+          "opcode": "operator_lt",
+          "next": null,
+          "parent": "if1",
+          "inputs": {
+            "OPERAND1": [
+              3,
+              [
+                12,
+                "distance",
+                "tl-var-distance"
+              ],
+              [
+                10,
+                ""
+              ]
+            ],
+            "OPERAND2": [
+              1,
+              [
+                10,
+                "5"
+              ]
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "red-p14": {
+          "opcode": "arcSensors_setPin",
+          "next": "red-p13",
+          "parent": "if1",
+          "inputs": {
+            "PIN": [
+              1,
+              "red-p14-pin"
+            ]
+          },
+          "fields": {
+            "STATE": [
+              "on",
+              null
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        },
+        "red-p14-pin": {
+          "opcode": "arcSensors_menu_digitalPin",
+          "next": null,
+          "parent": "red-p14",
+          "inputs": {},
+          "fields": {
+            "digitalPin": [
+              "14",
+              null
+            ]
+          },
+          "shadow": true,
+          "topLevel": false
+        },
+        "red-p13": {
+          "opcode": "arcSensors_setPin",
+          "next": "red-p12",
+          "parent": "red-p14",
+          "inputs": {
+            "PIN": [
+              1,
+              "red-p13-pin"
+            ]
+          },
+          "fields": {
+            "STATE": [
+              "off",
+              null
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        },
+        "red-p13-pin": {
+          "opcode": "arcSensors_menu_digitalPin",
+          "next": null,
+          "parent": "red-p13",
+          "inputs": {},
+          "fields": {
+            "digitalPin": [
+              "13",
+              null
+            ]
+          },
+          "shadow": true,
+          "topLevel": false
+        },
+        "red-p12": {
+          "opcode": "arcSensors_setPin",
+          "next": "red-cos",
+          "parent": "red-p13",
+          "inputs": {
+            "PIN": [
+              1,
+              "red-p12-pin"
+            ]
+          },
+          "fields": {
+            "STATE": [
+              "off",
+              null
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        },
+        "red-p12-pin": {
+          "opcode": "arcSensors_menu_digitalPin",
+          "next": null,
+          "parent": "red-p12",
+          "inputs": {},
+          "fields": {
+            "digitalPin": [
+              "12",
+              null
+            ]
+          },
+          "shadow": true,
+          "topLevel": false
+        },
+        "red-cos": {
+          "opcode": "looks_switchcostumeto",
+          "next": null,
+          "parent": "red-p12",
+          "inputs": {
+            "COSTUME": [
+              1,
+              "red-cos-menu"
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "red-cos-menu": {
+          "opcode": "looks_costume",
+          "next": null,
+          "parent": "red-cos",
+          "inputs": {},
+          "fields": {
+            "COSTUME": [
+              "traffic-light-red",
+              null
+            ]
+          },
+          "shadow": true,
+          "topLevel": false
+        }
+      }
+    },
+    {
+      "n": 11,
+      "slug": "yellow",
+      "crop": "script",
+      "rawBlocks": {
+        "flag": {
+          "opcode": "event_whenflagclicked",
+          "next": "fv",
+          "parent": null,
+          "inputs": {},
+          "fields": {},
+          "shadow": false,
+          "topLevel": true,
+          "x": 60,
+          "y": 40
+        },
+        "fv": {
+          "opcode": "control_forever",
+          "next": null,
+          "parent": "flag",
+          "inputs": {
+            "SUBSTACK": [
+              2,
+              "set"
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "set": {
+          "opcode": "data_setvariableto",
+          "next": "say",
+          "parent": "fv",
+          "inputs": {
+            "VALUE": [
+              3,
+              "dist",
+              [
+                10,
+                "0"
+              ]
+            ]
+          },
+          "fields": {
+            "VARIABLE": [
+              "distance",
+              "tl-var-distance"
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        },
+        "dist": {
+          "opcode": "arcSensors_distance",
+          "next": null,
+          "parent": "set",
+          "inputs": {
+            "TRIG": [
+              1,
+              "dist-trig"
+            ],
+            "ECHO": [
+              1,
+              "dist-echo"
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "dist-trig": {
+          "opcode": "arcSensors_menu_digitalPin",
+          "next": null,
+          "parent": "dist",
+          "inputs": {},
+          "fields": {
+            "digitalPin": [
+              "16",
+              null
+            ]
+          },
+          "shadow": true,
+          "topLevel": false
+        },
+        "dist-echo": {
+          "opcode": "arcSensors_menu_digitalPin",
+          "next": null,
+          "parent": "dist",
+          "inputs": {},
+          "fields": {
+            "digitalPin": [
+              "17",
+              null
+            ]
+          },
+          "shadow": true,
+          "topLevel": false
+        },
+        "say": {
+          "opcode": "looks_say",
+          "next": "if1",
+          "parent": "set",
+          "inputs": {
+            "MESSAGE": [
+              3,
+              [
+                12,
+                "distance",
+                "tl-var-distance"
+              ],
+              [
+                10,
+                ""
+              ]
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "if1": {
+          "opcode": "control_if_else",
+          "next": null,
+          "parent": "say",
+          "inputs": {
+            "CONDITION": [
+              2,
+              "lt5"
+            ],
+            "SUBSTACK": [
+              2,
+              "red-p14"
+            ],
+            "SUBSTACK2": [
+              2,
+              "if2"
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "lt5": {
+          "opcode": "operator_lt",
+          "next": null,
+          "parent": "if1",
+          "inputs": {
+            "OPERAND1": [
+              3,
+              [
+                12,
+                "distance",
+                "tl-var-distance"
+              ],
+              [
+                10,
+                ""
+              ]
+            ],
+            "OPERAND2": [
+              1,
+              [
+                10,
+                "5"
+              ]
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "red-p14": {
+          "opcode": "arcSensors_setPin",
+          "next": "red-p13",
+          "parent": "if1",
+          "inputs": {
+            "PIN": [
+              1,
+              "red-p14-pin"
+            ]
+          },
+          "fields": {
+            "STATE": [
+              "on",
+              null
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        },
+        "red-p14-pin": {
+          "opcode": "arcSensors_menu_digitalPin",
+          "next": null,
+          "parent": "red-p14",
+          "inputs": {},
+          "fields": {
+            "digitalPin": [
+              "14",
+              null
+            ]
+          },
+          "shadow": true,
+          "topLevel": false
+        },
+        "red-p13": {
+          "opcode": "arcSensors_setPin",
+          "next": "red-p12",
+          "parent": "red-p14",
+          "inputs": {
+            "PIN": [
+              1,
+              "red-p13-pin"
+            ]
+          },
+          "fields": {
+            "STATE": [
+              "off",
+              null
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        },
+        "red-p13-pin": {
+          "opcode": "arcSensors_menu_digitalPin",
+          "next": null,
+          "parent": "red-p13",
+          "inputs": {},
+          "fields": {
+            "digitalPin": [
+              "13",
+              null
+            ]
+          },
+          "shadow": true,
+          "topLevel": false
+        },
+        "red-p12": {
+          "opcode": "arcSensors_setPin",
+          "next": "red-cos",
+          "parent": "red-p13",
+          "inputs": {
+            "PIN": [
+              1,
+              "red-p12-pin"
+            ]
+          },
+          "fields": {
+            "STATE": [
+              "off",
+              null
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        },
+        "red-p12-pin": {
+          "opcode": "arcSensors_menu_digitalPin",
+          "next": null,
+          "parent": "red-p12",
+          "inputs": {},
+          "fields": {
+            "digitalPin": [
+              "12",
+              null
+            ]
+          },
+          "shadow": true,
+          "topLevel": false
+        },
+        "red-cos": {
+          "opcode": "looks_switchcostumeto",
+          "next": null,
+          "parent": "red-p12",
+          "inputs": {
+            "COSTUME": [
+              1,
+              "red-cos-menu"
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "red-cos-menu": {
+          "opcode": "looks_costume",
+          "next": null,
+          "parent": "red-cos",
+          "inputs": {},
+          "fields": {
+            "COSTUME": [
+              "traffic-light-red",
+              null
+            ]
+          },
+          "shadow": true,
+          "topLevel": false
+        },
+        "if2": {
+          "opcode": "control_if_else",
+          "next": null,
+          "parent": "if1",
+          "inputs": {
+            "CONDITION": [
+              2,
+              "lt10"
+            ],
+            "SUBSTACK": [
+              2,
+              "yellow-p14"
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "lt10": {
+          "opcode": "operator_lt",
+          "next": null,
+          "parent": "if2",
+          "inputs": {
+            "OPERAND1": [
+              3,
+              [
+                12,
+                "distance",
+                "tl-var-distance"
+              ],
+              [
+                10,
+                ""
+              ]
+            ],
+            "OPERAND2": [
+              1,
+              [
+                10,
+                "10"
+              ]
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "yellow-p14": {
+          "opcode": "arcSensors_setPin",
+          "next": "yellow-p13",
+          "parent": "if2",
+          "inputs": {
+            "PIN": [
+              1,
+              "yellow-p14-pin"
+            ]
+          },
+          "fields": {
+            "STATE": [
+              "off",
+              null
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        },
+        "yellow-p14-pin": {
+          "opcode": "arcSensors_menu_digitalPin",
+          "next": null,
+          "parent": "yellow-p14",
+          "inputs": {},
+          "fields": {
+            "digitalPin": [
+              "14",
+              null
+            ]
+          },
+          "shadow": true,
+          "topLevel": false
+        },
+        "yellow-p13": {
+          "opcode": "arcSensors_setPin",
+          "next": "yellow-p12",
+          "parent": "yellow-p14",
+          "inputs": {
+            "PIN": [
+              1,
+              "yellow-p13-pin"
+            ]
+          },
+          "fields": {
+            "STATE": [
+              "on",
+              null
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        },
+        "yellow-p13-pin": {
+          "opcode": "arcSensors_menu_digitalPin",
+          "next": null,
+          "parent": "yellow-p13",
+          "inputs": {},
+          "fields": {
+            "digitalPin": [
+              "13",
+              null
+            ]
+          },
+          "shadow": true,
+          "topLevel": false
+        },
+        "yellow-p12": {
+          "opcode": "arcSensors_setPin",
+          "next": "yellow-cos",
+          "parent": "yellow-p13",
+          "inputs": {
+            "PIN": [
+              1,
+              "yellow-p12-pin"
+            ]
+          },
+          "fields": {
+            "STATE": [
+              "off",
+              null
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        },
+        "yellow-p12-pin": {
+          "opcode": "arcSensors_menu_digitalPin",
+          "next": null,
+          "parent": "yellow-p12",
+          "inputs": {},
+          "fields": {
+            "digitalPin": [
+              "12",
+              null
+            ]
+          },
+          "shadow": true,
+          "topLevel": false
+        },
+        "yellow-cos": {
+          "opcode": "looks_switchcostumeto",
+          "next": null,
+          "parent": "yellow-p12",
+          "inputs": {
+            "COSTUME": [
+              1,
+              "yellow-cos-menu"
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "yellow-cos-menu": {
+          "opcode": "looks_costume",
+          "next": null,
+          "parent": "yellow-cos",
+          "inputs": {},
+          "fields": {
+            "COSTUME": [
+              "traffic-light-yellow",
+              null
+            ]
+          },
+          "shadow": true,
+          "topLevel": false
+        }
+      }
+    },
+    {
+      "n": 12,
+      "slug": "green",
+      "crop": "script",
+      "rawBlocks": {
+        "flag": {
+          "opcode": "event_whenflagclicked",
+          "next": "fv",
+          "parent": null,
+          "inputs": {},
+          "fields": {},
+          "shadow": false,
+          "topLevel": true,
+          "x": 60,
+          "y": 40
+        },
+        "fv": {
+          "opcode": "control_forever",
+          "next": null,
+          "parent": "flag",
+          "inputs": {
+            "SUBSTACK": [
+              2,
+              "set"
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "set": {
+          "opcode": "data_setvariableto",
+          "next": "say",
+          "parent": "fv",
+          "inputs": {
+            "VALUE": [
+              3,
+              "dist",
+              [
+                10,
+                "0"
+              ]
+            ]
+          },
+          "fields": {
+            "VARIABLE": [
+              "distance",
+              "tl-var-distance"
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        },
+        "dist": {
+          "opcode": "arcSensors_distance",
+          "next": null,
+          "parent": "set",
+          "inputs": {
+            "TRIG": [
+              1,
+              "dist-trig"
+            ],
+            "ECHO": [
+              1,
+              "dist-echo"
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "dist-trig": {
+          "opcode": "arcSensors_menu_digitalPin",
+          "next": null,
+          "parent": "dist",
+          "inputs": {},
+          "fields": {
+            "digitalPin": [
+              "16",
+              null
+            ]
+          },
+          "shadow": true,
+          "topLevel": false
+        },
+        "dist-echo": {
+          "opcode": "arcSensors_menu_digitalPin",
+          "next": null,
+          "parent": "dist",
+          "inputs": {},
+          "fields": {
+            "digitalPin": [
+              "17",
+              null
+            ]
+          },
+          "shadow": true,
+          "topLevel": false
+        },
+        "say": {
+          "opcode": "looks_say",
+          "next": "if1",
+          "parent": "set",
+          "inputs": {
+            "MESSAGE": [
+              3,
+              [
+                12,
+                "distance",
+                "tl-var-distance"
+              ],
+              [
+                10,
+                ""
+              ]
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "if1": {
+          "opcode": "control_if_else",
+          "next": null,
+          "parent": "say",
+          "inputs": {
+            "CONDITION": [
+              2,
+              "lt5"
+            ],
+            "SUBSTACK": [
+              2,
+              "red-p14"
+            ],
+            "SUBSTACK2": [
+              2,
+              "if2"
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "lt5": {
+          "opcode": "operator_lt",
+          "next": null,
+          "parent": "if1",
+          "inputs": {
+            "OPERAND1": [
+              3,
+              [
+                12,
+                "distance",
+                "tl-var-distance"
+              ],
+              [
+                10,
+                ""
+              ]
+            ],
+            "OPERAND2": [
+              1,
+              [
+                10,
+                "5"
+              ]
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "red-p14": {
+          "opcode": "arcSensors_setPin",
+          "next": "red-p13",
+          "parent": "if1",
+          "inputs": {
+            "PIN": [
+              1,
+              "red-p14-pin"
+            ]
+          },
+          "fields": {
+            "STATE": [
+              "on",
+              null
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        },
+        "red-p14-pin": {
+          "opcode": "arcSensors_menu_digitalPin",
+          "next": null,
+          "parent": "red-p14",
+          "inputs": {},
+          "fields": {
+            "digitalPin": [
+              "14",
+              null
+            ]
+          },
+          "shadow": true,
+          "topLevel": false
+        },
+        "red-p13": {
+          "opcode": "arcSensors_setPin",
+          "next": "red-p12",
+          "parent": "red-p14",
+          "inputs": {
+            "PIN": [
+              1,
+              "red-p13-pin"
+            ]
+          },
+          "fields": {
+            "STATE": [
+              "off",
+              null
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        },
+        "red-p13-pin": {
+          "opcode": "arcSensors_menu_digitalPin",
+          "next": null,
+          "parent": "red-p13",
+          "inputs": {},
+          "fields": {
+            "digitalPin": [
+              "13",
+              null
+            ]
+          },
+          "shadow": true,
+          "topLevel": false
+        },
+        "red-p12": {
+          "opcode": "arcSensors_setPin",
+          "next": "red-cos",
+          "parent": "red-p13",
+          "inputs": {
+            "PIN": [
+              1,
+              "red-p12-pin"
+            ]
+          },
+          "fields": {
+            "STATE": [
+              "off",
+              null
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        },
+        "red-p12-pin": {
+          "opcode": "arcSensors_menu_digitalPin",
+          "next": null,
+          "parent": "red-p12",
+          "inputs": {},
+          "fields": {
+            "digitalPin": [
+              "12",
+              null
+            ]
+          },
+          "shadow": true,
+          "topLevel": false
+        },
+        "red-cos": {
+          "opcode": "looks_switchcostumeto",
+          "next": null,
+          "parent": "red-p12",
+          "inputs": {
+            "COSTUME": [
+              1,
+              "red-cos-menu"
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "red-cos-menu": {
+          "opcode": "looks_costume",
+          "next": null,
+          "parent": "red-cos",
+          "inputs": {},
+          "fields": {
+            "COSTUME": [
+              "traffic-light-red",
+              null
+            ]
+          },
+          "shadow": true,
+          "topLevel": false
+        },
+        "if2": {
+          "opcode": "control_if_else",
+          "next": null,
+          "parent": "if1",
+          "inputs": {
+            "CONDITION": [
+              2,
+              "lt10"
+            ],
+            "SUBSTACK": [
+              2,
+              "yellow-p14"
+            ],
+            "SUBSTACK2": [
+              2,
+              "green-p14"
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "lt10": {
+          "opcode": "operator_lt",
+          "next": null,
+          "parent": "if2",
+          "inputs": {
+            "OPERAND1": [
+              3,
+              [
+                12,
+                "distance",
+                "tl-var-distance"
+              ],
+              [
+                10,
+                ""
+              ]
+            ],
+            "OPERAND2": [
+              1,
+              [
+                10,
+                "10"
+              ]
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "yellow-p14": {
+          "opcode": "arcSensors_setPin",
+          "next": "yellow-p13",
+          "parent": "if2",
+          "inputs": {
+            "PIN": [
+              1,
+              "yellow-p14-pin"
+            ]
+          },
+          "fields": {
+            "STATE": [
+              "off",
+              null
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        },
+        "yellow-p14-pin": {
+          "opcode": "arcSensors_menu_digitalPin",
+          "next": null,
+          "parent": "yellow-p14",
+          "inputs": {},
+          "fields": {
+            "digitalPin": [
+              "14",
+              null
+            ]
+          },
+          "shadow": true,
+          "topLevel": false
+        },
+        "yellow-p13": {
+          "opcode": "arcSensors_setPin",
+          "next": "yellow-p12",
+          "parent": "yellow-p14",
+          "inputs": {
+            "PIN": [
+              1,
+              "yellow-p13-pin"
+            ]
+          },
+          "fields": {
+            "STATE": [
+              "on",
+              null
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        },
+        "yellow-p13-pin": {
+          "opcode": "arcSensors_menu_digitalPin",
+          "next": null,
+          "parent": "yellow-p13",
+          "inputs": {},
+          "fields": {
+            "digitalPin": [
+              "13",
+              null
+            ]
+          },
+          "shadow": true,
+          "topLevel": false
+        },
+        "yellow-p12": {
+          "opcode": "arcSensors_setPin",
+          "next": "yellow-cos",
+          "parent": "yellow-p13",
+          "inputs": {
+            "PIN": [
+              1,
+              "yellow-p12-pin"
+            ]
+          },
+          "fields": {
+            "STATE": [
+              "off",
+              null
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        },
+        "yellow-p12-pin": {
+          "opcode": "arcSensors_menu_digitalPin",
+          "next": null,
+          "parent": "yellow-p12",
+          "inputs": {},
+          "fields": {
+            "digitalPin": [
+              "12",
+              null
+            ]
+          },
+          "shadow": true,
+          "topLevel": false
+        },
+        "yellow-cos": {
+          "opcode": "looks_switchcostumeto",
+          "next": null,
+          "parent": "yellow-p12",
+          "inputs": {
+            "COSTUME": [
+              1,
+              "yellow-cos-menu"
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "yellow-cos-menu": {
+          "opcode": "looks_costume",
+          "next": null,
+          "parent": "yellow-cos",
+          "inputs": {},
+          "fields": {
+            "COSTUME": [
+              "traffic-light-yellow",
+              null
+            ]
+          },
+          "shadow": true,
+          "topLevel": false
+        },
+        "green-p14": {
+          "opcode": "arcSensors_setPin",
+          "next": "green-p13",
+          "parent": "if2",
+          "inputs": {
+            "PIN": [
+              1,
+              "green-p14-pin"
+            ]
+          },
+          "fields": {
+            "STATE": [
+              "off",
+              null
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        },
+        "green-p14-pin": {
+          "opcode": "arcSensors_menu_digitalPin",
+          "next": null,
+          "parent": "green-p14",
+          "inputs": {},
+          "fields": {
+            "digitalPin": [
+              "14",
+              null
+            ]
+          },
+          "shadow": true,
+          "topLevel": false
+        },
+        "green-p13": {
+          "opcode": "arcSensors_setPin",
+          "next": "green-p12",
+          "parent": "green-p14",
+          "inputs": {
+            "PIN": [
+              1,
+              "green-p13-pin"
+            ]
+          },
+          "fields": {
+            "STATE": [
+              "off",
+              null
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        },
+        "green-p13-pin": {
+          "opcode": "arcSensors_menu_digitalPin",
+          "next": null,
+          "parent": "green-p13",
+          "inputs": {},
+          "fields": {
+            "digitalPin": [
+              "13",
+              null
+            ]
+          },
+          "shadow": true,
+          "topLevel": false
+        },
+        "green-p12": {
+          "opcode": "arcSensors_setPin",
+          "next": "green-cos",
+          "parent": "green-p13",
+          "inputs": {
+            "PIN": [
+              1,
+              "green-p12-pin"
+            ]
+          },
+          "fields": {
+            "STATE": [
+              "on",
+              null
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        },
+        "green-p12-pin": {
+          "opcode": "arcSensors_menu_digitalPin",
+          "next": null,
+          "parent": "green-p12",
+          "inputs": {},
+          "fields": {
+            "digitalPin": [
+              "12",
+              null
+            ]
+          },
+          "shadow": true,
+          "topLevel": false
+        },
+        "green-cos": {
+          "opcode": "looks_switchcostumeto",
+          "next": null,
+          "parent": "green-p12",
+          "inputs": {
+            "COSTUME": [
+              1,
+              "green-cos-menu"
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "green-cos-menu": {
+          "opcode": "looks_costume",
+          "next": null,
+          "parent": "green-cos",
+          "inputs": {},
+          "fields": {
+            "COSTUME": [
+              "traffic-light-green",
+              null
+            ]
+          },
+          "shadow": true,
+          "topLevel": false
+        }
+      }
+    },
+    {
+      "n": 13,
+      "slug": "run-red",
+      "crop": "stage+sim",
+      "clickFlag": true,
+      "simDistances": [
+        3
+      ],
+      "sameBlocksAs": 12
+    },
+    {
+      "n": 14,
+      "slug": "run-yellow",
+      "crop": "stage+sim",
+      "clickFlag": true,
+      "simDistances": [
+        7,
+        20
+      ],
+      "sameBlocksAs": 12
+    }
+  ]
+}

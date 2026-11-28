@@ -472,6 +472,27 @@ const caseTutorialLink = async (browser, baseUrl) => {
     }
 };
 
+const caseTrafficLightTutorial = async (browser, baseUrl) => {
+    const {context, page} = await open(
+        browser, baseUrl, {signedIn: true, current: dto(CURRENT_ID, 'My e2e project', 'E2ESprite')}, '?tutorial=trafficLight'
+    );
+    try {
+        await waitForEditor(page, 'My e2e project');
+        await withDiagnostics(page, async () => {
+            await page.waitForSelector('[class*="card_step-title"]', {timeout: 60000});
+        });
+        const title = ((await page.locator('[class*="card_step-title"]').first().textContent()) || '').trim();
+        assert(/^Get the parts: a breadboard, a Pico W, an HC-SR04 distance sensor/.test(title), `the first card says "${title}"`);
+        // The parts photo is bundled and loads.
+        const image = page.locator('[class*="card_step-image"]').first();
+        await waitUntil(() => image.evaluate(img => img.complete && img.naturalWidth > 0), 15000, 'the step 1 photo');
+        const width = await image.evaluate(img => img.naturalWidth);
+        return `step 1 photo ${width} px wide`;
+    } finally {
+        await context.close();
+    }
+};
+
 const caseLive = async (browser, baseUrl) => {
     const response = await fetch(baseUrl);
     assert(response.ok, `${baseUrl} answered ${response.status}`);
@@ -534,6 +555,7 @@ const main = async () => {
             await run('(e) read-only view: teaching GET, player mode, no writes', () => caseReadOnlyView(browser, baseUrl));
             await run('(f) simulated board: panel shows, Board says simulated, block reads the slider', () => caseSimulatedBoard(browser, baseUrl));
             await run('(g) tutorial deep link: the getStarted deck opens at step 1', () => caseTutorialLink(browser, baseUrl));
+            await run('(h) tutorial deep link: the trafficLight deck opens at step 1 with its photo', () => caseTrafficLightTutorial(browser, baseUrl));
         }
     } finally {
         await browser.close();
