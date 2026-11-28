@@ -192,6 +192,7 @@ const buttonGame = {
     ]
 };
 
+/* eslint-disable @stylistic/max-len -- step titles are single strings for translation */
 const trafficLight = {
     name: (
         <FormattedMessage
@@ -347,5 +348,6 @@ const trafficLight = {
         }
     ]
 };
+/* eslint-enable @stylistic/max-len */
 
 export default {getStarted, sensorsIntro, buttonGame, trafficLight};
