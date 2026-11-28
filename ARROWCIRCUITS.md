@@ -19,7 +19,16 @@ It is served as static files at https://sensors.arrowcircuits.com and is part of
 - Libraries: the sprite, costume, backdrop and sound indexes are swapped for `packages/arc-library/index/*.json` through a `NormalModuleReplacementPlugin`; the places that pick the first library item are guarded against an empty library. `packages/arc-library` holds the mascots (under `MASCOTS.md`, outside the AGPL), original art and synthesized sounds (under this repo's AGPL), and the manifests `manifest/*.json`. `scripts/build-library.js` generates `index/*.json` and `LICENSES.md` (both committed) and `build/library/<md5>.<ext>` (not committed), and refuses any upstream library md5. Root `npm run library` runs it, and root `npm run build` runs it first. Counts: 43 sprites, 100 costumes, 20 backdrops, 44 sounds, 164 files, about 2.1 MB. The app's `copy-library.js` copies the files to `/library/<md5>.<ext>` and fails on an upstream md5.
 - Library tags: the tag tabs are sprites (mascots, electronics, space, shapes, fantasy), backdrops (space, indoors, outdoors, patterns, fantasy) and sounds (effects, space, notes, wacky).
 - Default project: sprite "Spaceman" (standing, md5 `38fc42858ba877b1a2edd5614264cbc7`) on the Space backdrop (`828487a219b08b21fb7e60c049b28d64.svg`) with the Beep sound (`105a3912842938bd11c7213942737619.wav`).
-- Decks: `getStarted` (urlId `getStarted`, five image steps) is shown. `sensorsIntro` and `buttonGame` are defined but hidden (named export `arcHiddenDecks`; Phase 3 adds them). Step screenshots exist per locale (en, es, fr, ru) and are taken by `npm run screenshots` (`packages/arc-sensors-app/screenshots`, Playwright in the container).
+- Decks: `getStarted`, `sensorsIntro` and `buttonGame` are all shown. Step screenshots exist per locale (en, es, fr, ru) and are taken by `npm run screenshots` (`packages/arc-sensors-app/screenshots`, Playwright in the container). Screenshots for all three decks are taken with the simulated board.
+- Sensors extension (Phase 3), built in as `arcSensors` (`packages/scratch-vm/src/extensions/arc_sensors/`):
+  - Registered in `extension-manager.js`, first in the extension library. The Board control loads it at editor start, so it is in every toolbox.
+  - Connection: Web Serial at 115200 to stock MicroPython in the raw REPL. One command queue with per-command timeouts. Ctrl-C on the stop sign and on disconnect. A replugged board reconnects. Raw-REPL entry is tried twice, for boards that reset when the port opens.
+  - Board detection: `os.uname().machine` picks a profile: `pico`, `picow`, `pico2`, `pico2w`, `generic` or `sim`. ESP32 and other MicroPython boards use `generic`.
+  - 12 opcodes: `connect`, `whenConnected`, `temperature`, `analogRead`, `digitalRead`, `buttonPressed`, `whenPin`, `setPin`, `setLed`, `setPwm`, `distance`, `dht`, with their menus (temperature unit, analog pin and scale, digital pin, level, on/off, DHT type and value).
+  - The hats poll at about 20 Hz, and only while a script uses them. Readings are cached within one frame. DHT readings are cached for 2 s. When no board is connected, reporters give 0 or false and commands do nothing.
+  - Board control in the menu bar: "Board: not connected", "connecting…", the board name, or "simulated". Its menu has Connect a board, Use the simulated board, Disconnect and How to set up a board. It shows an error message when a connection fails, including "only one page can use a board at a time" when BIPES or another tab has the port, no Web Serial (Firefox, Safari) and no MicroPython.
+  - Simulated board panel under the stage. `?board=sim` starts the editor with the simulated board.
+  - Strings are in `packages/scratch-gui/src/lib/arc-l10n/sensors.json` (en, es, fr, ru).
 - Messages: ours are in `packages/scratch-gui/src/lib/arc-l10n` (en, es, fr, ru) and are merged by `withArcMessages` in `reducers/locales.js`.
 - Music extension: kept. Its samples ship in this AGPL repo (`packages/scratch-vm/src/extensions/scratch3_music/assets`) with no separate notice. This is a provisional decision (2026-11-28).
 
@@ -42,7 +51,8 @@ Every upstream file that is modified or deleted, with the reason. Paths are rela
 | `packages/scratch-gui/src/components/connection-modal/update-peripheral-step.jsx` | Product name. |
 | `packages/scratch-gui/src/components/crash-message/crash-message.jsx` | Product and team name. |
 | `packages/scratch-gui/src/components/loader/loader.jsx` | Loader messages naming cats, nanos and gobos removed. |
-| `packages/scratch-gui/src/components/menu-bar/menu-bar.jsx` | Logo imports point at `arc-sensors-logo.svg`, one of them aliased; alt text and "Join" label. |
+| `packages/scratch-gui/src/components/gui/gui.jsx` | `ArcSimPanel` between the stage and the sprite pane. |
+| `packages/scratch-gui/src/components/menu-bar/menu-bar.jsx` | Logo imports point at `arc-sensors-logo.svg`, one of them aliased; alt text and "Join" label; `ArcBoardControl` after the Edit menu. |
 | `packages/scratch-gui/src/components/menu-bar/user-avatar.css` | Cat-ears background removed. |
 | `packages/scratch-gui/src/components/stage-header/stage-header.jsx` | Logo, alt text and link target. |
 | `packages/scratch-gui/src/components/telemetry-modal/telemetry-modal.jsx` | Product and team name; privacy link points at arrowcircuits.com; rebranded strings rewrapped for lint. |
@@ -63,7 +73,7 @@ Every upstream file that is modified or deleted, with the reason. Paths are rela
 | `packages/scratch-gui/src/lib/default-project/project-data.ts` | Project JSON for Spaceman, new asset ids, the Beep sound. |
 | `packages/scratch-gui/src/lib/legacy-library-asset-url.ts` | No CDN host; library URLs are `library/<id>.<ext>`. |
 | `packages/scratch-gui/src/lib/libraries/backdrop-tags.js` | Our backdrop tag tabs. |
-| `packages/scratch-gui/src/lib/libraries/decks/index.jsx` | Deck set replaced by our `getStarted` deck; `sensorsIntro` and `buttonGame` hidden (`arcHiddenDecks`). |
+| `packages/scratch-gui/src/lib/libraries/decks/index.jsx` | Deck set replaced by our three decks, `getStarted`, `sensorsIntro` and `buttonGame`, all shown (`arcHiddenDecks` removed). |
 | `packages/scratch-gui/src/lib/libraries/decks/steps/` (deleted) | Upstream tutorial screenshots (some show the Scratch Cat). |
 | `packages/scratch-gui/src/lib/libraries/decks/thumbnails/` (deleted) | Upstream deck thumbnails (some show the Scratch Cat). |
 | `packages/scratch-gui/src/lib/libraries/decks/*-steps.js` (15 files, deleted) | Upstream per-locale tutorial step lists that pointed at the deleted screenshots. |
@@ -72,7 +82,7 @@ Every upstream file that is modified or deleted, with the reason. Paths are rela
 | `packages/scratch-gui/src/lib/libraries/sound-tags.js` | Our sound tag tabs. |
 | `packages/scratch-gui/src/lib/libraries/sprite-tags.js` | Our sprite tag tabs. |
 | `packages/scratch-gui/src/lib/libraries/tag-messages.js` | Messages for our tag names. |
-| `packages/scratch-gui/src/lib/libraries/extensions/index.jsx` | Removed text2speech, translate, microbit, gdxfor, ev3, boost, wedo2 entries and their icons. |
+| `packages/scratch-gui/src/lib/libraries/extensions/index.jsx` | Removed text2speech, translate, microbit, gdxfor, ev3, boost, wedo2 entries and their icons. Added the Sensors entry first, with its icons. |
 | `packages/scratch-gui/src/lib/microbit-update.js` | Micro:bit hex import replaced by `''`; micro:bit removed. |
 | `packages/scratch-gui/src/lib/project-fetcher-hoc.jsx` | Default asset and project hosts are empty. |
 | `packages/scratch-gui/src/lib/titled-hoc.jsx` | Default title "Arrow Sensors Project". |
@@ -81,10 +91,10 @@ Every upstream file that is modified or deleted, with the reason. Paths are rela
 | `packages/scratch-gui/test/unit/util/translate-video.test.js` | Rewritten for the emptied module. |
 | `packages/scratch-gui/webpack.config.js` | `NormalModuleReplacementPlugin` for the library indexes; dist copies `arc-library/index/*.json`. |
 | `packages/scratch-vm/src/engine/runtime.js` | Removed the scratch.mit.edu extension-service fetch queues. |
-| `packages/scratch-vm/src/extension-support/extension-manager.js` | Dropped the removed extensions from `builtinExtensions`. |
+| `packages/scratch-vm/src/extension-support/extension-manager.js` | Dropped the removed extensions from `builtinExtensions`; added `arcSensors`. |
 | `packages/scratch-vm/src/util/scratch-link-websocket.js` | Device-manager host changed to `127.0.0.1`. |
 
-New files inside upstream packages: `packages/scratch-gui/src/components/menu-bar/arc-sensors-logo.svg`, `packages/scratch-gui/src/lib/arc-rebrand.js`, `packages/scratch-gui/src/lib/arc-l10n/` (`index.js`, `decks.json`, `default-project.json`, `library.json`), `packages/scratch-gui/src/lib/default-project/828487a219b08b21fb7e60c049b28d64.svg` (our Space backdrop), `.../38fc42858ba877b1a2edd5614264cbc7.svg` (Spaceman costume), `.../105a3912842938bd11c7213942737619.wav` (Beep), `packages/scratch-gui/src/lib/libraries/decks/arc-steps.js`, `.../decks/arc-steps/` (step screenshots), `.../decks/arc-thumbnails/` (deck thumbnails), `packages/scratch-gui/test/unit/arc-default-project.test.js`, `packages/scratch-gui/test/unit/util/arc-rebrand.test.js`, `packages/scratch-gui/test/unit/util/arc-decks.test.js`. The Phase 1 white backdrop `373aad46a05f3ffbeecac8ef4f06b8f7.svg` was ours and is deleted.
+New files inside upstream packages: `packages/scratch-gui/src/components/menu-bar/arc-sensors-logo.svg`, `packages/scratch-gui/src/lib/arc-rebrand.js`, `packages/scratch-gui/src/lib/arc-l10n/` (`index.js`, `decks.json`, `default-project.json`, `library.json`), `packages/scratch-gui/src/lib/default-project/828487a219b08b21fb7e60c049b28d64.svg` (our Space backdrop), `.../38fc42858ba877b1a2edd5614264cbc7.svg` (Spaceman costume), `.../105a3912842938bd11c7213942737619.wav` (Beep), `packages/scratch-gui/src/lib/libraries/decks/arc-steps.js`, `.../decks/arc-steps/` (step screenshots), `.../decks/arc-thumbnails/` (deck thumbnails), `packages/scratch-gui/test/unit/arc-default-project.test.js`, `packages/scratch-gui/test/unit/util/arc-rebrand.test.js`, `packages/scratch-gui/test/unit/util/arc-decks.test.js`. Phase 3 adds `packages/scratch-vm/src/extensions/arc_sensors/` (`errors`, `transport`, `python`, `profiles`, `sim-board`, `board`, `index`), `packages/scratch-vm/test/unit/extension_arc_sensors_{transport,python,board,blocks,integration,l10n}.js`, `packages/scratch-vm/test/fixtures/arc-sensors/` (fake serial and raw-REPL transcripts), `packages/scratch-gui/src/components/arc-sensors/` (`board-control`, `sim-panel`), `packages/scratch-gui/src/lib/arc-sensors/board-access.js`, `packages/scratch-gui/src/lib/arc-l10n/sensors.json`, `packages/scratch-gui/src/lib/libraries/extensions/arc-sensors/` (icons), `packages/scratch-gui/test/unit/components/arc-board-control.test.jsx`, `.../arc-sim-panel.test.jsx` and `packages/scratch-gui/test/unit/util/arc-sensors-l10n.test.js`. In the app: `src/micropython-setup.html` (served at `/micropython-setup.html`), `test/micropython-setup.test.js` and the screenshot fixtures `sensors-intro.json` and `button-game.json`. The Phase 1 white backdrop `373aad46a05f3ffbeecac8ef4f06b8f7.svg` was ours and is deleted.
 
 Our own workspaces and files: `packages/arc-sensors-app/` (the app shell above, including `scripts/copy-library.js` and `screenshots/`), `packages/arc-library/` (`manifest/*.json`, `scripts/build-library.js`, `scripts/make-sounds.js`, `mascots/`, `media/`, generated `index/*.json` and `LICENSES.md`, `MASCOTS.md`, `README.md`), and this file.
 
@@ -93,11 +103,23 @@ Our own workspaces and files: `packages/arc-sensors-app/` (the app shell above, 
 
 - `packages/arc-sensors-app/test`: jest (storage, version file, no-phone-home scan, `arc-library.test.js` for the library).
 - scratch-gui unit tests: `cards.test.jsx` video test skipped, `translate-video.test.js` rewritten, `arc-rebrand.test.js` added, `arc-default-project.test.js` updated for the new default project, `util/arc-decks.test.js` added.
-- Test counts (Phase 2): arc-sensors-app jest 4 suites, 18 passed; scratch-gui unit 53 suites, 343 passed, 2 skipped.
+- Test counts (Phase 3): scratch-vm `tap:unit` 3,068 passed, 0 failed (was 2,368; the six `arc_sensors` files add 700 assertions); scratch-gui unit 56 suites, 370 passed, 2 skipped (the Phase 1 skips); arc-sensors-app jest 5 suites, 24 passed; eslint 0 errors in scratch-gui and scratch-vm.
+
+## Setting up a board (MicroPython)
+
+1. Use Chrome or Edge on a computer.
+2. Hold BOOTSEL while you plug the Pico in.
+3. A drive appears: RPI-RP2 (Pico, Pico W) or RP2350 (Pico 2, Pico 2 W).
+4. Download the MicroPython UF2 for that exact board from https://www.raspberrypi.com/documentation/microcontrollers/micropython.html and drag it onto the drive.
+5. The board restarts as a MicroPython board.
+6. In Arrow Sensors choose Board > Connect a board, pick the port and allow it.
+7. The Board control shows the board name.
+
+Only one page can use the board at a time. Close BIPES (or Thonny, or another tab) first. Other MicroPython boards connect as "MicroPython board" (generic pins, and no temperature unless it is an ESP32). With no hardware, use Board > Use the simulated board, or open `/?board=sim`. The same steps are on `/micropython-setup.html` in en, es, fr and ru.
 
 ## Build and deploy
 
-Node 24 only, in Podman, through the portal repo's `scripts\Invoke-SensorsNode.ps1` (`npm ci --no-audit && npm run build`, about 13 minutes fresh). Output: `packages/arc-sensors-app/build` (about 33 MB, 357 files, of which 164 are library media). The scratch-parser schema `$id` rewrite (`https://scratch.mit.edu/` to `https://arrowcircuits.com/schemas/`) happens in `packages/arc-sensors-app/webpack.config.js`'s copy step, and `.hex` files are never copied. Deploy with the portal repo's `scripts\Deploy-Sensors.ps1` (`-WhatIf` first).
+Node 24 only, in Podman, through the portal repo's `scripts\Invoke-SensorsNode.ps1` (`npm ci --no-audit && npm run build`, about 13 minutes fresh). Output: `packages/arc-sensors-app/build` (about 35 MB, 378 files, of which 164 are library media). The scratch-parser schema `$id` rewrite (`https://scratch.mit.edu/` to `https://arrowcircuits.com/schemas/`) happens in `packages/arc-sensors-app/webpack.config.js`'s copy step, and `.hex` files are never copied. Deploy with the portal repo's `scripts\Deploy-Sensors.ps1` (`-WhatIf` first).
 
 ## Merging upstream
 
