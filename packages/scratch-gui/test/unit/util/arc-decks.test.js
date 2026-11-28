@@ -1,6 +1,7 @@
 import {FormattedMessage} from 'react-intl';
 import decks from '../../../src/lib/libraries/decks/index.jsx';
 import {translateImage} from '../../../src/lib/libraries/decks/translate-image.js';
+import {esImages, frImages, ruImages} from '../../../src/lib/libraries/decks/arc-steps.js';
 import {withArcMessages} from '../../../src/lib/arc-l10n';
 import deckMessages from '../../../src/lib/arc-l10n/decks.json';
 
@@ -14,11 +15,12 @@ const messageIds = deck => {
 };
 
 describe('Arrow Sensors tutorial decks', () => {
-    test('the default export is the three visible decks, getStarted first', () => {
-        expect(Object.keys(decks)).toEqual(['getStarted', 'sensorsIntro', 'buttonGame']);
+    test('the default export is the four visible decks, getStarted first', () => {
+        expect(Object.keys(decks)).toEqual(['getStarted', 'sensorsIntro', 'buttonGame', 'trafficLight']);
         expect(decks.getStarted.category).toBe('gettingStarted');
         expect(decks.sensorsIntro.category).toBe('basics');
         expect(decks.buttonGame.category).toBe('basics');
+        expect(decks.trafficLight.category).toBe('intermediate');
         Object.keys(decks).forEach(key => {
             expect(decks[key].urlId).toBe(key);
         });
@@ -46,6 +48,26 @@ describe('Arrow Sensors tutorial decks', () => {
                 LOCALES.concat(['es-419', 'ja']).forEach(locale => {
                     expect(translateImage(step.image, locale)).toBeTruthy();
                 });
+            });
+        });
+    });
+
+    test('trafficLight: 14 steps, photos shared by every locale, screenshots per locale', () => {
+        const steps = decks.trafficLight.steps;
+        expect(steps).toHaveLength(14);
+        const photos = ['trafficLightParts', 'trafficLightWires', 'trafficLightLeds', 'trafficLightSensor',
+            'trafficLightUsb'];
+        expect(steps.slice(0, 5).map(step => step.image)).toEqual(photos);
+        expect(steps[5].image).toBe('sensorsIntroConnect');
+        photos.forEach(image => {
+            ['es', 'fr', 'ru'].forEach(locale => {
+                expect(translateImage(image, locale)).toBe(translateImage(image, 'en'));
+            });
+        });
+        steps.slice(6).forEach(step => {
+            expect(step.image).toMatch(/^trafficLight/);
+            [esImages, frImages, ruImages].forEach(images => {
+                expect(Object.prototype.hasOwnProperty.call(images, step.image)).toBe(true);
             });
         });
     });
