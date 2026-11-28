@@ -34,7 +34,7 @@ const WebGlModal = props => {
                     <p>
                         { /* eslint-disable @stylistic/max-len */ }
                         <FormattedMessage
-                            defaultMessage="Unfortunately it looks like your browser or computer <a>{webGlLink}</a>. This technology is needed for Scratch 3.0 to run."
+                            defaultMessage="Unfortunately it looks like your browser or computer <a>{webGlLink}</a>. This technology is needed for Arrow Sensors to run."
                             description="WebGL missing message"
                             id="gui.webglModal.description"
                             values={{
@@ -87,7 +87,7 @@ const WebGlModal = props => {
                                 a: previewFaqLink => (
                                     <a
                                         className={styles.faqLink}
-                                        href="//scratch.mit.edu/3faq"
+                                        href="https://arrowcircuits.com/"
                                     >
                                         {previewFaqLink}
                                     </a>

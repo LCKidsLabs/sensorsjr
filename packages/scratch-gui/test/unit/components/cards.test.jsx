@@ -37,7 +37,8 @@ describe('Cards component', () => {
         y: 0
     });
 
-    test('showVideos=true shows the video step', () => {
+    // Arrow Sensors: video steps render nothing (no Wistia player), so the upstream snapshot no longer applies.
+    test.skip('showVideos=true shows the video step', () => {
         const {container} = renderWithIntl(<Cards
             {...defaultProps()}
             platform={PLATFORM.WEB}

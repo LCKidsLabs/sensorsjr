@@ -18,7 +18,6 @@
 
 .avatar-badge-wrapper {
     display: inline-flex;
-    background: url('./cat-ears.svg') no-repeat top ;
     background-size: contain;
     align-items: flex-end;
 

@@ -64,12 +64,7 @@ import remixIcon from './icon--remix.svg';
 import dropdownCaret from './dropdown-caret.svg';
 import debugIcon from '../debug-modal/icons/icon--debug.svg';
 
-import scratchLogo from './scratch-logo.svg';
-import scratchLogoAndroid from './scratch-logo-android.svg';
-import ninetiesLogo from './nineties_logo.svg';
-import catLogo from './cat_logo.svg';
-import prehistoricLogo from './prehistoric-logo.svg';
-import oldtimeyLogo from './oldtimey-logo.svg';
+import arcLogo from './arc-sensors-logo.svg';
 
 import sharedMessages from '../../lib/shared-messages';
 
@@ -98,6 +93,13 @@ const ariaMessages = defineMessages({
         description: 'accessibility text for the my stuff button'
     }
 });
+
+const scratchLogo = arcLogo;
+const scratchLogoAndroid = arcLogo;
+const ninetiesLogo = arcLogo;
+const catLogo = arcLogo;
+const prehistoricLogo = arcLogo;
+const oldtimeyLogo = arcLogo;
 
 const getScratchLogo = platform => (platform === PLATFORM.ANDROID ? scratchLogoAndroid : scratchLogo);
 
@@ -334,7 +336,7 @@ class MenuBar extends React.Component {
                         >
                             <img
                                 id="logo_img"
-                                alt="Scratch"
+                                alt="Arrow Sensors"
                                 className={classNames(styles.scratchLogo, {
                                     [styles.clickable]: typeof this.props.onClickLogo !== 'undefined'
                                 })}
@@ -544,7 +546,7 @@ class MenuBar extends React.Component {
                                         onClick={this.props.onOpenRegistration}
                                     >
                                         <FormattedMessage
-                                            defaultMessage="Join Scratch"
+                                            defaultMessage="Join Arrow Sensors"
                                             description="Link for creating a Scratch account"
                                             id="gui.menuBar.joinScratch"
                                         />

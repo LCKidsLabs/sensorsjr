@@ -234,6 +234,7 @@ class CostumeTab extends React.Component {
         const costumes = this.mergeDynamicCostumes();
 
         const item = costumes[Math.floor(Math.random() * costumes.length)];
+        if (!item) return; // arc: the library may be empty
         const vmCostume = {
             name: item.name,
             md5: item.md5ext,
@@ -248,6 +249,7 @@ class CostumeTab extends React.Component {
         const backdrops = this.mergeDynamicBackdrops();
 
         const item = backdrops[Math.floor(Math.random() * backdrops.length)];
+        if (!item) return; // arc: the library may be empty
         const vmCostume = {
             name: item.name,
             md5: item.md5ext,

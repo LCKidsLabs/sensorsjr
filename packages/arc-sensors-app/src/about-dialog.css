@@ -1,0 +1,57 @@
+.arc-about-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 100000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.55);
+}
+
+.arc-about-dialog {
+    box-sizing: border-box;
+    max-width: 32rem;
+    margin: 1rem;
+    padding: 1.5rem;
+    border-radius: 0.5rem;
+    background: #fff;
+    color: #222;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    box-shadow: 0 0.5rem 2rem rgba(0, 0, 0, 0.4);
+}
+
+.arc-about-dialog h2 {
+    margin: 0 0 0.75rem;
+    font-size: 1.25rem;
+}
+
+.arc-about-dialog p {
+    margin: 0 0 0.75rem;
+}
+
+.arc-about-dialog a {
+    color: #0b5cad;
+}
+
+.arc-about-version {
+    color: #555;
+    font-size: 0.85rem;
+}
+
+.arc-about-close {
+    padding: 0.4rem 1.2rem;
+    border: 0;
+    border-radius: 0.25rem;
+    background: #0b5cad;
+    color: #fff;
+    font: inherit;
+    cursor: pointer;
+}
+
+.arc-about-close:focus-visible,
+.arc-about-dialog a:focus-visible {
+    outline: 3px solid #f5a623;
+    outline-offset: 2px;
+}

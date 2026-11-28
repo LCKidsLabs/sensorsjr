@@ -1640,41 +1640,8 @@ class Runtime extends EventEmitter {
         this.storage = storage;
         fetchWithTimeout.setFetch(storage.scratchFetch.scratchFetch);
         this.resetRunId();
-
-        // How many seconds should an action "cost" after we've exhausted the burst allowance?
-        // Setting this too high makes the extension frustrating to use, but setting it too low costs us real money.
-        // We should tune this over time based on user feedback and our budget.
-        const secondsPerAction = 4;
-
-        const productionDomains = ['scratch.mit.edu', 'scratch.org'];
-        const isProductionHost = typeof window !== 'undefined' &&
-            productionDomains.some(d =>
-                window.location.hostname === d || window.location.hostname.endsWith(`.${d}`)
-            );
-
-        /** @type {Parameters<typeof storage.scratchFetch.createQueue>[1]} */
-        // To override on staging, set `window._scratchExtensionServiceQueueOptions` in the browser console
-        // before the VM initializes (e.g. in a DevTools snippet that runs before page load), then reload.
-        // Example: window._scratchExtensionServiceQueueOptions = { burstLimit: 10, sustainRate: 1 }
-        // This override is ignored on production hosts.
-        // Note to folks who run into this in the wild: this is very temporary! Please don't rely on this in, say,
-        // an extension that implements add-ons for Scratch. Just for example. Anyway... we're trying to tune these
-        // numbers to find a good balance between user experience and our monetary costs. My first attempt was
-        // definitely too low; sorry! Once we're done tuning, we'll probably remove this override.
-        const extensionServiceQueueOptions = {
-            burstLimit: 3, // How many actions can be sent in a short time if we haven't done any for a while?
-            concurrency: 1, // Number of concurrent connections to the service
-            queueCostLimit: 10, // Don't queue more actions than can finish before the `fetchWithTimeout` timeout.
-            sustainRate: 1 / secondsPerAction, // See `secondsPerAction` above.
-            ...(!isProductionHost && typeof window !== 'undefined' && window._scratchExtensionServiceQueueOptions)
-        };
-
-        /** @todo The extensions should probably specify their own queue options (within existing limits) */
-        ['scratch.mit.edu', 'scratch.org'].forEach(scratchDomain => {
-            ['synthesis-service', 'translate-service'].forEach(service => {
-                storage.scratchFetch.createQueue(`${service}.${scratchDomain}`, extensionServiceQueueOptions);
-            });
-        });
+        // Arrow Sensors: the hosted extension services (text-to-speech, translate) are not bundled,
+        // so no per-service fetch queues are created.
     }
 
     // -----------------------------------------------------------------------------
@@ -1717,7 +1684,7 @@ class Runtime extends EventEmitter {
     /**
      * Restart a thread in place, maintaining its position in the list of threads.
      * This is used by `startHats` to and is necessary to ensure 2.0-like execution order.
-     * Test project: https://scratch.mit.edu/projects/130183108/
+     * Used by `startHats` to keep 2.0-like execution order.
      * @param {!Thread} thread Thread object to restart.
      * @returns {Thread} The restarted thread.
      */

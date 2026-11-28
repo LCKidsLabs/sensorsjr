@@ -7,7 +7,8 @@ import keyMirror from 'keymirror';
 
 import log from './log.js';
 
-import hexUrl from '../generated/microbit-hex-url.cjs';
+// Arrow Sensors: micro:bit extension removed; do not bundle the firmware image.
+const hexUrl = '';
 
 /**
  * @typedef {import('@microbit/microbit-universal-hex').IndividualHex} IndividualHex

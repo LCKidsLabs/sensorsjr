@@ -22,6 +22,7 @@
     "packages/scratch-render",
     "packages/scratch-vm",
     "packages/scratch-gui",
+    "packages/arc-sensors-app",
     "packages/scratch-media-lib-scripts"
   ],
   "scripts": {

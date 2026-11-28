@@ -1,10 +1,15 @@
 import {defineMessages} from 'react-intl';
 
 const messages = defineMessages({
-    meow: {
-        defaultMessage: 'Meow',
-        description: 'Name for the meow sound',
-        id: 'gui.defaultProject.meow'
+    spaceman: {
+        defaultMessage: 'Spaceman',
+        description: 'Name for the default sprite',
+        id: 'gui.defaultProject.spaceman'
+    },
+    spacemanCostume: {
+        defaultMessage: 'spaceman',
+        description: 'Name for the default sprite costume',
+        id: 'gui.defaultProject.spacemanCostume'
     },
     variable: {
         defaultMessage: 'my variable',

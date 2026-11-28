@@ -126,6 +126,7 @@ class StageSelector extends React.Component {
         const backdrops = this.mergeDynamicAssets();
 
         const item = backdrops[Math.floor(Math.random() * backdrops.length)];
+        if (!item) return; // arc: the library may be empty
         this.addBackdropFromLibraryItem(item, false);
     }
     handleEmptyBackdrop (e) {

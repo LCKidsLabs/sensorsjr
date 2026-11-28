@@ -132,3 +132,6 @@ dist
 .yarn/build-state.yml
 .yarn/install-state.gz
 .pnp.*
+
+# Arrow Sensors static site output
+packages/arc-sensors-app/build/

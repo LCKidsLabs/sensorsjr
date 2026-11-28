@@ -1,5 +1,4 @@
-/** Host serving library assets when no library asset host is configured. */
-const LEGACY_LIBRARY_ASSET_HOST = 'https://cdn.assets.scratch.mit.edu';
+// Arrow Sensors: no remote library host; library media is served relative to the page.
 
 /**
  * Build the URL a library asset is fetched from, in the shape Scratch's asset service uses.
@@ -11,7 +10,7 @@ const LEGACY_LIBRARY_ASSET_HOST = 'https://cdn.assets.scratch.mit.edu';
  */
 export const buildLibraryAssetUrl = (assetId: string, dataFormat: string, host?: string): string => {
     if (!host) {
-        return `${LEGACY_LIBRARY_ASSET_HOST}/internalapi/asset/${assetId}.${dataFormat}/get/`;
+        return `library/${assetId}.${dataFormat}`;
     }
     return `${host}/internalapi/asset/${assetId}.${dataFormat}/get/`;
 };

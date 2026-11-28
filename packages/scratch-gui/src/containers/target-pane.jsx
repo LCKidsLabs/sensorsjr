@@ -133,6 +133,7 @@ class TargetPane extends React.Component {
             (sprite.tags.indexOf('letters') === -1) && (sprite.tags.indexOf('numbers') === -1)
         );
         const item = surpriseSprites[Math.floor(Math.random() * surpriseSprites.length)];
+        if (!item) return; // arc: the library may be empty
         randomizeSpritePosition(item);
         this.props.vm.addSprite(JSON.stringify(item))
             .then(this.handleActivateBlocksTab);

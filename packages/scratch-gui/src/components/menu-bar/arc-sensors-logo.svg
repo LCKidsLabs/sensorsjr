@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1700 512" width="1700" height="512">
+<g transform="translate(20 0)">
+<g fill="#ffffff">
+<g transform="rotate(12 345 205)">
+<rect x="225" y="85" width="240" height="240" rx="30"/>
+<rect x="268" y="56" width="20" height="34"/><rect x="334" y="56" width="20" height="34"/><rect x="400" y="56" width="20" height="34"/>
+<rect x="460" y="130" width="34" height="20"/><rect x="460" y="196" width="34" height="20"/><rect x="460" y="262" width="34" height="20"/>
+<rect x="334" y="320" width="20" height="34"/><rect x="400" y="320" width="20" height="34"/>
+</g></g>
+<g fill="#ff8a3d" stroke="#ff8a3d">
+<path d="M90 435H212L322 325" fill="none" stroke-width="30" stroke-linejoin="miter"/>
+<path d="M396 251L359 362L285 288Z" stroke="none"/>
+<circle cx="90" cy="435" r="36" stroke="none"/>
+<circle cx="90" cy="435" r="12" fill="#855cd6" stroke="none"/>
+<path d="M138 462L178 412M186 462L226 412" fill="none" stroke-width="16"/>
+</g>
+</g>
+<text x="560" y="330" fill="#ffffff" font-family="Arial, Helvetica, sans-serif" font-size="150" font-weight="700" textLength="1080" lengthAdjust="spacingAndGlyphs">Arrow Sensors</text>
+</svg>

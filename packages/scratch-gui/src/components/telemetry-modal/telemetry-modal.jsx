@@ -12,13 +12,13 @@ import styles from './telemetry-modal.css';
 const messages = defineMessages({
     label: {
         id: 'gui.telemetryOptIn.label',
-        defaultMessage: 'Report statistics to improve Scratch',
+        defaultMessage: 'Report statistics to improve Arrow Sensors',
         description: 'Scratch 3.0 telemetry modal label - for accessibility'
     },
     bodyText1: {
-        defaultMessage: 'The Scratch Team is always looking to better understand how Scratch is used around the ' +
-            'world. To help support this effort, you can allow Scratch to automatically send usage information to ' +
-            'the Scratch Team.',
+        defaultMessage: 'The Arrow Sensors team is always looking to better understand how Arrow Sensors is used ' +
+            'around the world. To help support this effort, you can allow Arrow Sensors to ' +
+            'automatically send usage information to the Arrow Sensors team.',
         description: 'First paragraph of body text for telemetry opt-in modal',
         id: 'gui.telemetryOptIn.body1'
     },
@@ -35,7 +35,7 @@ const messages = defineMessages({
         id: 'gui.telemetryOptIn.privacyPolicyLink'
     },
     optInText: {
-        defaultMessage: 'Share my usage data with the Scratch Team',
+        defaultMessage: 'Share my usage data with the Arrow Sensors team',
         description: 'Text for telemetry modal opt-in button',
         id: 'gui.telemetryOptIn.optInText'
     },
@@ -45,7 +45,7 @@ const messages = defineMessages({
         id: 'gui.telemetryOptIn.optInTooltip'
     },
     optOutText: {
-        defaultMessage: 'Do not share my usage data with the Scratch Team',
+        defaultMessage: 'Do not share my usage data with the Arrow Sensors team',
         description: 'Text for telemetry modal opt-in button',
         id: 'gui.telemetryOptIn.optOutText'
     },
@@ -151,7 +151,7 @@ class TelemetryModal extends React.PureComponent {
                             privacyPolicyLink: <FormattedMessage {...messages.privacyPolicyLink} />,
                             a: privacyPolicyLink => (<a
                                 className={styles.privacyPolicyLink}
-                                href="https://scratch.mit.edu/privacy_policy/"
+                                href="https://arrowcircuits.com/"
                                 onClick={this.props.onShowPrivacyPolicy}
                                 target="_blank"
                                 rel="noopener noreferrer"

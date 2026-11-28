@@ -135,6 +135,7 @@ class SoundTab extends React.Component {
         const sounds = this.mergeDynamicAssets();
         
         const soundItem = sounds[Math.floor(Math.random() * sounds.length)];
+        if (!soundItem) return; // arc: the library may be empty
         const vmSound = {
             format: soundItem.dataFormat,
             md5: soundItem.md5ext,
