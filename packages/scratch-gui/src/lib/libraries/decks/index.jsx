@@ -209,7 +209,7 @@ const trafficLight = {
         {
             title: (
                 <FormattedMessage
-                    defaultMessage="Get the parts: a breadboard, a Pico W, an HC-SR04 distance sensor, red, yellow and green LEDs, three 330 Ω resistors and wires"
+                    defaultMessage="Get the parts: a breadboard, a Pico W, an RCWL-1601 distance sensor (it works like an HC-SR04), red, yellow and green LEDs, three 330 Ω resistors and wires"
                     description="Step 1 title of the 'Traffic Light with a Distance Sensor' how-to"
                     id="arc.howtos.trafficLight.step1"
                 />
