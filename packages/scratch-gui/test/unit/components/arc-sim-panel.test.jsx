@@ -3,7 +3,11 @@ import {EventEmitter} from 'events';
 import {act, fireEvent} from '@testing-library/react';
 
 import {renderWithIntl} from '../../helpers/intl-helpers.jsx';
-import ArcSimPanel from '../../../src/components/arc-sensors/sim-panel.jsx';
+import ArcSimPanel, {
+    DISTANCE_STEPS,
+    distanceToSlider,
+    sliderToDistance
+} from '../../../src/components/arc-sensors/sim-panel.jsx';
 
 const initialSim = () => ({
     temperatureC: 22,
@@ -59,7 +63,9 @@ describe('ArcSimPanel', () => {
         expect(q('sim-panel')).not.toBeNull();
         expect(q('sim-temperature').value).toBe('22');
         expect(q('sim-humidity').value).toBe('45');
-        expect(q('sim-distance').value).toBe('50');
+        expect(q('sim-distance').value).toBe(String(distanceToSlider(50)));
+        expect(q('sim-distance').getAttribute('aria-valuetext')).toBe('50 cm');
+        expect(q('sim-distance').parentElement.textContent).toContain('50 cm');
         expect(q('sim-analog-26').value).toBe('50');
         expect(q('sim-analog-27').value).toBe('25');
         expect(q('sim-analog-28').value).toBe('75');
@@ -68,8 +74,8 @@ describe('ArcSimPanel', () => {
         expect(q('sim-led').getAttribute('data-on')).toBe('false');
         expect(q('sim-temperature').min).toBe('-10');
         expect(q('sim-temperature').max).toBe('50');
-        expect(q('sim-distance').min).toBe('2');
-        expect(q('sim-distance').max).toBe('400');
+        expect(q('sim-distance').min).toBe('0');
+        expect(q('sim-distance').max).toBe(String(DISTANCE_STEPS));
     });
 
     test('controls have accessible labels', async () => {
@@ -85,8 +91,10 @@ describe('ArcSimPanel', () => {
         expect(board.sim.set).toHaveBeenCalledWith({temperatureC: 30});
         fireEvent.change(q('sim-humidity'), {target: {value: '60'}});
         expect(board.sim.set).toHaveBeenCalledWith({humidity: 60});
-        fireEvent.change(q('sim-distance'), {target: {value: '120'}});
+        fireEvent.change(q('sim-distance'), {target: {value: String(distanceToSlider(120))}});
         expect(board.sim.set).toHaveBeenCalledWith({distanceCm: 120});
+        fireEvent.change(q('sim-distance'), {target: {value: '0'}});
+        expect(board.sim.set).toHaveBeenLastCalledWith({distanceCm: 2});
         fireEvent.change(q('sim-analog-27'), {target: {value: '80'}});
         expect(board.sim.set).toHaveBeenCalledWith({analog: {27: 80}});
         fireEvent.click(q('sim-switch-16'));
@@ -123,6 +131,29 @@ describe('ArcSimPanel', () => {
         expect(q('sim-output-17').textContent).toBe('GP17off');
     });
 
+    test('the distance slider follows sim change events', async () => {
+        const {q, change} = await render('sim');
+        change({distanceCm: 7});
+        expect(q('sim-distance').value).toBe(String(distanceToSlider(7)));
+        expect(q('sim-distance').getAttribute('aria-valuetext')).toBe('7 cm');
+    });
+
+    test('digital outputs show a lamp that is lit while the pin is on', async () => {
+        const {q, change} = await render('sim');
+        change({outputs: {
+            12: {mode: 'digital', value: 0},
+            13: {mode: 'digital', value: 0},
+            14: {mode: 'digital', value: 1},
+            16: {mode: 'pwm', value: 0}
+        }});
+        expect(q('sim-output-12').getAttribute('data-on')).toBe('false');
+        expect(q('sim-output-13').getAttribute('data-on')).toBe('false');
+        expect(q('sim-output-14').getAttribute('data-on')).toBe('true');
+        expect(q('sim-output-14').textContent).toBe('GP14on');
+        expect(q('sim-output-16').getAttribute('data-on')).toBe('false');
+        expect(q('sim-switch-14').checked).toBe(false);
+    });
+
     test('collapses and expands', async () => {
         const {q} = await render('sim');
         fireEvent.click(q('sim-toggle'));
@@ -138,5 +169,42 @@ describe('ArcSimPanel', () => {
         board.getState = () => ({kind: 'sim'});
         act(() => board.emit('state', {kind: 'sim'}));
         expect(q('sim-panel')).not.toBeNull();
+    });
+});
+
+describe('distance slider scale', () => {
+    test('the ends are 2 cm and 400 cm', () => {
+        expect(sliderToDistance(0)).toBe(2);
+        expect(sliderToDistance(DISTANCE_STEPS)).toBe(400);
+        expect(distanceToSlider(2)).toBe(0);
+        expect(distanceToSlider(400)).toBe(DISTANCE_STEPS);
+    });
+
+    test('out-of-range and junk input is clamped', () => {
+        expect(sliderToDistance(-50)).toBe(2);
+        expect(sliderToDistance(DISTANCE_STEPS + 50)).toBe(400);
+        expect(sliderToDistance('junk')).toBe(2);
+        expect(distanceToSlider(0)).toBe(0);
+        expect(distanceToSlider(1000)).toBe(DISTANCE_STEPS);
+    });
+
+    test('every whole centimetre survives a round trip', () => {
+        for (let cm = 2; cm <= 400; cm++) {
+            expect(sliderToDistance(distanceToSlider(cm))).toBe(cm);
+        }
+    });
+
+    test('it never goes backwards', () => {
+        let last = 0;
+        for (let p = 0; p <= DISTANCE_STEPS; p++) {
+            const cm = sliderToDistance(p);
+            expect(cm).toBeGreaterThanOrEqual(last);
+            last = cm;
+        }
+    });
+
+    test('the first few centimetres get room: 5 to 10 cm spans at least 100 positions', () => {
+        expect(distanceToSlider(10) - distanceToSlider(5)).toBeGreaterThanOrEqual(100);
+        expect(sliderToDistance(DISTANCE_STEPS / 2)).toBeLessThanOrEqual(30);
     });
 });

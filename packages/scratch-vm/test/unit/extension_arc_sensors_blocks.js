@@ -130,6 +130,24 @@ test('outputs are recorded in the sim state', async t => {
     t.end();
 });
 
+test('traffic light pins: distance on trig 16 / echo 17, LEDs on GP12-14', async t => {
+    const {ext, sim} = await make();
+    sim.set({distanceCm: 3});
+    t.equal(await ext.distance({TRIG: '16', ECHO: '17'}), 3);
+    await ext.setPin({PIN: '14', STATE: 'on'});
+    await ext.setPin({PIN: '13', STATE: 'off'});
+    await ext.setPin({PIN: '12', STATE: 'off'});
+    const s = sim.getState();
+    t.same(s.outputs, {
+        12: {mode: 'digital', value: 0},
+        13: {mode: 'digital', value: 0},
+        14: {mode: 'digital', value: 1}
+    });
+    t.same(s.switches, {14: false, 16: false}, 'writing GP14 leaves the simulated Switch GP14 alone');
+    t.equal(await ext.digitalRead({PIN: '14'}), false, 'reading GP14 still reads the switch');
+    t.end();
+});
+
 test('whenConnected and connect', async t => {
     const runtime = new Runtime();
     const board = new ArcBoard({serial: null});

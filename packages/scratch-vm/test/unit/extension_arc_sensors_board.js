@@ -342,3 +342,20 @@ test('sim board emits change and merges nested patches', t => {
     t.equal(s.temperatureC, 30);
     t.end();
 });
+
+test('sim board: distance follows set, and pin writes never touch the inputs', async t => {
+    const sim = new SimBoard();
+    t.equal(await sim.run({op: 'distance', trig: 16, echo: 17}), 50);
+    sim.set({distanceCm: 7});
+    t.equal(await sim.run({op: 'distance', trig: 16, echo: 17}), 7);
+    for (const pin of [12, 13, 14]) {
+        await sim.run({op: 'digitalWrite', pin, value: 1});
+    }
+    const s = sim.getState();
+    t.same(Object.keys(s.outputs).map(Number), [12, 13, 14]);
+    t.same(s.switches, {14: false, 16: false});
+    t.equal(await sim.run({op: 'digitalRead', pin: 14, pull: 'none'}), 0);
+    sim.set({outputs: {12: {mode: 'digital', value: 0}}});
+    t.same(sim.getState().outputs[12], {mode: 'digital', value: 1}, 'set() cannot overwrite outputs');
+    t.end();
+});

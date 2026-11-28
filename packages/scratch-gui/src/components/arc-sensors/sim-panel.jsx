@@ -81,6 +81,35 @@ const BUTTON_PIN = 15;
 
 const pinLabel = pin => `GP${pin}`;
 
+// The distance slider is logarithmic: an HC-SR04 reads 2 to 400 cm, and projects care most about
+// the first few centimetres (a traffic light changes at 5 and 10 cm), so the left half of the
+// slider covers 2 to about 28 cm. The slider's own value is a position from 0 to DISTANCE_STEPS.
+const DISTANCE_MIN_CM = 2;
+const DISTANCE_MAX_CM = 400;
+const DISTANCE_STEPS = 2500;
+const DISTANCE_SPAN = Math.log(DISTANCE_MAX_CM / DISTANCE_MIN_CM);
+
+/**
+ * Centimetres for a distance slider position (whole centimetres, 2 to 400).
+ * @param {number} position - slider value, 0 to DISTANCE_STEPS.
+ * @returns {number} the distance in cm.
+ */
+const sliderToDistance = position => {
+    const p = Math.max(0, Math.min(DISTANCE_STEPS, Number(position) || 0));
+    const cm = Math.round(DISTANCE_MIN_CM * Math.exp(DISTANCE_SPAN * p / DISTANCE_STEPS));
+    return Math.max(DISTANCE_MIN_CM, Math.min(DISTANCE_MAX_CM, cm));
+};
+
+/**
+ * The distance slider position that shows a distance.
+ * @param {number} cm - distance in cm (clamped to 2..400).
+ * @returns {number} slider position, 0 to DISTANCE_STEPS.
+ */
+const distanceToSlider = cm => {
+    const c = Math.max(DISTANCE_MIN_CM, Math.min(DISTANCE_MAX_CM, Number(cm) || DISTANCE_MIN_CM));
+    return Math.round(DISTANCE_STEPS * Math.log(c / DISTANCE_MIN_CM) / DISTANCE_SPAN);
+};
+
 const ArcSimPanel = ({vm}) => {
     const intl = useIntl();
     const [board, setBoard] = useState(null);
@@ -143,13 +172,14 @@ const ArcSimPanel = ({vm}) => {
     }, [set]);
 
     if (!board || kind !== 'sim' || !simState) return null;
-    const slider = (key, label, min, max, unit, value, onChange) => (
+    const slider = (key, label, min, max, unit, value, onChange, shown = value) => (
         <label
             className={styles.row}
             key={key}
         >
             <span className={styles.rowLabel}>{label}</span>
             <input
+                aria-valuetext={`${shown} ${unit}`}
                 className={styles.slider}
                 data-arc={`sim-${key}`}
                 max={max}
@@ -158,7 +188,7 @@ const ArcSimPanel = ({vm}) => {
                 value={value}
                 onChange={onChange}
             />
-            <span className={styles.value}>{`${value} ${unit}`}</span>
+            <span className={styles.value}>{`${shown} ${unit}`}</span>
         </label>
     );
 
@@ -197,8 +227,10 @@ const ArcSimPanel = ({vm}) => {
                             simState.temperatureC, e => set({temperatureC: Number(e.target.value)}))}
                         {slider('humidity', intl.formatMessage(messages.humidity), 0, 100, '%',
                             simState.humidity, e => set({humidity: Number(e.target.value)}))}
-                        {slider('distance', intl.formatMessage(messages.distance), 2, 400, 'cm',
-                            simState.distanceCm, e => set({distanceCm: Number(e.target.value)}))}
+                        {slider('distance', intl.formatMessage(messages.distance), 0, DISTANCE_STEPS, 'cm',
+                            distanceToSlider(simState.distanceCm),
+                            e => set({distanceCm: sliderToDistance(e.target.value)}),
+                            simState.distanceCm)}
                         {ANALOG_PINS.map(pin => slider(
                             `analog-${pin}`,
                             intl.formatMessage(messages.analog, {pin: pinLabel(pin)}),
@@ -264,12 +296,18 @@ const ArcSimPanel = ({vm}) => {
                                     const text = out.mode === 'pwm' ?
                                         `${out.value} %` :
                                         intl.formatMessage(out.value ? messages.on : messages.off);
+                                    const lit = out.mode === 'pwm' ? out.value > 0 : Boolean(out.value);
                                     return (
                                         <li
                                             className={styles.output}
                                             data-arc={`sim-output-${pin}`}
+                                            data-on={lit ? 'true' : 'false'}
                                             key={pin}
                                         >
+                                            <span
+                                                aria-hidden="true"
+                                                className={classNames(styles.outputLamp, {[styles.outputLampOn]: lit})}
+                                            />
                                             <span>{pinLabel(pin)}</span>
                                             <span>{text}</span>
                                         </li>
@@ -298,5 +336,8 @@ ArcSimPanel.propTypes = {
 
 export {
     messages,
+    distanceToSlider,
+    sliderToDistance,
+    DISTANCE_STEPS,
     ArcSimPanel as default
 };

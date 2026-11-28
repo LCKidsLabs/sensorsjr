@@ -156,10 +156,24 @@
 
 .output {
     display: flex;
+    align-items: center;
     gap: 0.3rem;
     padding: 0.1rem 0.4rem;
     border-radius: $form-radius;
     background: $ui-primary;
+}
+
+.output-lamp {
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 50%;
+    border: 1px solid hsla(0, 0%, 0%, 0.35);
+    background: hsla(0, 0%, 80%, 1);
+}
+
+.output-lamp-on {
+    background: hsla(50, 100%, 55%, 1);
+    box-shadow: 0 0 4px 1px hsla(50, 100%, 55%, 0.8);
 }
 
 .sr-only {
