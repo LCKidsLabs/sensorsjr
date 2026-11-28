@@ -28,6 +28,7 @@ import EditMenu from './edit-menu.jsx';
 import ModeMenu from './mode-menu.jsx';
 import AboutMenu from './about-menu.jsx';
 import ArcBoardControl from '../arc-sensors/board-control.jsx';
+import ArcAccountControl from '../arc-portal/account-control.jsx';
 
 import {openTipsLibrary, openDebugModal} from '../../reducers/modals';
 import {setPlayer} from '../../reducers/mode';
@@ -178,6 +179,10 @@ class MenuBar extends React.Component {
         document.removeEventListener('keydown', this.handleKeyPress);
     }
     handleClickNew () {
+        if (this.props.arcOnNew) { // Arrow Sensors: the app owns New (no confirm, no redux new)
+            this.props.arcOnNew();
+            return;
+        }
         // if the project is dirty, and user owns the project, we will autosave.
         // but if they are not logged in and can't save, user should consider
         // downloading or logging in first.
@@ -357,6 +362,7 @@ class MenuBar extends React.Component {
                         {(this.props.canManageFiles) && (<FileMenu
                             onStartSelectingFileUpload={this.props.onStartSelectingFileUpload}
                             onClickNew={this.handleClickNew}
+                            arcOnOpen={this.props.arcOnOpen}
                             onClickRemix={this.props.onClickRemix}
                             onClickSave={this.props.onClickSave}
                             getSaveToComputerHandler={this.getSaveToComputerHandler}
@@ -628,6 +634,7 @@ class MenuBar extends React.Component {
                             ) : []}
                         </React.Fragment>
                     )}
+                    {this.props.arcAccount ? <ArcAccountControl account={this.props.arcAccount} /> : null}
                 </div>
 
                 {this.props.onClickAbout && (
@@ -646,6 +653,12 @@ MenuBar.propTypes = {
     accountMenuOpen: PropTypes.bool,
     ariaLabel: PropTypes.string,
     ariaRole: PropTypes.string,
+    arcAccount: PropTypes.shape({
+        displayName: PropTypes.string,
+        signOutHref: PropTypes.string
+    }),
+    arcOnNew: PropTypes.func,
+    arcOnOpen: PropTypes.func,
     authorId: PropTypes.oneOfType([PropTypes.string, PropTypes.bool]),
     authorThumbnailUrl: PropTypes.string,
     authorUsername: PropTypes.oneOfType([PropTypes.string, PropTypes.bool]),

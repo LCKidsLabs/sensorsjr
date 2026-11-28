@@ -1,0 +1,198 @@
+.arc-portal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 100000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.55);
+}
+
+.arc-portal-dialog {
+    box-sizing: border-box;
+    width: 30rem;
+    max-width: calc(100vw - 2rem);
+    max-height: calc(100vh - 2rem);
+    overflow: auto;
+    padding: 1.5rem;
+    border-radius: 0.5rem;
+    background: #fff;
+    color: #222;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    box-shadow: 0 0.5rem 2rem rgba(0, 0, 0, 0.4);
+}
+
+.arc-portal-dialog h2 {
+    margin: 0 0 0.75rem;
+    font-size: 1.25rem;
+}
+
+.arc-portal-dialog p {
+    margin: 0 0 0.75rem;
+}
+
+.arc-portal-actions {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: flex-end;
+    margin-top: 1rem;
+}
+
+.arc-portal-btn {
+    padding: 0.4rem 0.9rem;
+    border: 1px solid #0b5cad;
+    border-radius: 0.3rem;
+    background: #0b5cad;
+    color: #fff;
+    font: inherit;
+    cursor: pointer;
+}
+
+.arc-portal-btn-quiet {
+    background: #fff;
+    color: #0b5cad;
+}
+
+.arc-portal-btn:focus-visible,
+.arc-portal-project:focus-visible {
+    outline: 3px solid #f5a623;
+    outline-offset: 2px;
+}
+
+.arc-portal-projects {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.arc-portal-project {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    width: 100%;
+    margin-bottom: 0.4rem;
+    padding: 0.4rem;
+    border: 1px solid #ccc;
+    border-radius: 0.3rem;
+    background: #fff;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.arc-portal-project:hover {
+    background: #eef4fb;
+}
+
+.arc-portal-project img,
+.arc-portal-thumb-empty {
+    flex: none;
+    width: 64px;
+    height: 48px;
+    border-radius: 0.2rem;
+    background: #e6e6e6;
+    object-fit: cover;
+}
+
+.arc-portal-project-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.arc-portal-project-name {
+    overflow: hidden;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.arc-portal-project-date {
+    color: #555;
+    font-size: 0.8rem;
+}
+
+.arc-portal-current {
+    color: #0b5cad;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.arc-portal-share-url {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 0.4rem;
+    border: 1px solid #999;
+    border-radius: 0.3rem;
+    font: inherit;
+}
+
+.arc-portal-status {
+    min-height: 1.4em;
+    color: #555;
+    font-size: 0.85rem;
+}
+
+.arc-portal-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    padding: 0.5rem 1rem;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 0.95rem;
+}
+
+.arc-portal-stale {
+    background: #fff3cd;
+    color: #4d3b00;
+    border-bottom: 2px solid #f5a623;
+}
+
+.arc-portal-stale button {
+    padding: 0.25rem 0.75rem;
+    border: 1px solid #4d3b00;
+    border-radius: 0.3rem;
+    background: #fff;
+    color: #4d3b00;
+    font: inherit;
+    cursor: pointer;
+}
+
+.arc-portal-readonly {
+    top: auto;
+    bottom: 0;
+    background: #0b5cad;
+    color: #fff;
+}
+
+.arc-portal-notice {
+    position: fixed;
+    right: 1rem;
+    bottom: 1rem;
+    z-index: 99999;
+    max-width: 24rem;
+    padding: 0.6rem 1rem;
+    border-radius: 0.4rem;
+    background: #222;
+    color: #fff;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 0.9rem;
+    box-shadow: 0 0.25rem 1rem rgba(0, 0, 0, 0.4);
+}
+
+.arc-portal-notice-error {
+    background: #8a1c1c;
+}
+
+.arc-portal-notice-warn {
+    background: #6b4e00;
+}

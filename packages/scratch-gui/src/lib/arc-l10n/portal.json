@@ -1,0 +1,22 @@
+{
+  "en": {
+    "arcPortal.menu.open": "Open…",
+    "arcPortal.menu.signedInAs": "Signed in as {name}",
+    "arcPortal.menu.signOut": "Sign out"
+  },
+  "es": {
+    "arcPortal.menu.open": "Abrir…",
+    "arcPortal.menu.signedInAs": "Sesión iniciada como {name}",
+    "arcPortal.menu.signOut": "Cerrar sesión"
+  },
+  "fr": {
+    "arcPortal.menu.open": "Ouvrir…",
+    "arcPortal.menu.signedInAs": "Connecté en tant que {name}",
+    "arcPortal.menu.signOut": "Se déconnecter"
+  },
+  "ru": {
+    "arcPortal.menu.open": "Открыть…",
+    "arcPortal.menu.signedInAs": "Вы вошли как {name}",
+    "arcPortal.menu.signOut": "Выйти"
+  }
+}

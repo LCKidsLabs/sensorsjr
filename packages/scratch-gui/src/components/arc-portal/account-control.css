@@ -1,0 +1,79 @@
+@import "../../css/colors.css";
+@import "../../css/units.css";
+
+.account-control {
+    position: relative;
+    display: flex;
+    align-items: center;
+    height: $menu-bar-height;
+    margin: 0 .25rem;
+}
+
+.button {
+    display: flex;
+    align-items: center;
+    height: $menu-bar-height;
+    padding: 0 0.75rem;
+    background: none;
+    border: none;
+    color: $ui-white;
+    font: inherit;
+    cursor: pointer;
+    white-space: nowrap;
+    user-select: none;
+}
+
+.button:hover,
+.button.active {
+    background-color: $ui-black-transparent;
+}
+
+.button:focus-visible {
+    outline: 2px solid $ui-white;
+    outline-offset: -2px;
+}
+
+.caret {
+    display: inline-block;
+    margin-left: 0.5rem;
+    border-left: 0.3rem solid transparent;
+    border-right: 0.3rem solid transparent;
+    border-top: 0.35rem solid $ui-white;
+}
+
+.dropdown {
+    position: absolute;
+    top: $menu-bar-height;
+    right: 0;
+    z-index: 1;
+    min-width: 10rem;
+    padding: 0.25rem 0;
+    background: $ui-white;
+    color: $text-primary;
+    border-radius: 0 0 $form-radius $form-radius;
+    box-shadow: 0 4px 8px hsla(0, 0%, 0%, 0.25);
+    font-weight: normal;
+    white-space: nowrap;
+}
+
+[dir="rtl"] .dropdown {
+    right: auto;
+    left: 0;
+}
+
+.item {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    padding: 0.6rem 1rem;
+    color: $text-primary;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.item:hover,
+.item:focus-visible {
+    background-color: $ui-primary;
+    outline: none;
+}

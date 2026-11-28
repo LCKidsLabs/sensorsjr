@@ -4,8 +4,9 @@ import decks from './decks.json';
 import library from './library.json';
 import defaultProject from './default-project.json';
 import sensors from './sensors.json';
+import portal from './portal.json';
 
-const sources = [decks, library, defaultProject, sensors];
+const sources = [decks, library, defaultProject, sensors, portal];
 
 // Locale in the editor's message table -> the language in our JSON files.
 const LANGUAGE_FOR_LOCALE = {

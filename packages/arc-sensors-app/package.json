@@ -12,6 +12,7 @@
   "scripts": {
     "build": "cross-env NODE_ENV=production webpack && node scripts/copy-library.js && node scripts/check-no-phone-home.js",
     "clean": "rimraf build",
+    "e2e": "node e2e/portal.e2e.js",
     "screenshots": "node screenshots/take-screenshots.js",
     "test": "jest"
   },

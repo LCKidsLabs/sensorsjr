@@ -118,6 +118,9 @@ const GUIComponent = props => {
         accountMenuOptions,
         activeTabIndex,
         alertsVisible,
+        arcAccount,
+        arcOnNew,
+        arcOnOpen,
         authorId,
         authorThumbnailUrl,
         authorUsername,
@@ -337,6 +340,9 @@ const GUIComponent = props => {
                         <MenuBar
                             ariaRole="banner"
                             ariaLabel={intl.formatMessage(ariaMessages.menuBar)}
+                            arcAccount={arcAccount}
+                            arcOnNew={arcOnNew}
+                            arcOnOpen={arcOnOpen}
                             authorId={authorId}
                             authorThumbnailUrl={authorThumbnailUrl}
                             authorUsername={authorUsername}
@@ -583,6 +589,12 @@ const GUIComponent = props => {
 GUIComponent.propTypes = {
     accountMenuOptions: AccountMenuOptionsPropTypes,
     activeTabIndex: PropTypes.number,
+    arcAccount: PropTypes.shape({
+        displayName: PropTypes.string,
+        signOutHref: PropTypes.string
+    }),
+    arcOnNew: PropTypes.func,
+    arcOnOpen: PropTypes.func,
     authorId: PropTypes.oneOfType([PropTypes.string, PropTypes.bool]), // can be false
     authorThumbnailUrl: PropTypes.string,
     authorUsername: PropTypes.oneOfType([PropTypes.string, PropTypes.bool]), // can be false

@@ -32,6 +32,28 @@ describe('arc-storage', () => {
         expect(storage.getLibraryAssetUrl('abc', 'SVG')).toBe('library/abc.svg');
     });
 
+    test('portal asset store comes after the library and music stores and is skipped without a resolver', () => {
+        const storage = createArcStorage({ScratchStorage: FakeStorage, buildDefaultProject: defaults});
+        const stores = storage.scratchStorage.stores;
+        expect(stores).toHaveLength(3);
+        const portal = stores[2];
+        expect(portal.types).toEqual(['iv', 'ib', 'snd']);
+        expect(portal.getConfig({assetId: 'abc', dataFormat: 'svg'})).toBeNull();
+    });
+
+    test('setPortalAssetResolver sends credentials, and null skips the store', () => {
+        const storage = createArcStorage({ScratchStorage: FakeStorage, buildDefaultProject: defaults});
+        const portal = storage.scratchStorage.stores[2];
+        const resolver = jest.fn((id, format) => (id === 'none' ? null : `https://p/assets/${id}.${format}`));
+        storage.setPortalAssetResolver(resolver);
+        expect(portal.getConfig({assetId: 'abc', dataFormat: 'png'}))
+            .toEqual({url: 'https://p/assets/abc.png', credentials: 'include'});
+        expect(resolver).toHaveBeenCalledWith('abc', 'png');
+        expect(portal.getConfig({assetId: 'none', dataFormat: 'png'})).toBeNull();
+        storage.setPortalAssetResolver(null);
+        expect(portal.getConfig({assetId: 'abc', dataFormat: 'png'})).toBeNull();
+    });
+
     test('saveProject resolves without calling fetch', async () => {
         const original = global.fetch;
         global.fetch = jest.fn();

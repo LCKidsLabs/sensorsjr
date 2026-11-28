@@ -28,6 +28,7 @@ const FileMenu = ({
     canCreateCopy,
     canRemix,
     onClickNew,
+    arcOnOpen,
     onClickSave,
     onClickSaveAsCopy,
     onClickRemix,
@@ -106,6 +107,19 @@ const FileMenu = ({
                     >
                         {newProjectMessage}
                     </MenuItem>
+                    {arcOnOpen && (
+                        <MenuItem
+                            onClick={arcOnOpen}
+                            isDataMenuItem
+                            onParentKeyDown={handleKeyDownOpenMenu}
+                        >
+                            <FormattedMessage
+                                defaultMessage="Open…"
+                                description="Menu bar item for opening one of your saved projects"
+                                id="arcPortal.menu.open"
+                            />
+                        </MenuItem>
+                    )}
                 </MenuSection>
                 {(canSave || canCreateCopy || canRemix) && (
                     <MenuSection>
@@ -176,6 +190,7 @@ FileMenu.propTypes = {
     onClickSaveAsCopy: PropTypes.func,
     onClickRemix: PropTypes.func,
     onClickNew: PropTypes.func.isRequired,
+    arcOnOpen: PropTypes.func,
     getSaveToComputerHandler: PropTypes.func.isRequired,
     remixMessage: PropTypes.node,
     depth: PropTypes.number

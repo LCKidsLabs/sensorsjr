@@ -41,8 +41,25 @@ const createArcStorage = ({ScratchStorage, buildDefaultProject}) => {
         asset => `static/extension-assets/scratch3_music/${asset.assetId}.${asset.dataFormat}`
     );
 
+    // Portal project assets (owner copies, or a read-only view's copies), after the library store.
+    // fn(assetId, dataFormat) returns a URL, or null to skip this store (a failing store falls through).
+    let portalAssetResolver = null;
+    scratchStorage.addWebStore(
+        [scratchStorage.AssetType.ImageVector, scratchStorage.AssetType.ImageBitmap, scratchStorage.AssetType.Sound],
+        asset => {
+            const url = portalAssetResolver ? portalAssetResolver(asset.assetId, asset.dataFormat) : null;
+            return url ? {url, credentials: 'include'} : null;
+        }
+    );
+
     return {
         scratchStorage,
+
+        setPortalAssetResolver (fn) {
+            portalAssetResolver = fn || null;
+        },
+
+        getTranslatorFunction: () => translator,
 
         setTranslatorFunction (fn) {
             translator = fn;
