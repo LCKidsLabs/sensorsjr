@@ -95,17 +95,17 @@ const sensorsIntro = {
         {
             title: (
                 <FormattedMessage
-                    defaultMessage="Add the Sensors extension"
+                    defaultMessage="Find the Sensors blocks"
                     description="Step 1 title of the 'Sensors: Read the Temperature' how-to"
                     id="arc.howtos.sensorsIntro.step1"
                 />
             ),
-            image: 'sensorsIntroExtension'
+            image: 'sensorsIntroBlocks'
         },
         {
             title: (
                 <FormattedMessage
-                    defaultMessage="Connect a board or the simulated board"
+                    defaultMessage="Connect a board, or choose Board > Use the simulated board"
                     description="Step 2 title of the 'Sensors: Read the Temperature' how-to"
                     id="arc.howtos.sensorsIntro.step2"
                 />
@@ -115,7 +115,7 @@ const sensorsIntro = {
         {
             title: (
                 <FormattedMessage
-                    defaultMessage="Make the Arrow say the temperature"
+                    defaultMessage="Use forever and say to show the temperature in °C"
                     description="Step 3 title of the 'Sensors: Read the Temperature' how-to"
                     id="arc.howtos.sensorsIntro.step3"
                 />
@@ -125,12 +125,12 @@ const sensorsIntro = {
         {
             title: (
                 <FormattedMessage
-                    defaultMessage="Click the green flag"
+                    defaultMessage="Move the temperature slider on the simulated board"
                     description="Step 4 title of the 'Sensors: Read the Temperature' how-to"
                     id="arc.howtos.sensorsIntro.step4"
                 />
             ),
-            image: 'sensorsIntroFlag'
+            image: 'sensorsIntroSlider'
         }
     ]
 };
@@ -151,7 +151,7 @@ const buttonGame = {
         {
             title: (
                 <FormattedMessage
-                    defaultMessage="Wire a button to a pin, or use the simulated button"
+                    defaultMessage="Use the simulated Button GP15, or wire a real button between GP15 and GND"
                     description="Step 1 title of the 'Button Game' how-to"
                     id="arc.howtos.buttonGame.step1"
                 />
@@ -161,7 +161,7 @@ const buttonGame = {
         {
             title: (
                 <FormattedMessage
-                    defaultMessage="When the button is pressed, start the animation"
+                    defaultMessage="When pin 15 becomes low, make the hippo dance (switch costume)"
                     description="Step 2 title of the 'Button Game' how-to"
                     id="arc.howtos.buttonGame.step2"
                 />
@@ -171,7 +171,7 @@ const buttonGame = {
         {
             title: (
                 <FormattedMessage
-                    defaultMessage="Press it again to stop"
+                    defaultMessage="Press the button again to stop the dance"
                     description="Step 3 title of the 'Button Game' how-to"
                     id="arc.howtos.buttonGame.step3"
                 />
@@ -181,7 +181,7 @@ const buttonGame = {
         {
             title: (
                 <FormattedMessage
-                    defaultMessage="Make the hippo dance"
+                    defaultMessage="Turn the onboard LED on while the hippo dances"
                     description="Step 4 title of the 'Button Game' how-to"
                     id="arc.howtos.buttonGame.step4"
                 />
@@ -191,7 +191,4 @@ const buttonGame = {
     ]
 };
 
-// Not in the default export, so the picker (?tutorial=all) and ?tutorial=<urlId> do not see them yet.
-export const arcHiddenDecks = {sensorsIntro, buttonGame};
-
-export default {getStarted};
+export default {getStarted, sensorsIntro, buttonGame};

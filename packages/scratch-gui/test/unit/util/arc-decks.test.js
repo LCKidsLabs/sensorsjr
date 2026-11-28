@@ -1,11 +1,11 @@
 import {FormattedMessage} from 'react-intl';
-import decks, {arcHiddenDecks} from '../../../src/lib/libraries/decks/index.jsx';
+import decks from '../../../src/lib/libraries/decks/index.jsx';
 import {translateImage} from '../../../src/lib/libraries/decks/translate-image.js';
 import {withArcMessages} from '../../../src/lib/arc-l10n';
 import deckMessages from '../../../src/lib/arc-l10n/decks.json';
 
 const LOCALES = ['en', 'es', 'fr', 'ru'];
-const allDecks = Object.assign({}, decks, arcHiddenDecks);
+const allDecks = decks;
 
 const messageIds = deck => {
     const ids = [deck.name.props.id];
@@ -14,18 +14,18 @@ const messageIds = deck => {
 };
 
 describe('Arrow Sensors tutorial decks', () => {
-    test('the default export is exactly getStarted', () => {
-        expect(Object.keys(decks)).toEqual(['getStarted']);
-        expect(decks.getStarted.urlId).toBe('getStarted');
+    test('the default export is the three visible decks, getStarted first', () => {
+        expect(Object.keys(decks)).toEqual(['getStarted', 'sensorsIntro', 'buttonGame']);
         expect(decks.getStarted.category).toBe('gettingStarted');
+        expect(decks.sensorsIntro.category).toBe('basics');
+        expect(decks.buttonGame.category).toBe('basics');
+        Object.keys(decks).forEach(key => {
+            expect(decks[key].urlId).toBe(key);
+        });
     });
 
-    test('hidden decks are named, have urlId equal to key, and are not in the default export', () => {
-        expect(Object.keys(arcHiddenDecks).sort()).toEqual(['buttonGame', 'sensorsIntro']);
-        Object.keys(arcHiddenDecks).forEach(key => {
-            expect(arcHiddenDecks[key].urlId).toBe(key);
-            expect(decks[key]).toBeUndefined();
-        });
+    test('there is no hidden-deck export', () => {
+        expect(require('../../../src/lib/libraries/decks/index.jsx').arcHiddenDecks).toBeUndefined();
     });
 
     test('every deck has a thumbnail and image steps without video', () => {

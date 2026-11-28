@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Set up a board - Arrow Sensors</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <style>
+        :root {
+            --page-bg: #f4f8f9;
+            --card-bg: #ffffff;
+            --ink: #1d2b30;
+            --muted: #4f6168;
+            --brand: #1F7A8C;
+            --brand-dark: #155664;
+            --line: #d3e0e4;
+            --note-bg: #e7f3f5;
+        }
+        @media (prefers-color-scheme: dark) {
+            :root:not([data-theme="light"]) {
+                --page-bg: #111b1e;
+                --card-bg: #182529;
+                --ink: #e6eef0;
+                --muted: #a9bcc2;
+                --brand: #5fb3c4;
+                --brand-dark: #8fd0dc;
+                --line: #2c4046;
+                --note-bg: #1d3238;
+            }
+        }
+        :root[data-theme="dark"] {
+            --page-bg: #111b1e;
+            --card-bg: #182529;
+            --ink: #e6eef0;
+            --muted: #a9bcc2;
+            --brand: #5fb3c4;
+            --brand-dark: #8fd0dc;
+            --line: #2c4046;
+            --note-bg: #1d3238;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            background: var(--page-bg);
+            color: var(--ink);
+            font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+        }
+        main {
+            max-width: 40rem;
+            margin: 0 auto;
+            padding: 1.25rem 16px 3rem;
+        }
+        header.top {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--line);
+        }
+        .brand { font-weight: 700; color: var(--brand-dark); text-decoration: none; }
+        .langs { display: flex; flex-wrap: wrap; gap: 0.25rem; }
+        .langs a {
+            display: inline-block;
+            padding: 0.25rem 0.6rem;
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            color: var(--ink);
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+        .langs a[aria-current="true"] {
+            background: var(--brand);
+            border-color: var(--brand);
+            color: #ffffff;
+        }
+        section[lang] { margin-top: 1.5rem; }
+        section[hidden] { display: none; }
+        h1 { font-size: 1.6rem; line-height: 1.2; margin: 0.5rem 0 0.75rem; color: var(--brand-dark); }
+        p { margin: 0 0 1rem; }
+        .note {
+            background: var(--note-bg);
+            border-left: 4px solid var(--brand);
+            padding: 0.75rem 1rem;
+            border-radius: 6px;
+            margin: 0 0 1.25rem;
+        }
+        ol.steps {
+            background: var(--card-bg);
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            padding: 1rem 1rem 1rem 2.5rem;
+            margin: 0 0 1.25rem;
+        }
+        ol.steps li { margin: 0 0 0.75rem; }
+        ol.steps li:last-child { margin-bottom: 0; }
+        a { color: var(--brand); }
+        .sim {
+            background: var(--card-bg);
+            border: 1px dashed var(--brand);
+            border-radius: 10px;
+            padding: 1rem;
+        }
+        .sim p:last-child { margin-bottom: 0; }
+    </style>
+</head>
+<body>
+<main>
+    <header class="top">
+        <a class="brand" href="./">Arrow Sensors</a>
+        <nav class="langs" aria-label="Language">
+            <a href="?locale=en" data-locale="en" hreflang="en">English</a>
+            <a href="?locale=es" data-locale="es" hreflang="es">Español</a>
+            <a href="?locale=fr" data-locale="fr" hreflang="fr">Français</a>
+            <a href="?locale=ru" data-locale="ru" hreflang="ru">Русский</a>
+        </nav>
+    </header>
+
+    <section lang="en" id="en">
+        <h1>Set up a board</h1>
+        <p>Your board needs MicroPython, a free program that lets it read sensors and turn parts on and off. You only do this once for each board.</p>
+        <p class="note">Use Chrome or Edge on a computer. Phones, tablets, Firefox and Safari cannot talk to boards.</p>
+        <ol class="steps">
+            <li>Get a Raspberry Pi Pico, Pico W, Pico 2 or Pico 2 W, and a USB cable that carries data (not a charge-only cable).</li>
+            <li>Close BIPES and any other page that uses the board. Only one page can use the board at a time.</li>
+            <li>Hold the BOOTSEL button down, plug the board into your computer, then let go. A drive named RPI-RP2 (or RP2350) opens.</li>
+            <li>Open the official MicroPython guide at <a href="https://www.raspberrypi.com/documentation/microcontrollers/micropython.html">raspberrypi.com</a>. Download the MicroPython file (it ends in .uf2) for your board.</li>
+            <li>Drag the .uf2 file onto the RPI-RP2 drive. The board restarts by itself and the drive goes away.</li>
+            <li>Back in Arrow Sensors, click Board, then Connect a board. Choose your board's port and click Allow.</li>
+        </ol>
+        <div class="sim">
+            <p><strong>No board yet?</strong> Click Board, then Use the simulated board. It works with no hardware at all.</p>
+        </div>
+    </section>
+
+    <section lang="es" id="es">
+        <h1>Preparar una placa</h1>
+        <p>Tu placa necesita MicroPython, un programa gratuito que le permite leer sensores y encender o apagar piezas. Solo hay que hacerlo una vez por placa.</p>
+        <p class="note">Usa Chrome o Edge en un ordenador. Los teléfonos, las tabletas, Firefox y Safari no pueden comunicarse con las placas.</p>
+        <ol class="steps">
+            <li>Consigue una Raspberry Pi Pico, Pico W, Pico 2 o Pico 2 W, y un cable USB que transmita datos (no solo de carga).</li>
+            <li>Cierra BIPES y cualquier otra página que use la placa. Solo una página puede usar la placa a la vez.</li>
+            <li>Mantén pulsado el botón BOOTSEL, conecta la placa al ordenador y luego suéltalo. Se abrirá una unidad llamada RPI-RP2 (o RP2350).</li>
+            <li>Abre la guía oficial de MicroPython en <a href="https://www.raspberrypi.com/documentation/microcontrollers/micropython.html">raspberrypi.com</a>. Descarga el archivo de MicroPython (termina en .uf2) para tu placa.</li>
+            <li>Arrastra el archivo .uf2 a la unidad RPI-RP2. La placa se reinicia sola y la unidad desaparece.</li>
+            <li>De vuelta en Arrow Sensors, haz clic en Placa y luego en Conectar una placa. Elige el puerto de tu placa y haz clic en Permitir.</li>
+        </ol>
+        <div class="sim">
+            <p><strong>¿Aún no tienes placa?</strong> Haz clic en Placa y luego en Usar la placa simulada. Funciona sin ningún hardware.</p>
+        </div>
+    </section>
+
+    <section lang="fr" id="fr">
+        <h1>Préparer une carte</h1>
+        <p>Votre carte a besoin de MicroPython, un programme gratuit qui lui permet de lire des capteurs et d'allumer ou d'éteindre des composants. Cela se fait une seule fois par carte.</p>
+        <p class="note">Utilisez Chrome ou Edge sur un ordinateur. Les téléphones, les tablettes, Firefox et Safari ne peuvent pas communiquer avec les cartes.</p>
+        <ol class="steps">
+            <li>Procurez-vous une Raspberry Pi Pico, Pico W, Pico 2 ou Pico 2 W, et un câble USB qui transmet des données (pas un câble de charge seule).</li>
+            <li>Fermez BIPES et toute autre page qui utilise la carte. Une seule page peut utiliser la carte à la fois.</li>
+            <li>Maintenez le bouton BOOTSEL enfoncé, branchez la carte à l'ordinateur, puis relâchez le bouton. Un disque nommé RPI-RP2 (ou RP2350) apparaît.</li>
+            <li>Ouvrez le guide officiel de MicroPython sur <a href="https://www.raspberrypi.com/documentation/microcontrollers/micropython.html">raspberrypi.com</a>. Téléchargez le fichier MicroPython (il se termine par .uf2) pour votre carte.</li>
+            <li>Glissez le fichier .uf2 sur le disque RPI-RP2. La carte redémarre toute seule et le disque disparaît.</li>
+            <li>Dans Arrow Sensors, cliquez sur Carte, puis sur Connecter une carte. Choisissez le port de votre carte et cliquez sur Autoriser.</li>
+        </ol>
+        <div class="sim">
+            <p><strong>Pas encore de carte ?</strong> Cliquez sur Carte, puis sur Utiliser la carte simulée. Cela fonctionne sans aucun matériel.</p>
+        </div>
+    </section>
+
+    <section lang="ru" id="ru">
+        <h1>Настройка платы</h1>
+        <p>Вашей плате нужен MicroPython — бесплатная программа, которая позволяет ей читать датчики и включать или выключать детали. Это нужно сделать один раз для каждой платы.</p>
+        <p class="note">Используйте Chrome или Edge на компьютере. Телефоны, планшеты, Firefox и Safari не могут работать с платами.</p>
+        <ol class="steps">
+            <li>Возьмите Raspberry Pi Pico, Pico W, Pico 2 или Pico 2 W и USB-кабель, который передаёт данные (не только для зарядки).</li>
+            <li>Закройте BIPES и любую другую страницу, которая использует плату. Только одна страница может использовать плату одновременно.</li>
+            <li>Нажмите и держите кнопку BOOTSEL, подключите плату к компьютеру, затем отпустите кнопку. Откроется диск RPI-RP2 (или RP2350).</li>
+            <li>Откройте официальное руководство по MicroPython на <a href="https://www.raspberrypi.com/documentation/microcontrollers/micropython.html">raspberrypi.com</a>. Скачайте файл MicroPython (он заканчивается на .uf2) для вашей платы.</li>
+            <li>Перетащите файл .uf2 на диск RPI-RP2. Плата перезагрузится сама, и диск исчезнет.</li>
+            <li>Вернитесь в Arrow Sensors, нажмите Плата, затем Подключить плату. Выберите порт вашей платы и нажмите Разрешить.</li>
+        </ol>
+        <div class="sim">
+            <p><strong>Платы пока нет?</strong> Нажмите Плата, затем Использовать виртуальную плату. Это работает без всякого оборудования.</p>
+        </div>
+    </section>
+</main>
+<script>
+(function () {
+    var codes = ['en', 'es', 'fr', 'ru'];
+    var wanted = null;
+    try {
+        wanted = new URLSearchParams(window.location.search).get('locale');
+        if (!wanted) wanted = navigator.language;
+    } catch (e) {
+        wanted = null;
+    }
+    var pick = 'en';
+    var prefix = String(wanted || '').toLowerCase().split('-')[0];
+    if (codes.indexOf(prefix) !== -1) pick = prefix;
+
+    codes.forEach(function (code) {
+        var section = document.getElementById(code);
+        if (section) section.hidden = code !== pick;
+    });
+    document.documentElement.lang = pick;
+    var links = document.querySelectorAll('.langs a[data-locale]');
+    for (var i = 0; i < links.length; i++) {
+        links[i].setAttribute('aria-current', links[i].getAttribute('data-locale') === pick ? 'true' : 'false');
+    }
+})();
+</script>
+</body>
+</html>

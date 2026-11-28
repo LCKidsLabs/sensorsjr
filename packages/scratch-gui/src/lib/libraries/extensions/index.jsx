@@ -1,6 +1,9 @@
 import React from 'react';
 import {FormattedMessage} from 'react-intl';
 
+import arcSensorsIconURL from './arc-sensors/arc-sensors.svg';
+import arcSensorsInsetIconURL from './arc-sensors/arc-sensors-small.svg';
+
 import musicIconURL from './music/music.png';
 import musicInsetIconURL from './music/music-small.svg';
 
@@ -17,6 +20,26 @@ import faceSensingIconURL from './faceSensing/faceSensing.png';
 import faceSensingInsetIconURL from './faceSensing/faceSensing-small.svg';
 
 export default [
+    {
+        name: (
+            <FormattedMessage
+                defaultMessage="Sensors"
+                description="Name for the 'Sensors' extension"
+                id="gui.extension.arcSensors.name"
+            />
+        ),
+        extensionId: 'arcSensors',
+        iconURL: arcSensorsIconURL,
+        insetIconURL: arcSensorsInsetIconURL,
+        description: (
+            <FormattedMessage
+                defaultMessage="Read sensors and control pins on a Raspberry Pi Pico, or on the simulated board."
+                description="Description for the 'Sensors' extension"
+                id="gui.extension.arcSensors.description"
+            />
+        ),
+        featured: true
+    },
     {
         name: (
             <FormattedMessage

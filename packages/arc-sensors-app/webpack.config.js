@@ -16,6 +16,8 @@ const {sources} = require('webpack');
 
 const guiDist = path.resolve(__dirname, '../scratch-gui/dist');
 const guiEntry = path.join(guiDist, 'scratch-gui-standalone.js');
+// static set-up page (copied to the build root as is, no bundling)
+const setupPage = path.resolve(__dirname, 'src/micropython-setup.html');
 
 if (!fs.existsSync(guiEntry)) {
     throw new Error(`Missing ${guiEntry}. Build @scratch/scratch-gui first (root npm run build builds it before this workspace).`);
@@ -55,6 +57,7 @@ class CopyGuiDistPlugin {
                 {name: 'CopyGuiDistPlugin', stage: compiler.webpack.Compilation.PROCESS_ASSETS_STAGE_ADDITIONAL},
                 () => {
                     compilation.emitAsset(guiFileName, new sources.RawSource(fs.readFileSync(guiEntry, 'utf8').split(schemaIdFrom).join(schemaIdTo)));
+                    compilation.emitAsset('micropython-setup.html', new sources.RawSource(fs.readFileSync(setupPage)));
                     for (const rel of walk(guiDist, '', [])) {
                         compilation.emitAsset(rel, new sources.RawSource(fs.readFileSync(path.join(guiDist, rel))));
                     }

@@ -1,0 +1,10 @@
+{
+  "description": "Pico W: connect and prelude, then the temperature helper raises a NameError (stderr)",
+  "exchanges": [
+    {"host": "\u0003\u0003", "board": "\r\nMicroPython v1.24.1 on 2024-11-29; Raspberry Pi Pico W with RP2040\r\n>>> "},
+    {"host": "\u0001", "board": "\r\nraw REPL; CTRL-B to exit\r\n>"},
+    {"host": "os.uname()", "board": ["OK{\"machine\": \"Raspberry Pi Pico W with RP2040\", ", "\"implementation\": \"micropython\"}\r\n\u0004\u0004>"]},
+    {"host": "arrow-sensors prelude", "board": "OK\u0004\u0004>"},
+    {"host": "_arc_temp_rp", "board": "OK\u0004Traceback (most recent call last):\r\n  File \"<stdin>\", line 1, in <module>\r\nNameError: name '_arc_temp_rp' isn't defined\r\n\u0004>"}
+  ]
+}

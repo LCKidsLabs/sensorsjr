@@ -1,0 +1,491 @@
+{
+  "deckId": "buttonGame",
+  "board": "sim",
+  "stage": {
+    "backdrop": "Space"
+  },
+  "sprite": {
+    "name": "Hippo",
+    "x": 0,
+    "y": -20,
+    "costume": "hippo-idle"
+  },
+  "steps": [
+    {
+      "n": 1,
+      "slug": "wire",
+      "crop": "stage+sim",
+      "holdButton": true,
+      "rawBlocks": {}
+    },
+    {
+      "n": 2,
+      "slug": "start",
+      "crop": "code+stage+sim",
+      "presses": 1,
+      "costumes": [
+        "hippo-idle",
+        "hippo-walk",
+        "hippo-happy"
+      ],
+      "rawBlocks": {
+        "hat": {
+          "opcode": "arcSensors_whenPin",
+          "next": "fv",
+          "parent": null,
+          "inputs": {
+            "PIN": [
+              1,
+              "hat-pin"
+            ]
+          },
+          "fields": {
+            "LEVEL": [
+              "low",
+              null
+            ]
+          },
+          "shadow": false,
+          "topLevel": true,
+          "x": 60,
+          "y": 40
+        },
+        "hat-pin": {
+          "opcode": "arcSensors_menu_digitalPin",
+          "next": null,
+          "parent": "hat",
+          "inputs": {},
+          "fields": {
+            "digitalPin": [
+              "15",
+              null
+            ]
+          },
+          "shadow": true,
+          "topLevel": false
+        },
+        "fv": {
+          "opcode": "control_forever",
+          "next": null,
+          "parent": "hat",
+          "inputs": {
+            "SUBSTACK": [
+              2,
+              "nc"
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "nc": {
+          "opcode": "looks_nextcostume",
+          "next": "wt",
+          "parent": "fv",
+          "inputs": {},
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "wt": {
+          "opcode": "control_wait",
+          "next": null,
+          "parent": "fv",
+          "inputs": {
+            "DURATION": [
+              1,
+              [
+                5,
+                "0.2"
+              ]
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        }
+      }
+    },
+    {
+      "n": 3,
+      "slug": "stop",
+      "crop": "code+stage+sim",
+      "presses": 2,
+      "costumes": [
+        "hippo-idle",
+        "hippo-walk",
+        "hippo-happy"
+      ],
+      "rawBlocks": {
+        "hat": {
+          "opcode": "arcSensors_whenPin",
+          "next": "wu",
+          "parent": null,
+          "inputs": {
+            "PIN": [
+              1,
+              "hat-pin"
+            ]
+          },
+          "fields": {
+            "LEVEL": [
+              "low",
+              null
+            ]
+          },
+          "shadow": false,
+          "topLevel": true,
+          "x": 60,
+          "y": 40
+        },
+        "hat-pin": {
+          "opcode": "arcSensors_menu_digitalPin",
+          "next": null,
+          "parent": "hat",
+          "inputs": {},
+          "fields": {
+            "digitalPin": [
+              "15",
+              null
+            ]
+          },
+          "shadow": true,
+          "topLevel": false
+        },
+        "wu": {
+          "opcode": "control_wait_until",
+          "next": "ru",
+          "parent": "hat",
+          "inputs": {
+            "CONDITION": [
+              2,
+              "not"
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "not": {
+          "opcode": "operator_not",
+          "next": null,
+          "parent": "wu",
+          "inputs": {
+            "OPERAND": [
+              2,
+              "p1"
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "p1": {
+          "opcode": "arcSensors_buttonPressed",
+          "next": null,
+          "parent": "not",
+          "inputs": {
+            "PIN": [
+              1,
+              "p1-pin"
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "p1-pin": {
+          "opcode": "arcSensors_menu_digitalPin",
+          "next": null,
+          "parent": "p1",
+          "inputs": {},
+          "fields": {
+            "digitalPin": [
+              "15",
+              null
+            ]
+          },
+          "shadow": true,
+          "topLevel": false
+        },
+        "ru": {
+          "opcode": "control_repeat_until",
+          "next": null,
+          "parent": "wu",
+          "inputs": {
+            "CONDITION": [
+              2,
+              "p2"
+            ],
+            "SUBSTACK": [
+              2,
+              "nc"
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "p2": {
+          "opcode": "arcSensors_buttonPressed",
+          "next": null,
+          "parent": "ru",
+          "inputs": {
+            "PIN": [
+              1,
+              "p2-pin"
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "p2-pin": {
+          "opcode": "arcSensors_menu_digitalPin",
+          "next": null,
+          "parent": "p2",
+          "inputs": {},
+          "fields": {
+            "digitalPin": [
+              "15",
+              null
+            ]
+          },
+          "shadow": true,
+          "topLevel": false
+        },
+        "nc": {
+          "opcode": "looks_nextcostume",
+          "next": "wt",
+          "parent": "ru",
+          "inputs": {},
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "wt": {
+          "opcode": "control_wait",
+          "next": null,
+          "parent": "ru",
+          "inputs": {
+            "DURATION": [
+              1,
+              [
+                5,
+                "0.2"
+              ]
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        }
+      }
+    },
+    {
+      "n": 4,
+      "slug": "dance",
+      "crop": "code+stage+sim",
+      "presses": 1,
+      "waitLed": true,
+      "costumes": [
+        "hippo-idle",
+        "hippo-walk",
+        "hippo-happy"
+      ],
+      "rawBlocks": {
+        "hat": {
+          "opcode": "arcSensors_whenPin",
+          "next": "wu",
+          "parent": null,
+          "inputs": {
+            "PIN": [
+              1,
+              "hat-pin"
+            ]
+          },
+          "fields": {
+            "LEVEL": [
+              "low",
+              null
+            ]
+          },
+          "shadow": false,
+          "topLevel": true,
+          "x": 60,
+          "y": 40
+        },
+        "hat-pin": {
+          "opcode": "arcSensors_menu_digitalPin",
+          "next": null,
+          "parent": "hat",
+          "inputs": {},
+          "fields": {
+            "digitalPin": [
+              "15",
+              null
+            ]
+          },
+          "shadow": true,
+          "topLevel": false
+        },
+        "wu": {
+          "opcode": "control_wait_until",
+          "next": "ledon",
+          "parent": "hat",
+          "inputs": {
+            "CONDITION": [
+              2,
+              "not"
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "not": {
+          "opcode": "operator_not",
+          "next": null,
+          "parent": "wu",
+          "inputs": {
+            "OPERAND": [
+              2,
+              "p1"
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "p1": {
+          "opcode": "arcSensors_buttonPressed",
+          "next": null,
+          "parent": "not",
+          "inputs": {
+            "PIN": [
+              1,
+              "p1-pin"
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "p1-pin": {
+          "opcode": "arcSensors_menu_digitalPin",
+          "next": null,
+          "parent": "p1",
+          "inputs": {},
+          "fields": {
+            "digitalPin": [
+              "15",
+              null
+            ]
+          },
+          "shadow": true,
+          "topLevel": false
+        },
+        "ledon": {
+          "opcode": "arcSensors_setLed",
+          "next": "ru",
+          "parent": "wu",
+          "inputs": {},
+          "fields": {
+            "STATE": [
+              "on",
+              null
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        },
+        "ru": {
+          "opcode": "control_repeat_until",
+          "next": "ledoff",
+          "parent": "ledon",
+          "inputs": {
+            "CONDITION": [
+              2,
+              "p2"
+            ],
+            "SUBSTACK": [
+              2,
+              "nc"
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "p2": {
+          "opcode": "arcSensors_buttonPressed",
+          "next": null,
+          "parent": "ru",
+          "inputs": {
+            "PIN": [
+              1,
+              "p2-pin"
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "p2-pin": {
+          "opcode": "arcSensors_menu_digitalPin",
+          "next": null,
+          "parent": "p2",
+          "inputs": {},
+          "fields": {
+            "digitalPin": [
+              "15",
+              null
+            ]
+          },
+          "shadow": true,
+          "topLevel": false
+        },
+        "nc": {
+          "opcode": "looks_nextcostume",
+          "next": "wt",
+          "parent": "ru",
+          "inputs": {},
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "wt": {
+          "opcode": "control_wait",
+          "next": null,
+          "parent": "ru",
+          "inputs": {
+            "DURATION": [
+              1,
+              [
+                5,
+                "0.2"
+              ]
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "ledoff": {
+          "opcode": "arcSensors_setLed",
+          "next": null,
+          "parent": "ru",
+          "inputs": {},
+          "fields": {
+            "STATE": [
+              "off",
+              null
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        }
+      }
+    }
+  ]
+}

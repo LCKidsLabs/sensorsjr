@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="372" viewBox="0 0 600 372">
+  <rect width="600" height="372" fill="#E8F4F6"/>
+  <path d="M0 300 Q150 250 300 300 T600 300 V372 H0 Z" fill="#CBE6EB"/>
+  <!-- board -->
+  <rect x="190" y="70" width="220" height="150" rx="14" fill="#1A6878"/>
+  <rect x="198" y="78" width="204" height="134" rx="9" fill="#1F7A8C"/>
+  <!-- usb connector -->
+  <rect x="262" y="52" width="76" height="30" rx="4" fill="#C9D3D6"/>
+  <rect x="274" y="60" width="52" height="14" rx="2" fill="#8A989C"/>
+  <!-- chip -->
+  <rect x="262" y="118" width="76" height="62" rx="6" fill="#155664"/>
+  <circle cx="276" cy="132" r="4" fill="#E8F4F6"/>
+  <!-- pin holes -->
+  <g fill="#E8F4F6">
+    <circle cx="210" cy="96" r="4"/><circle cx="210" cy="116" r="4"/><circle cx="210" cy="136" r="4"/>
+    <circle cx="210" cy="156" r="4"/><circle cx="210" cy="176" r="4"/><circle cx="210" cy="196" r="4"/>
+    <circle cx="390" cy="96" r="4"/><circle cx="390" cy="116" r="4"/><circle cx="390" cy="136" r="4"/>
+    <circle cx="390" cy="156" r="4"/><circle cx="390" cy="176" r="4"/><circle cx="390" cy="196" r="4"/>
+  </g>
+  <!-- led -->
+  <rect x="352" y="94" width="14" height="10" rx="2" fill="#F7D046"/>
+  <!-- sensor wave -->
+  <path d="M60 280 C 100 220, 140 340, 180 280 S 260 220, 300 280 S 380 340, 420 280 S 500 220, 540 280"
+        fill="none" stroke="#1F7A8C" stroke-width="14" stroke-linecap="round"/>
+  <path d="M60 280 C 100 220, 140 340, 180 280 S 260 220, 300 280 S 380 340, 420 280 S 500 220, 540 280"
+        fill="none" stroke="#E8F4F6" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 20"/>
+  <circle cx="300" cy="280" r="12" fill="#F7D046" stroke="#1A6878" stroke-width="5"/>
+  <path d="M300 222 V 262" stroke="#1A6878" stroke-width="6" stroke-linecap="round"/>
+</svg>

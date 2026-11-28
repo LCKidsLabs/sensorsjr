@@ -1,0 +1,174 @@
+@import "../../css/colors.css";
+@import "../../css/units.css";
+
+.panel {
+    box-sizing: border-box;
+    flex-shrink: 0;
+    margin-top: 0.5rem;
+    border: 1px solid $ui-black-transparent;
+    border-radius: $form-radius;
+    background: $ui-white;
+    color: $text-primary;
+    font-size: 0.75rem;
+    overflow: hidden;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-sizing: border-box;
+    width: 100%;
+    padding: 0.35rem 0.6rem;
+    border: none;
+    background: #1F7A8C;
+    color: $ui-white;
+    font: inherit;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.header:focus-visible {
+    outline: 2px solid $ui-white;
+    outline-offset: -3px;
+}
+
+.chevron {
+    width: 0;
+    height: 0;
+    border-left: 0.3rem solid transparent;
+    border-right: 0.3rem solid transparent;
+    border-bottom: 0.35rem solid $ui-white;
+}
+
+.chevron-collapsed {
+    transform: rotate(180deg);
+}
+
+.body {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+    padding: 0.4rem 0.6rem 0.6rem;
+}
+
+.column {
+    flex: 1 1 11rem;
+    min-width: 0;
+}
+
+.row {
+    display: grid;
+    grid-template-columns: 4.5rem 1fr 3.2rem;
+    align-items: center;
+    gap: 0.35rem;
+    margin: 0.1rem 0;
+}
+
+.row-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.slider {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    accent-color: #1F7A8C;
+}
+
+.value {
+    text-align: end;
+    font-variant-numeric: tabular-nums;
+}
+
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem 0.8rem;
+    margin-bottom: 0.4rem;
+}
+
+.check {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    cursor: pointer;
+}
+
+.button {
+    padding: 0.3rem 0.8rem;
+    border: 1px solid #155664;
+    border-radius: $form-radius;
+    background: $ui-primary;
+    color: #155664;
+    font: inherit;
+    font-weight: bold;
+    cursor: pointer;
+    touch-action: none;
+    user-select: none;
+}
+
+.button-pressed {
+    background: #1F7A8C;
+    color: $ui-white;
+}
+
+.button:focus-visible {
+    outline: 2px solid #1F7A8C;
+    outline-offset: 2px;
+}
+
+.led {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-bottom: 0.4rem;
+}
+
+.led-lamp {
+    width: 0.9rem;
+    height: 0.9rem;
+    border-radius: 50%;
+    border: 1px solid hsla(0, 0%, 0%, 0.35);
+    background: hsla(0, 0%, 80%, 1);
+}
+
+.led-on {
+    background: hsla(50, 100%, 55%, 1);
+    box-shadow: 0 0 6px 2px hsla(50, 100%, 55%, 0.8);
+}
+
+.outputs-title {
+    font-weight: bold;
+}
+
+.output-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.2rem 0.5rem;
+    margin: 0.2rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.output {
+    display: flex;
+    gap: 0.3rem;
+    padding: 0.1rem 0.4rem;
+    border-radius: $form-radius;
+    background: $ui-primary;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+}

@@ -1,7 +1,7 @@
 /* eslint-disable no-console, no-undef, @stylistic/max-len, @stylistic/newline-per-chained-call, arrow-parens */
 /* eslint-disable @typescript-eslint/require-await, jsdoc/no-undefined-types */
 /**
- * Takes the step images of the getStarted deck.
+ * Takes the step images of the getStarted, sensorsIntro and buttonGame decks.
  *
  * Serves packages/arc-sensors-app/build on a local port, drives Chromium (Playwright) through the
  * editor's own UI (language via ?locale=, project via File > Load from your computer) and writes
@@ -21,7 +21,7 @@ const APP_DIR = path.resolve(__dirname, '..');
 const BUILD_DIR = path.join(APP_DIR, 'build');
 const LIBRARY_INDEX_DIR = path.resolve(APP_DIR, '..', 'arc-library', 'index');
 const DEFAULT_OUT = path.resolve(APP_DIR, '..', 'scratch-gui', 'src', 'lib', 'libraries', 'decks', 'arc-steps');
-const FIXTURE = path.join(__dirname, 'fixtures', 'get-started.json');
+const FIXTURE_NAMES = ['get-started.json', 'sensors-intro.json', 'button-game.json'];
 
 const ALL_LOCALES = ['en', 'es', 'fr', 'ru'];
 const VIEWPORT = {width: 1280, height: 800};
@@ -56,12 +56,16 @@ const fail = message => {
 };
 
 const parseArgs = argv => {
-    const options = {locales: ALL_LOCALES, out: DEFAULT_OUT};
+    const options = {locales: ALL_LOCALES, out: DEFAULT_OUT, deck: null};
+    // `npm run screenshots --locale=en` (no `--`) reaches the script as npm_config_locale.
+    if (ALL_LOCALES.includes(process.env.npm_config_locale)) options.locales = [process.env.npm_config_locale];
     for (const arg of argv) {
         let m = /^--locale=(.+)$/.exec(arg);
         if (m) {
             if (!ALL_LOCALES.includes(m[1])) fail(`unknown locale "${m[1]}" (use ${ALL_LOCALES.join(', ')})`);
             options.locales = [m[1]];
+        } else if ((m = /^--deck=(.+)$/.exec(arg))) {
+            options.deck = m[1];
         } else if ((m = /^--out=(.+)$/.exec(arg))) {
             options.out = path.resolve(m[1]);
         } else {
@@ -191,6 +195,8 @@ const asset = (entry, name) => ({
 const buildProject = (fixture, step, lookup) => {
     const blocks = {};
     const list = step.blocks || [];
+    // Sensors decks give the whole block map in sb3 form (menus, substacks, reporters); see fixtures/*.json.
+    if (step.rawBlocks) Object.assign(blocks, JSON.parse(JSON.stringify(step.rawBlocks)));
     list.forEach((def, i) => {
         const block = {
             opcode: def.opcode,
@@ -268,7 +274,7 @@ const buildProject = (fixture, step, lookup) => {
             }
         ],
         monitors: [],
-        extensions: [],
+        extensions: fixture.board === 'sim' ? ['arcSensors'] : [],
         meta: {semver: '3.0.0', vm: '0.2.0', agent: 'arc-sensors-screenshots'}
     };
 };
@@ -353,7 +359,7 @@ const SEL = {
 };
 
 // Menu bar buttons are Settings, File, Edit: File is the second, whatever the language.
-const FILE_BUTTON = '[class*="menu-bar_menu-bar-item"][aria-expanded]';
+const FILE_BUTTON = '[class*="menu-bar_menu-bar-item"][aria-expanded]:not([data-arc])';
 
 const snap = async (page, rect) => page.screenshot({
     clip: {x: Math.floor(rect.x), y: Math.floor(rect.y), width: Math.ceil(rect.width), height: Math.ceil(rect.height)}
@@ -375,7 +381,8 @@ const loadProject = async (page, sb3) => {
 const waitForProject = async (page, step, spriteName) => {
     await page.waitForFunction(() => !document.querySelector('[class*="loader_background"]'), null, {timeout: 60000});
     await page.waitForSelector(`${SEL.blocksWrapper} .blocklyWorkspace`, {timeout: 30000});
-    const wanted = (step.blocks || []).length;
+    const wanted = (step.blocks || []).length ||
+        Object.values(step.rawBlocks || {}).filter(b => !b.shadow).length;
     if (wanted) {
         await page.waitForFunction(
             n => document.querySelectorAll('.blocklySvg > .blocklyWorkspace > .blocklyBlockCanvas .blocklyDraggable').length >= n,
@@ -408,7 +415,37 @@ const waitForProject = async (page, step, spriteName) => {
 
 let englishLabel = null; // the first flyout heading in English, to prove the other languages switched
 
+const SIM = {
+    control: '[data-arc="board-control"]',
+    button: '[data-arc="board-button"]',
+    simulate: '[data-arc="board-simulate"]',
+    panel: '[data-arc="sim-panel"]',
+    temperature: '[data-arc="sim-temperature"]',
+    press: '[data-arc="sim-button-15"]',
+    led: '[data-arc="sim-led"]'
+};
+
+// Holds the simulated Button GP15 (press and hold) for ms milliseconds.
+const pressButton = async (page, ms) => {
+    const b = await box(page, SIM.press);
+    await page.mouse.move(b.x + (b.width / 2), b.y + (b.height / 2));
+    await page.mouse.down();
+    await page.waitForTimeout(ms);
+    await page.mouse.up();
+};
+
+// The stage and the simulated board panel under it, as one rectangle.
+const stageColumn = async page => {
+    const stage = await box(page, SEL.stage);
+    const panel = await box(page, SIM.panel);
+    const bottom = Math.max(stage.y + stage.height, panel.y + panel.height);
+    return {x: stage.x, y: stage.y, width: Math.max(stage.width, panel.width), height: bottom - stage.y};
+};
+
 const takeStep = async (browser, page, step, fixture, sb3, locale) => {
+    if (fixture.board === 'sim' && step.crop !== 'board') {
+        await page.waitForSelector(`${SIM.control}[data-kind="sim"]`, {timeout: 30000});
+    }
     await loadProject(page, sb3);
     await waitForProject(page, step, fixture.sprite.name);
     const label = await page.locator('.blocklyFlyoutLabelText').first().textContent();
@@ -421,6 +458,49 @@ const takeStep = async (browser, page, step, fixture, sb3, locale) => {
     if (step.clickFlag) {
         await page.locator(SEL.flag).first().click();
         await page.waitForTimeout(700); // the say bubble is up for 2 seconds
+    }
+    if (step.simTemperature !== undefined) {
+        await page.locator(SIM.temperature).first().fill(String(step.simTemperature));
+        await page.waitForTimeout(700); // the forever loop says the new reading
+    }
+    if (step.presses) {
+        // Each press is held long enough for the 20 Hz pin poller and for repeat-until to see it.
+        for (let n = 0; n < step.presses; n++) {
+            await pressButton(page, 450);
+            await page.waitForTimeout(n + 1 < step.presses ? 900 : 700);
+        }
+        if (step.waitLed) {
+            await page.waitForSelector(`${SIM.led}[data-on="true"]`, {timeout: 5000}).catch(() => {
+                console.warn('warning: the simulated LED is not on');
+            });
+        }
+    }
+    if (step.openCategory) {
+        await page.locator(`.blocklyToolboxCategoryContainer[id="${step.openCategory}"] .blocklyToolboxCategory`).first().click();
+        await page.waitForTimeout(800); // the flyout scrolls to the category
+    }
+    if (step.holdButton) {
+        const b = await box(page, SIM.press);
+        await page.mouse.move(b.x + (b.width / 2), b.y + (b.height / 2));
+        await page.mouse.down();
+        await page.waitForTimeout(300);
+        try {
+            return await composeImage(browser, [await snap(page, await stageColumn(page))]);
+        } finally {
+            await page.mouse.up();
+        }
+    }
+    if (step.crop === 'board') {
+        // The Board menu open, then the result of choosing the simulated board.
+        await page.locator(SIM.button).first().click();
+        await page.locator(SIM.simulate).first().waitFor({state: 'visible', timeout: 10000});
+        const control = await box(page, SIM.control);
+        const menu = await snap(page, {x: Math.max(0, control.x - 10), y: 0, width: 340, height: 260});
+        await page.locator(SIM.simulate).first().click();
+        await page.waitForSelector(SIM.panel, {timeout: 10000});
+        await page.mouse.move(2, 2);
+        await page.waitForTimeout(500);
+        return composeImage(browser, [menu, await snap(page, await stageColumn(page))]);
     }
     if (step.openSpriteLibrary) {
         await page.locator(SEL.spriteAdd).first().click();
@@ -441,7 +521,9 @@ const takeStep = async (browser, page, step, fixture, sb3, locale) => {
     const code = await box(page, SEL.blocksWrapper);
     const codeRect = {x: code.x, y: code.y, width: Math.min(code.width, 640), height: Math.min(code.height, 520)};
     const parts = [await snap(page, codeRect)];
-    if (step.crop === 'code+stage') {
+    if (step.crop === 'code+stage+sim') {
+        parts.push(await snap(page, await stageColumn(page)));
+    } else if (step.crop === 'code+stage') {
         const stage = await box(page, SEL.stage);
         parts.push(await snap(page, {x: stage.x, y: stage.y, width: stage.width, height: Math.min(stage.height, codeRect.height)}));
     }
@@ -458,13 +540,15 @@ const main = async () => {
     const JSZip = requireFirst(['jszip']);
     if (!JSZip) fail('jszip is not installed (it should be hoisted into node_modules)');
 
-    const fixture = JSON.parse(fs.readFileSync(FIXTURE, 'utf8'));
+    const fixtures = FIXTURE_NAMES.map(name => JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', name), 'utf8')));
     const lookup = makeLookup();
     fs.mkdirSync(options.out, {recursive: true});
 
-    const sb3s = [];
-    for (const step of fixture.steps) {
-        sb3s.push(await buildSb3(JSZip, buildProject(fixture, step, lookup)));
+    for (const fixture of fixtures) {
+        fixture.sb3s = [];
+        for (const step of fixture.steps) {
+            fixture.sb3s.push(await buildSb3(JSZip, buildProject(fixture, step, lookup)));
+        }
     }
 
     const server = await startServer();
@@ -473,29 +557,32 @@ const main = async () => {
     const started = Date.now();
     const written = [];
     try {
-        for (const locale of options.locales) {
-            for (let i = 0; i < fixture.steps.length; i++) {
-                const step = fixture.steps[i];
-                // A fresh page per image: the editor starts clean, with the language of ?locale=.
-                const context = await browser.newContext({viewport: VIEWPORT, locale, deviceScaleFactor: 1});
-                const page = await context.newPage();
-                page.on('dialog', dialog => dialog.accept());
-                page.on('pageerror', e => console.warn(`page error: ${e.message}`));
-                try {
-                    await page.goto(`${baseUrl}?locale=${locale}`, {waitUntil: 'load'});
-                    await page.waitForSelector(SEL.blocksWrapper, {timeout: 60000});
-                    await page.waitForFunction(() => !document.querySelector('[class*="loader_background"]'), null, {timeout: 60000});
-                    const png = await takeStep(browser, page, step, fixture, sb3s[i], locale);
-                    const name = `${fixture.deckId}-${step.n}-${step.slug}.${locale}.png`;
-                    fs.writeFileSync(path.join(options.out, name), png);
-                    written.push({name, bytes: png.length});
-                    console.log(`${name}  ${(png.length / 1024).toFixed(1)} KB`);
-                    if (png.length > MAX_BYTES) console.warn(`warning: ${name} is over ${MAX_BYTES / 1024} KB`);
-                } catch (e) {
-                    await page.screenshot({path: path.join(options.out, `debug-${locale}-${step.n}.png`)}).catch(() => null);
-                    throw e;
-                } finally {
-                    await context.close();
+        for (const fixture of fixtures.filter(f => !options.deck || f.deckId === options.deck)) {
+            for (const locale of options.locales) {
+                for (let i = 0; i < fixture.steps.length; i++) {
+                    const step = fixture.steps[i];
+                    // A fresh page per image: the editor starts clean, with the language of ?locale=.
+                    const context = await browser.newContext({viewport: VIEWPORT, locale, deviceScaleFactor: 1});
+                    const page = await context.newPage();
+                    page.on('dialog', dialog => dialog.accept());
+                    page.on('pageerror', e => console.warn(`page error: ${e.message}`));
+                    try {
+                        const query = fixture.board === 'sim' && step.crop !== 'board' ? `?board=sim&locale=${locale}` : `?locale=${locale}`;
+                        await page.goto(`${baseUrl}${query}`, {waitUntil: 'load'});
+                        await page.waitForSelector(SEL.blocksWrapper, {timeout: 60000});
+                        await page.waitForFunction(() => !document.querySelector('[class*="loader_background"]'), null, {timeout: 60000});
+                        const png = await takeStep(browser, page, step, fixture, fixture.sb3s[i], locale);
+                        const name = `${fixture.deckId}-${step.n}-${step.slug}.${locale}.png`;
+                        fs.writeFileSync(path.join(options.out, name), png);
+                        written.push({name, bytes: png.length});
+                        console.log(`${name}  ${(png.length / 1024).toFixed(1)} KB`);
+                        if (png.length > MAX_BYTES) console.warn(`warning: ${name} is over ${MAX_BYTES / 1024} KB`);
+                    } catch (e) {
+                        await page.screenshot({path: path.join(options.out, `debug-${fixture.deckId}-${locale}-${step.n}.png`)}).catch(() => null);
+                        throw e;
+                    } finally {
+                        await context.close();
+                    }
                 }
             }
         }

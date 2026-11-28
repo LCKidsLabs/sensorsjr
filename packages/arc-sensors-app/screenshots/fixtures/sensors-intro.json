@@ -1,0 +1,159 @@
+{
+  "deckId": "sensorsIntro",
+  "board": "sim",
+  "stage": {
+    "backdrop": "Space"
+  },
+  "sprite": {
+    "name": "Arrow",
+    "x": 0,
+    "y": -20,
+    "costume": "arrow-idle"
+  },
+  "steps": [
+    {
+      "n": 1,
+      "slug": "blocks",
+      "crop": "code",
+      "openCategory": "arcSensors",
+      "rawBlocks": {}
+    },
+    {
+      "n": 2,
+      "slug": "connect",
+      "crop": "board",
+      "rawBlocks": {}
+    },
+    {
+      "n": 3,
+      "slug": "say",
+      "crop": "code+stage+sim",
+      "clickFlag": true,
+      "rawBlocks": {
+        "flag": {
+          "opcode": "event_whenflagclicked",
+          "next": "fv",
+          "parent": null,
+          "inputs": {},
+          "fields": {},
+          "shadow": false,
+          "topLevel": true,
+          "x": 60,
+          "y": 40
+        },
+        "fv": {
+          "opcode": "control_forever",
+          "next": null,
+          "parent": "flag",
+          "inputs": {
+            "SUBSTACK": [
+              2,
+              "say"
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "say": {
+          "opcode": "looks_say",
+          "next": null,
+          "parent": "fv",
+          "inputs": {
+            "MESSAGE": [
+              3,
+              "temp",
+              [
+                10,
+                ""
+              ]
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "temp": {
+          "opcode": "arcSensors_temperature",
+          "next": null,
+          "parent": "say",
+          "inputs": {},
+          "fields": {
+            "UNIT": [
+              "C",
+              null
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        }
+      }
+    },
+    {
+      "n": 4,
+      "slug": "slider",
+      "crop": "code+stage+sim",
+      "clickFlag": true,
+      "simTemperature": 34,
+      "rawBlocks": {
+        "flag": {
+          "opcode": "event_whenflagclicked",
+          "next": "fv",
+          "parent": null,
+          "inputs": {},
+          "fields": {},
+          "shadow": false,
+          "topLevel": true,
+          "x": 60,
+          "y": 40
+        },
+        "fv": {
+          "opcode": "control_forever",
+          "next": null,
+          "parent": "flag",
+          "inputs": {
+            "SUBSTACK": [
+              2,
+              "say"
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "say": {
+          "opcode": "looks_say",
+          "next": null,
+          "parent": "fv",
+          "inputs": {
+            "MESSAGE": [
+              3,
+              "temp",
+              [
+                10,
+                ""
+              ]
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "temp": {
+          "opcode": "arcSensors_temperature",
+          "next": null,
+          "parent": "say",
+          "inputs": {},
+          "fields": {
+            "UNIT": [
+              "C",
+              null
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        }
+      }
+    }
+  ]
+}

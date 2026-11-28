@@ -1,0 +1,10 @@
+{
+  "description": "Generic ESP32: connect, prelude, temperature",
+  "exchanges": [
+    {"host": "\u0003\u0003", "match": "contains", "board": "\r\nMicroPython v1.24.1 on 2024-10-29; Generic ESP32 module with ESP32\r\n>>> "},
+    {"host": "\u0001", "board": "\r\nraw REPL; CTRL-B to exit\r\n>"},
+    {"host": "os.uname()", "board": ["OK{\"machine\": \"Generic ESP32 module with ESP32\", ", "\"implementation\": \"micropython\"}\r\n\u0004\u0004>"]},
+    {"host": "arrow-sensors prelude", "board": "OK\u0004\u0004>"},
+    {"host": "_arc_temp_esp", "board": "OK41.2\r\n\u0004\u0004>"}
+  ]
+}

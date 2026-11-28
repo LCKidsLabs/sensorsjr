@@ -1,0 +1,7 @@
+{
+  "description": "A serial device that is not MicroPython: it never shows the raw REPL banner",
+  "exchanges": [
+    {"host": "\u0003\u0003", "board": "garbage\r\nlogin: "},
+    {"host": "\u0001", "board": null}
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "description": "Pico W: connect, a command that hangs, Ctrl-C, re-enter raw REPL, a command that works",
+  "exchanges": [
+    {"host": "\u0003\u0003", "board": "\r\nMicroPython v1.24.1 on 2024-11-29; Raspberry Pi Pico W with RP2040\r\n>>> "},
+    {"host": "\u0001", "board": "\r\nraw REPL; CTRL-B to exit\r\n>"},
+    {"host": "hang", "board": null},
+    {"host": "\u0003", "match": "exact", "board": "Traceback (most recent call last):\r\nKeyboardInterrupt: \r\n\u0004>"},
+    {"host": "\u0001", "board": "\r\nraw REPL; CTRL-B to exit\r\n>"},
+    {"host": "ok", "board": "OK42\r\n\u0004\u0004>"}
+  ]
+}
