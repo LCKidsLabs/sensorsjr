@@ -143,7 +143,7 @@ describe('ArcBoardControl', () => {
         const text = q('board-error').textContent;
         expect(text).toBe(messages['arcSensors.error.portBusy']);
         expect(text).toMatch(/Only one page can use a board at a time/);
-        expect(text).toMatch(/BIPES/);
+        expect(text).toMatch(/Arrow Sensors/);
     });
 
     test('noWebSerial still shows Connect, with its message', async () => {

@@ -60,7 +60,7 @@ const messages = defineMessages({
         id: 'arcSensors.error.noWebSerial'
     },
     portBusy: {
-        defaultMessage: 'The board is busy: another page or tab (BIPES, for example) is using it. ' +
+        defaultMessage: 'The board is busy: another page or tab (Arrow Sensors, for example) is using it. ' +
             'Only one page can use a board at a time. Close the board there, then try again.',
         description: 'Error: the serial port is open somewhere else',
         id: 'arcSensors.error.portBusy'
