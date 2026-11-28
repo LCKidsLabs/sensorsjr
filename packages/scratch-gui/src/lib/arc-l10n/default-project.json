@@ -1,0 +1,26 @@
+{
+  "en": {
+    "gui.defaultProject.spaceman": "Spaceman",
+    "gui.defaultProject.spacemanCostume": "spaceman",
+    "gui.defaultProject.variable": "my variable",
+    "gui.defaultProject.beep": "Beep"
+  },
+  "es": {
+    "gui.defaultProject.spaceman": "Astronauta",
+    "gui.defaultProject.spacemanCostume": "astronauta",
+    "gui.defaultProject.variable": "mi variable",
+    "gui.defaultProject.beep": "Bip"
+  },
+  "fr": {
+    "gui.defaultProject.spaceman": "Spationaute",
+    "gui.defaultProject.spacemanCostume": "spationaute",
+    "gui.defaultProject.variable": "ma variable",
+    "gui.defaultProject.beep": "Bip"
+  },
+  "ru": {
+    "gui.defaultProject.spaceman": "Космонавт",
+    "gui.defaultProject.spacemanCostume": "космонавт",
+    "gui.defaultProject.variable": "моя переменная",
+    "gui.defaultProject.beep": "Бип"
+  }
+}

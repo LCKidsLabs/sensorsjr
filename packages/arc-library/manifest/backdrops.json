@@ -1,0 +1,24 @@
+{
+  "backdrops": [
+    {"name": "Space", "file": "media/backdrops/space-plain.svg", "tags": ["space", "dark", "calm"]},
+    {"name": "Starfield", "file": "media/backdrops/starfield.svg", "tags": ["space", "stars", "night"]},
+    {"name": "Nebula", "file": "media/backdrops/nebula.svg", "tags": ["space", "galaxy", "clouds"]},
+    {"name": "Planet Surface", "file": "media/backdrops/planet-surface.svg", "tags": ["space", "alien", "ground"]},
+    {"name": "Moon Surface", "file": "media/backdrops/moon-surface.svg", "tags": ["space", "craters", "lunar"]},
+    {"name": "Red Planet", "file": "media/backdrops/red-planet.svg", "tags": ["space", "mars", "dust"]},
+    {"name": "Space Station", "file": "media/backdrops/space-station.svg", "tags": ["space", "spaceship", "window"]},
+    {"name": "Launch Pad", "file": "media/backdrops/launch-pad.svg", "tags": ["space", "rocket", "tower"]},
+    {"name": "Lab Bench", "file": "media/backdrops/lab-bench.svg", "tags": ["indoors", "science", "lab"]},
+    {"name": "Circuit Board", "file": "media/backdrops/circuit-board.svg", "tags": ["patterns", "electronics", "pcb"]},
+    {"name": "Breadboard Closeup", "file": "media/backdrops/breadboard-closeup.svg", "tags": ["patterns", "indoors", "electronics", "prototype"]},
+    {"name": "Workshop", "file": "media/backdrops/workshop.svg", "tags": ["indoors", "tools", "maker"]},
+    {"name": "Classroom", "file": "media/backdrops/classroom.svg", "tags": ["indoors", "school", "chalkboard"]},
+    {"name": "Blueprint Grid", "file": "media/backdrops/blueprint-grid.svg", "tags": ["patterns", "plan", "grid"]},
+    {"name": "Graph Paper", "file": "media/backdrops/graph-paper.svg", "tags": ["patterns", "math", "grid"]},
+    {"name": "City Night", "file": "media/backdrops/city-night.svg", "tags": ["outdoors", "town", "buildings"]},
+    {"name": "Desert", "file": "media/backdrops/desert.svg", "tags": ["outdoors", "sand", "cactus"]},
+    {"name": "Forest", "file": "media/backdrops/forest.svg", "tags": ["outdoors", "trees", "nature"]},
+    {"name": "Ocean", "file": "media/backdrops/ocean.svg", "tags": ["outdoors", "sea", "water"]},
+    {"name": "Sunset", "file": "media/backdrops/sunset.svg", "tags": ["outdoors", "evening", "sky"]}
+  ]
+}

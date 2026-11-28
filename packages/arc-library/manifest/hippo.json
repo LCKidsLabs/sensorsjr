@@ -1,0 +1,87 @@
+{
+  "sprites": [
+    {
+      "name": "Hippo",
+      "tags": [
+        "mascots"
+      ],
+      "costumes": [
+        {
+          "name": "hippo-idle",
+          "file": "mascots/hippo-idle.svg",
+          "rotationCenterX": 80,
+          "rotationCenterY": 140
+        },
+        {
+          "name": "hippo-walk",
+          "file": "mascots/hippo-walk.svg",
+          "rotationCenterX": 80,
+          "rotationCenterY": 140
+        },
+        {
+          "name": "hippo-wave",
+          "file": "mascots/hippo-wave.svg",
+          "rotationCenterX": 80,
+          "rotationCenterY": 140
+        },
+        {
+          "name": "hippo-happy",
+          "file": "mascots/hippo-happy.svg",
+          "rotationCenterX": 80,
+          "rotationCenterY": 140
+        },
+        {
+          "name": "hippo-surprised",
+          "file": "mascots/hippo-surprised.svg",
+          "rotationCenterX": 80,
+          "rotationCenterY": 140
+        }
+      ],
+      "sounds": [
+        {
+          "name": "Boop",
+          "file": "media/sounds/boop.wav"
+        }
+      ]
+    },
+    {
+      "name": "HippaFone",
+      "tags": [
+        "mascots",
+        "electronics"
+      ],
+      "costumes": [
+        {
+          "name": "hippafone-handset",
+          "file": "mascots/hippafone-handset.svg",
+          "rotationCenterX": 80,
+          "rotationCenterY": 80
+        },
+        {
+          "name": "hippafone-ringing",
+          "file": "mascots/hippafone-ringing.svg",
+          "rotationCenterX": 80,
+          "rotationCenterY": 80
+        },
+        {
+          "name": "hippafone-badge",
+          "file": "mascots/hippafone-badge.svg",
+          "rotationCenterX": 120,
+          "rotationCenterY": 120
+        },
+        {
+          "name": "hippafone-app-icon",
+          "file": "mascots/hippafone-app-icon.svg",
+          "rotationCenterX": 120,
+          "rotationCenterY": 120
+        }
+      ],
+      "sounds": [
+        {
+          "name": "Phone Ring",
+          "file": "media/sounds/phone-ring.wav"
+        }
+      ]
+    }
+  ]
+}

@@ -11,6 +11,11 @@ const messages = defineMessages({
         description: 'Name for the default sprite costume',
         id: 'gui.defaultProject.spacemanCostume'
     },
+    beep: {
+        defaultMessage: 'Beep',
+        description: 'Name for the default sprite sound',
+        id: 'gui.defaultProject.beep'
+    },
     variable: {
         defaultMessage: 'my variable',
         description: 'Name for the default variable',

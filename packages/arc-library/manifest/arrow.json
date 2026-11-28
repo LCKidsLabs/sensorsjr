@@ -1,0 +1,27 @@
+{
+  "sprites": [
+    {
+      "name": "Arrow",
+      "tags": ["mascots", "electronics"],
+      "costumes": [
+        {"name": "arrow-idle", "file": "mascots/arrow-idle.svg", "rotationCenterX": 96, "rotationCenterY": 66},
+        {"name": "arrow-float", "file": "mascots/arrow-float.svg", "rotationCenterX": 96, "rotationCenterY": 66},
+        {"name": "arrow-wave", "file": "mascots/arrow-wave.svg", "rotationCenterX": 96, "rotationCenterY": 66},
+        {"name": "arrow-happy", "file": "mascots/arrow-happy.svg", "rotationCenterX": 96, "rotationCenterY": 66},
+        {"name": "arrow-surprised", "file": "mascots/arrow-surprised.svg", "rotationCenterX": 96, "rotationCenterY": 66}
+      ],
+      "sounds": [{"name": "Zap", "file": "media/sounds/zap.wav"}]
+    },
+    {
+      "name": "Arrow Circuits Logo",
+      "tags": ["mascots"],
+      "costumes": [
+        {"name": "logo-trace-arrow", "file": "mascots/logo-trace-arrow.svg"},
+        {"name": "logo-monoline-badge", "file": "mascots/logo-monoline-badge.svg"},
+        {"name": "logo-monoline-badge-inverse", "file": "mascots/logo-monoline-badge-inverse.svg"},
+        {"name": "logo-flat-pierced-board", "file": "mascots/logo-flat-pierced-board.svg"}
+      ],
+      "sounds": [{"name": "Ding", "file": "media/sounds/ding.wav"}]
+    }
+  ]
+}

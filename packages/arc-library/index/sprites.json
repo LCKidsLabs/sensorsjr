@@ -1,1 +1,2456 @@
-[]
+[
+  {
+    "name": "Spaceman",
+    "tags": [
+      "mascots",
+      "space"
+    ],
+    "isStage": false,
+    "costumes": [
+      {
+        "name": "spaceman-standing",
+        "assetId": "38fc42858ba877b1a2edd5614264cbc7",
+        "md5ext": "38fc42858ba877b1a2edd5614264cbc7.svg",
+        "dataFormat": "svg",
+        "bitmapResolution": 1,
+        "rotationCenterX": 40,
+        "rotationCenterY": 80,
+        "tags": [
+          "mascots",
+          "space"
+        ]
+      },
+      {
+        "name": "spaceman-waving",
+        "assetId": "5e8c7678e946e13c20af1c26b1dc8b88",
+        "md5ext": "5e8c7678e946e13c20af1c26b1dc8b88.svg",
+        "dataFormat": "svg",
+        "bitmapResolution": 1,
+        "rotationCenterX": 40,
+        "rotationCenterY": 80,
+        "tags": [
+          "mascots",
+          "space"
+        ]
+      },
+      {
+        "name": "spaceman-walk-1",
+        "assetId": "068412f07f7322aecaae6627454ab66e",
+        "md5ext": "068412f07f7322aecaae6627454ab66e.svg",
+        "dataFormat": "svg",
+        "bitmapResolution": 1,
+        "rotationCenterX": 40,
+        "rotationCenterY": 80,
+        "tags": [
+          "mascots",
+          "space"
+        ]
+      },
+      {
+        "name": "spaceman-walk-2",
+        "assetId": "4b063e0286cc6d3ffc02306267cf568c",
+        "md5ext": "4b063e0286cc6d3ffc02306267cf568c.svg",
+        "dataFormat": "svg",
+        "bitmapResolution": 1,
+        "rotationCenterX": 40,
+        "rotationCenterY": 80,
+        "tags": [
+          "mascots",
+          "space"
+        ]
+      },
+      {
+        "name": "spaceman-floating",
+        "assetId": "7cb7162fc7d0bb9756fb3548ec26ec3f",
+        "md5ext": "7cb7162fc7d0bb9756fb3548ec26ec3f.svg",
+        "dataFormat": "svg",
+        "bitmapResolution": 1,
+        "rotationCenterX": 40,
+        "rotationCenterY": 80,
+        "tags": [
+          "mascots",
+          "space"
+        ]
+      },
+      {
+        "name": "spaceman-archer",
+        "assetId": "9827a6f3118f6a3185e67c6efff91270",
+        "md5ext": "9827a6f3118f6a3185e67c6efff91270.svg",
+        "dataFormat": "svg",
+        "bitmapResolution": 1,
+        "rotationCenterX": 40,
+        "rotationCenterY": 80,
+        "tags": [
+          "mascots",
+          "space"
+        ]
+      }
+    ],
+    "sounds": [
+      {
+        "name": "Beep",
+        "assetId": "105a3912842938bd11c7213942737619",
+        "md5ext": "105a3912842938bd11c7213942737619.wav",
+        "dataFormat": "wav",
+        "tags": [
+          "effects"
+        ],
+        "rate": 22050,
+        "sampleCount": 6615
+      }
+    ],
+    "variables": {},
+    "blocks": {}
+  },
+  {
+    "name": "Space Arrow",
+    "tags": [
+      "mascots",
+      "space"
+    ],
+    "isStage": false,
+    "costumes": [
+      {
+        "name": "space-arrow",
+        "assetId": "2ad072f9f8bef9f172e5afba116102f2",
+        "md5ext": "2ad072f9f8bef9f172e5afba116102f2.svg",
+        "dataFormat": "svg",
+        "bitmapResolution": 1,
+        "rotationCenterX": 80,
+        "rotationCenterY": 25,
+        "tags": [
+          "mascots",
+          "space"
+        ]
+      },
+      {
+        "name": "space-arrow-glow",
+        "assetId": "81482a62079142c3d98585e21c0de7f6",
+        "md5ext": "81482a62079142c3d98585e21c0de7f6.svg",
+        "dataFormat": "svg",
+        "bitmapResolution": 1,
+        "rotationCenterX": 80,
+        "rotationCenterY": 25,
+        "tags": [
+          "mascots",
+          "space"
+        ]
+      }
+    ],
+    "sounds": [
+      {
+        "name": "Whoosh",
+        "assetId": "08f2a0b0006e8a73f99db71ab9911aa8",
+        "md5ext": "08f2a0b0006e8a73f99db71ab9911aa8.wav",
+        "dataFormat": "wav",
+        "tags": [
+          "effects"
+        ],
+        "rate": 22050,
+        "sampleCount": 19845
+      }
+    ],
+    "variables": {},
+    "blocks": {}
+  },
+  {
+    "name": "Arrow",
+    "tags": [
+      "mascots",
+      "electronics"
+    ],
+    "isStage": false,
+    "costumes": [
+      {
+        "name": "arrow-idle",
+        "assetId": "f4d163e59d1628cd29df5a2b6519870a",
+        "md5ext": "f4d163e59d1628cd29df5a2b6519870a.svg",
+        "dataFormat": "svg",
+        "bitmapResolution": 1,
+        "rotationCenterX": 96,
+        "rotationCenterY": 66,
+        "tags": [
+          "mascots",
+          "electronics"
+        ]
+      },
+      {
+        "name": "arrow-float",
+        "assetId": "f343f62f9f541ea3a05df2ebfebf2158",
+        "md5ext": "f343f62f9f541ea3a05df2ebfebf2158.svg",
+        "dataFormat": "svg",
+        "bitmapResolution": 1,
+        "rotationCenterX": 96,
+        "rotationCenterY": 66,
+        "tags": [
+          "mascots",
+          "electronics"
+        ]
+      },
+      {
+        "name": "arrow-wave",
+        "assetId": "0416409fc31e7a23d1c9a671c5ea432f",
+        "md5ext": "0416409fc31e7a23d1c9a671c5ea432f.svg",
+        "dataFormat": "svg",
+        "bitmapResolution": 1,
+        "rotationCenterX": 96,
+        "rotationCenterY": 66,
+        "tags": [
+          "mascots",
+          "electronics"
+        ]
+      },
+      {
+        "name": "arrow-happy",
+        "assetId": "862d0c791fc0462a48d1500f088818a2",
+        "md5ext": "862d0c791fc0462a48d1500f088818a2.svg",
+        "dataFormat": "svg",
+        "bitmapResolution": 1,
+        "rotationCenterX": 96,
+        "rotationCenterY": 66,
+        "tags": [
+          "mascots",
+          "electronics"
+        ]
+      },
+      {
+        "name": "arrow-surprised",
+        "assetId": "4a3c075a21a45ec8c954ea159e8b1ebf",
+        "md5ext": "4a3c075a21a45ec8c954ea159e8b1ebf.svg",
+        "dataFormat": "svg",
+        "bitmapResolution": 1,
+        "rotationCenterX": 96,
+        "rotationCenterY": 66,
+        "tags": [
+          "mascots",
+          "electronics"
+        ]
+      }
+    ],
+    "sounds": [
+      {
+        "name": "Zap",
+        "assetId": "c78018d755af8b25879b324c8188004e",
+        "md5ext": "c78018d755af8b25879b324c8188004e.wav",
+        "dataFormat": "wav",
+        "tags": [
+          "effects"
+        ],
+        "rate": 22050,
+        "sampleCount": 7717
+      }
+    ],
+    "variables": {},
+    "blocks": {}
+  },
+  {
+    "name": "Arrow Circuits Logo",
+    "tags": [
+      "mascots"
+    ],
+    "isStage": false,
+    "costumes": [
+      {
+        "name": "logo-trace-arrow",
+        "assetId": "3be30d362a1ef67764f7c09edc256052",
+        "md5ext": "3be30d362a1ef67764f7c09edc256052.svg",
+        "dataFormat": "svg",
+        "bitmapResolution": 1,
+        "rotationCenterX": 256,
+        "rotationCenterY": 256,
+        "tags": [
+          "mascots"
+        ]
+      },
+      {
+        "name": "logo-monoline-badge",
+        "assetId": "e0f8e2ff012393987e38d87d478692d0",
+        "md5ext": "e0f8e2ff012393987e38d87d478692d0.svg",
+        "dataFormat": "svg",
+        "bitmapResolution": 1,
+        "rotationCenterX": 256,
+        "rotationCenterY": 256,
+        "tags": [
+          "mascots"
+        ]
+      },
+      {
+        "name": "logo-monoline-badge-inverse",
+        "assetId": "d85afc6be20d9f1a85c8db214b19ce69",
+        "md5ext": "d85afc6be20d9f1a85c8db214b19ce69.svg",
+        "dataFormat": "svg",
+        "bitmapResolution": 1,
+        "rotationCenterX": 256,
+        "rotationCenterY": 256,
+        "tags": [
+          "mascots"
+        ]
+      },
+      {
+        "name": "logo-flat-pierced-board",
+        "assetId": "a2dd2b72d1aa1cd4386defd718047313",
+        "md5ext": "a2dd2b72d1aa1cd4386defd718047313.svg",
+        "dataFormat": "svg",
+        "bitmapResolution": 1,
+        "rotationCenterX": 256,
+        "rotationCenterY": 256,
+        "tags": [
+          "mascots"
+        ]
+      }
+    ],
+    "sounds": [
+      {
+        "name": "Ding",
+        "assetId": "2d10c30680703872be76196728e2448d",
+        "md5ext": "2d10c30680703872be76196728e2448d.wav",
+        "dataFormat": "wav",
+        "tags": [
+          "effects"
+        ],
+        "rate": 22050,
+        "sampleCount": 30870
+      }
+    ],
+    "variables": {},
+    "blocks": {}
+  },
+  {
+    "name": "Hippo",
+    "tags": [
+      "mascots"
+    ],
+    "isStage": false,
+    "costumes": [
+      {
+        "name": "hippo-idle",
+        "assetId": "6bda36eed263f35d9107bbbeca931793",
+        "md5ext": "6bda36eed263f35d9107bbbeca931793.svg",
+        "dataFormat": "svg",
+        "bitmapResolution": 1,
+        "rotationCenterX": 80,
+        "rotationCenterY": 140,
+        "tags": [
+          "mascots"
+        ]
+      },
+      {
+        "name": "hippo-walk",
+        "assetId": "09dabee770bef3fca23fc04d61885307",
+        "md5ext": "09dabee770bef3fca23fc04d61885307.svg",
+        "dataFormat": "svg",
+        "bitmapResolution": 1,
+        "rotationCenterX": 80,
+        "rotationCenterY": 140,
+        "tags": [
+          "mascots"
+        ]
+      },
+      {
+        "name": "hippo-wave",
+        "assetId": "5d9861f9baa27823a9fa69dbce880723",
+        "md5ext": "5d9861f9baa27823a9fa69dbce880723.svg",
+        "dataFormat": "svg",
+        "bitmapResolution": 1,
+        "rotationCenterX": 80,
+        "rotationCenterY": 140,
+        "tags": [
+          "mascots"
+        ]
+      },
+      {
+        "name": "hippo-happy",
+        "assetId": "dccd1901077d30178f4752c3cef573b6",
+        "md5ext": "dccd1901077d30178f4752c3cef573b6.svg",
+        "dataFormat": "svg",
+        "bitmapResolution": 1,
+        "rotationCenterX": 80,
+        "rotationCenterY": 140,
+        "tags": [
+          "mascots"
+        ]
+      },
+      {
+        "name": "hippo-surprised",
+        "assetId": "e9942c3620a5ad2edf3eaa96ff113f0e",
+        "md5ext": "e9942c3620a5ad2edf3eaa96ff113f0e.svg",
+        "dataFormat": "svg",
+        "bitmapResolution": 1,
+        "rotationCenterX": 80,
+        "rotationCenterY": 140,
+        "tags": [
+          "mascots"
+        ]
+      }
+    ],
+    "sounds": [
+      {
+        "name": "Boop",
+        "assetId": "98823bcff4961f0442f59947d71b4bd0",
+        "md5ext": "98823bcff4961f0442f59947d71b4bd0.wav",
+        "dataFormat": "wav",
+        "tags": [
+          "effects",
+          "wacky"
+        ],
+        "rate": 22050,
+        "sampleCount": 6174
+      }
+    ],
+    "variables": {},
+    "blocks": {}
+  },
+  {
+    "name": "HippaFone",
+    "tags": [
+      "mascots",
+      "electronics"
+    ],
+    "isStage": false,
+    "costumes": [
+      {
+        "name": "hippafone-handset",
+        "assetId": "7e575ae72248c61a9b490dc1168c9fb1",
+        "md5ext": "7e575ae72248c61a9b490dc1168c9fb1.svg",
+        "dataFormat": "svg",
+        "bitmapResolution": 1,
+        "rotationCenterX": 80,
+        "rotationCenterY": 80,
+        "tags": [
+          "mascots",
+          "electronics"
+        ]
+      },
+      {
+        "name": "hippafone-ringing",
+        "assetId": "e0479c187fdf75a736dbc878dd557db5",
+        "md5ext": "e0479c187fdf75a736dbc878dd557db5.svg",
+        "dataFormat": "svg",
+        "bitmapResolution": 1,
+        "rotationCenterX": 80,
+        "rotationCenterY": 80,
+        "tags": [
+          "mascots",
+          "electronics"
+        ]
+      },
+      {
+        "name": "hippafone-badge",
+        "assetId": "82bfc3aa2e42a88abac7efea55adb143",
+        "md5ext": "82bfc3aa2e42a88abac7efea55adb143.svg",
+        "dataFormat": "svg",
+        "bitmapResolution": 1,
+        "rotationCenterX": 120,
+        "rotationCenterY": 120,
+        "tags": [
+          "mascots",
+          "electronics"
+        ]
+      },
+      {
+        "name": "hippafone-app-icon",
+        "assetId": "3fabe7f3f14c90a852502fbbdc596e38",
+        "md5ext": "3fabe7f3f14c90a852502fbbdc596e38.svg",
+        "dataFormat": "svg",
+        "bitmapResolution": 1,
+        "rotationCenterX": 120,
+        "rotationCenterY": 120,
+        "tags": [
+          "mascots",
+          "electronics"
+        ]
+      }
+    ],
+    "sounds": [
+      {
+        "name": "Phone Ring",
+        "assetId": "7e8df6c7fdb437c9fa2e29ca92d74948",
+        "md5ext": "7e8df6c7fdb437c9fa2e29ca92d74948.wav",
+        "dataFormat": "wav",
+        "tags": [
+          "effects"
+        ],
+        "rate": 22050,
+        "sampleCount": 37485
+      }
+    ],
+    "variables": {},
+    "blocks": {}
+  },
+  {
+    "name": "Pico",
+    "tags": [
+      "electronics",
+      "microcontroller",
+      "board"
+    ],
+    "isStage": false,
+    "costumes": [
+      {
+        "name": "pico",
+        "assetId": "db40a4ea68d2a70d02a534df9f8aa7cd",
+        "md5ext": "db40a4ea68d2a70d02a534df9f8aa7cd.svg",
+        "dataFormat": "svg",
+        "bitmapResolution": 1,
+        "rotationCenterX": 75,
+        "rotationCenterY": 32,
+        "tags": [
+          "electronics",
+          "microcontroller",
+          "board"
+        ]
+      }
+    ],
+    "sounds": [
+      {
+        "name": "Beep",
+        "assetId": "105a3912842938bd11c7213942737619",
+        "md5ext": "105a3912842938bd11c7213942737619.wav",
+        "dataFormat": "wav",
+        "tags": [
+          "effects"
+        ],
+        "rate": 22050,
+        "sampleCount": 6615
+      }
+    ],
+    "variables": {},
+    "blocks": {}
+  },
+  {
+    "name": "Pico W",
+    "tags": [
+      "electronics",
+      "microcontroller",
+      "wifi"
+    ],
+    "isStage": false,
+    "costumes": [
+      {
+        "name": "pico-w",
+        "assetId": "d4fadd9348694a2e107aa688ea66f9ce",
+        "md5ext": "d4fadd9348694a2e107aa688ea66f9ce.svg",
+        "dataFormat": "svg",
+        "bitmapResolution": 1,
+        "rotationCenterX": 75,
+        "rotationCenterY": 32,
+        "tags": [
+          "electronics",
+          "microcontroller",
+          "wifi"
+        ]
+      }
+    ],
+    "sounds": [
+      {
+        "name": "Beep",
+        "assetId": "105a3912842938bd11c7213942737619",
+        "md5ext": "105a3912842938bd11c7213942737619.wav",
+        "dataFormat": "wav",
+        "tags": [
+          "effects"
+        ],
+        "rate": 22050,
+        "sampleCount": 6615
+      }
+    ],
+    "variables": {},
+    "blocks": {}
+  },
+  {
+    "name": "LED",
+    "tags": [
+      "electronics",
+      "led",
+      "light"
+    ],
+    "isStage": false,
+    "costumes": [
+      {
+        "name": "led-red-off",
+        "assetId": "a20becabdbbec147818dc171f66e9f7d",
+        "md5ext": "a20becabdbbec147818dc171f66e9f7d.svg",
+        "dataFormat": "svg",
+        "bitmapResolution": 1,
+        "rotationCenterX": 40,
+        "rotationCenterY": 50,
+        "tags": [
+          "electronics",
+          "led",
+          "light"
+        ]
+      },
+      {
+        "name": "led-red-on",
+        "assetId": "6b10685ff07e7cc32a9cf2d738eb90b7",
+        "md5ext": "6b10685ff07e7cc32a9cf2d738eb90b7.svg",
+        "dataFormat": "svg",
+        "bitmapResolution": 1,
+        "rotationCenterX": 40,
+        "rotationCenterY": 50,
+        "tags": [
+          "electronics",
+          "led",
+          "light"
+        ]
+      },
+      {
+        "name": "led-green-off",
+        "assetId": "d9a015d1e1c060d9e44aa9eadc51ae72",
+        "md5ext": "d9a015d1e1c060d9e44aa9eadc51ae72.svg",
+        "dataFormat": "svg",
+        "bitmapResolution": 1,
+        "rotationCenterX": 40,
+        "rotationCenterY": 50,
+        "tags": [
+          "electronics",
+          "led",
+          "light"
+        ]
+      },
+      {
+        "name": "led-green-on",
+        "assetId": "e878d09cba66af6c28eaaa9aac583bf9",
+        "md5ext": "e878d09cba66af6c28eaaa9aac583bf9.svg",
+        "dataFormat": "svg",
+        "bitmapResolution": 1,
+        "rotationCenterX": 40,
+        "rotationCenterY": 50,
+        "tags": [
+          "electronics",
+          "led",
+          "light"
+        ]
+      },
+      {
+        "name": "led-blue-off",
+        "assetId": "6b9c137c3aaa85e9712ab23bf15b2ea1",
+        "md5ext": "6b9c137c3aaa85e9712ab23bf15b2ea1.svg",
+        "dataFormat": "svg",
+        "bitmapResolution": 1,
+        "rotationCenterX": 40,
+        "rotationCenterY": 50,
+        "tags": [
+          "electronics",
+          "led",
+          "light"
+        ]
+      },
+      {
+        "name": "led-blue-on",
+        "assetId": "b48edcbe30e57b292ce0904fe2fa7078",
+        "md5ext": "b48edcbe30e57b292ce0904fe2fa7078.svg",
+        "dataFormat": "svg",
+        "bitmapResolution": 1,
+        "rotationCenterX": 40,
+        "rotationCenterY": 50,
+        "tags": [
+          "electronics",
+          "led",
+          "light"
+        ]
+      },
+      {
+        "name": "led-yellow-off",
+        "assetId": "4646f3977e26897d3954e370e3f01ef1",
+        "md5ext": "4646f3977e26897d3954e370e3f01ef1.svg",
+        "dataFormat": "svg",
+        "bitmapResolution": 1,
+        "rotationCenterX": 40,
+        "rotationCenterY": 50,
+        "tags": [
+          "electronics",
+          "led",
+          "light"
+        ]
+      },
+      {
+        "name": "led-yellow-on",
+        "assetId": "335992adb766de3cadf9423e407eaff0",
+        "md5ext": "335992adb766de3cadf9423e407eaff0.svg",
+        "dataFormat": "svg",
+        "bitmapResolution": 1,
+        "rotationCenterX": 40,
+        "rotationCenterY": 50,
+        "tags": [
+          "electronics",
+          "led",
+          "light"
+        ]
+      }
+    ],
+    "sounds": [
+      {
+        "name": "Blip",
+        "assetId": "d8bae485dd321242b1bf470685e08983",
+        "md5ext": "d8bae485dd321242b1bf470685e08983.wav",
+        "dataFormat": "wav",
+        "tags": [
+          "effects"
+        ],
+        "rate": 22050,
+        "sampleCount": 2646
+      }
+    ],
+    "variables": {},
+    "blocks": {}
+  },
+  {
+    "name": "Thermometer",
+    "tags": [
+      "electronics",
+      "temperature",
+      "sensor"
+    ],
+    "isStage": false,
+    "costumes": [
+      {
+        "name": "thermometer-cold",
+        "assetId": "3aedb1aa1d0ddc8c3bd35051396dc3d2",
+        "md5ext": "3aedb1aa1d0ddc8c3bd35051396dc3d2.svg",
+        "dataFormat": "svg",
+        "bitmapResolution": 1,
+        "rotationCenterX": 30,
+        "rotationCenterY": 60,
+        "tags": [
+          "electronics",
+          "temperature",
+          "sensor"
+        ]
+      },
+      {
+        "name": "thermometer-warm",
+        "assetId": "e657eb775754d5c1eecb7b8b34147d0f",
+        "md5ext": "e657eb775754d5c1eecb7b8b34147d0f.svg",
+        "dataFormat": "svg",
+        "bitmapResolution": 1,
+        "rotationCenterX": 30,
+        "rotationCenterY": 60,
+        "tags": [
+          "electronics",
+          "temperature",
+          "sensor"
+        ]
+      },
+      {
+        "name": "thermometer-hot",
+        "assetId": "4597547a2347b53530d91403467132f3",
+        "md5ext": "4597547a2347b53530d91403467132f3.svg",
+        "dataFormat": "svg",
+        "bitmapResolution": 1,
+        "rotationCenterX": 30,
+        "rotationCenterY": 60,
+        "tags": [
+          "electronics",
+          "temperature",
+          "sensor"
+        ]
+      }
+    ],
+    "sounds": [
+      {
+        "name": "Ping",
+        "assetId": "d5e267b509e25a430f4a090ac2b22477",
+        "md5ext": "d5e267b509e25a430f4a090ac2b22477.wav",
+        "dataFormat": "wav",
+        "tags": [
+          "effects"
+        ],
+        "rate": 22050,
+        "sampleCount": 19845
+      }
+    ],
+    "variables": {},
+    "blocks": {}
+  },
+  {
+    "name": "Button",
+    "tags": [
+      "electronics",
+      "button",
+      "input"
+    ],
+    "isStage": false,
+    "costumes": [
+      {
+        "name": "button-up",
+        "assetId": "4cfaac1d4cc33c42d49e5e4f07e56f63",
+        "md5ext": "4cfaac1d4cc33c42d49e5e4f07e56f63.svg",
+        "dataFormat": "svg",
+        "bitmapResolution": 1,
+        "rotationCenterX": 40,
+        "rotationCenterY": 36,
+        "tags": [
+          "electronics",
+          "button",
+          "input"
+        ]
+      },
+      {
+        "name": "button-down",
+        "assetId": "9b447e81f4028caa80d8530097f46b0b",
+        "md5ext": "9b447e81f4028caa80d8530097f46b0b.svg",
+        "dataFormat": "svg",
+        "bitmapResolution": 1,
+        "rotationCenterX": 40,
+        "rotationCenterY": 36,
+        "tags": [
+          "electronics",
+          "button",
+          "input"
+        ]
+      }
+    ],
+    "sounds": [
+      {
+        "name": "Button Press",
+        "assetId": "35c03936475152e346b35e5ee6e23137",
+        "md5ext": "35c03936475152e346b35e5ee6e23137.wav",
+        "dataFormat": "wav",
+        "tags": [
+          "effects"
+        ],
+        "rate": 22050,
+        "sampleCount": 3087
+      }
+    ],
+    "variables": {},
+    "blocks": {}
+  },
+  {
+    "name": "Robot",
+    "tags": [
+      "electronics",
+      "robot",
+      "character"
+    ],
+    "isStage": false,
+    "costumes": [
+      {
+        "name": "robot-idle",
+        "assetId": "c99622d37127c60e3ca5c98548450628",
+        "md5ext": "c99622d37127c60e3ca5c98548450628.svg",
+        "dataFormat": "svg",
+        "bitmapResolution": 1,
+        "rotationCenterX": 50,
+        "rotationCenterY": 70,
+        "tags": [
+          "electronics",
+          "robot",
+          "character"
+        ]
+      },
+      {
+        "name": "robot-walk-1",
+        "assetId": "7f5bf89578e4c015274cac45ffed8718",
+        "md5ext": "7f5bf89578e4c015274cac45ffed8718.svg",
+        "dataFormat": "svg",
+        "bitmapResolution": 1,
+        "rotationCenterX": 50,
+        "rotationCenterY": 70,
+        "tags": [
+          "electronics",
+          "robot",
+          "character"
+        ]
+      },
+      {
+        "name": "robot-walk-2",
+        "assetId": "cbbfb9aed5bd25e1ca5e5eea34333270",
+        "md5ext": "cbbfb9aed5bd25e1ca5e5eea34333270.svg",
+        "dataFormat": "svg",
+        "bitmapResolution": 1,
+        "rotationCenterX": 50,
+        "rotationCenterY": 70,
+        "tags": [
+          "electronics",
+          "robot",
+          "character"
+        ]
+      },
+      {
+        "name": "robot-wave",
+        "assetId": "d1ce83dfc930523891568eb9a11368e6",
+        "md5ext": "d1ce83dfc930523891568eb9a11368e6.svg",
+        "dataFormat": "svg",
+        "bitmapResolution": 1,
+        "rotationCenterX": 50,
+        "rotationCenterY": 70,
+        "tags": [
+          "electronics",
+          "robot",
+          "character"
+        ]
+      },
+      {
+        "name": "robot-happy",
+        "assetId": "f6aa0de1237892283194db30be354988",
+        "md5ext": "f6aa0de1237892283194db30be354988.svg",
+        "dataFormat": "svg",
+        "bitmapResolution": 1,
+        "rotationCenterX": 50,
+        "rotationCenterY": 70,
+        "tags": [
+          "electronics",
+          "robot",
+          "character"
+        ]
+      }
+    ],
+    "sounds": [
+      {
+        "name": "Robot Talk",
+        "assetId": "6d6e9438fe39abd79e46fceb8d6d910f",
+        "md5ext": "6d6e9438fe39abd79e46fceb8d6d910f.wav",
+        "dataFormat": "wav",
+        "tags": [
+          "space",
+          "wacky"
+        ],
+        "rate": 22050,
+        "sampleCount": 22050
+      }
+    ],
+    "variables": {},
+    "blocks": {}
+  },
+  {
+    "name": "Buzzer",
+    "tags": [
+      "electronics",
+      "buzzer",
+      "sound"
+    ],
+    "isStage": false,
+    "costumes": [
+      {
+        "name": "buzzer",
+        "assetId": "b5db532759378b86572ab1ab6f302af7",
+        "md5ext": "b5db532759378b86572ab1ab6f302af7.svg",
+        "dataFormat": "svg",
+        "bitmapResolution": 1,
+        "rotationCenterX": 40,
+        "rotationCenterY": 40,
+        "tags": [
+          "electronics",
+          "buzzer",
+          "sound"
+        ]
+      },
+      {
+        "name": "buzzer-beep",
+        "assetId": "871fc97032878e762aa6cfa2378331e1",
+        "md5ext": "871fc97032878e762aa6cfa2378331e1.svg",
+        "dataFormat": "svg",
+        "bitmapResolution": 1,
+        "rotationCenterX": 40,
+        "rotationCenterY": 40,
+        "tags": [
+          "electronics",
+          "buzzer",
+          "sound"
+        ]
+      }
+    ],
+    "sounds": [
+      {
+        "name": "Buzz",
+        "assetId": "1cb28434e8c23731b46ea7c5d96efb41",
+        "md5ext": "1cb28434e8c23731b46ea7c5d96efb41.wav",
+        "dataFormat": "wav",
+        "tags": [
+          "effects"
+        ],
+        "rate": 22050,
+        "sampleCount": 11025
+      }
+    ],
+    "variables": {},
+    "blocks": {}
+  },
+  {
+    "name": "Knob",
+    "tags": [
+      "electronics",
+      "knob",
+      "potentiometer"
+    ],
+    "isStage": false,
+    "costumes": [
+      {
+        "name": "knob-0",
+        "assetId": "69413265427d31350a4c4e02972754d9",
+        "md5ext": "69413265427d31350a4c4e02972754d9.svg",
+        "dataFormat": "svg",
+        "bitmapResolution": 1,
+        "rotationCenterX": 40,
+        "rotationCenterY": 40,
+        "tags": [
+          "electronics",
+          "knob",
+          "potentiometer"
+        ]
+      },
+      {
+        "name": "knob-50",
+        "assetId": "1997d889ac08ec1d2943cff6e8570c29",
+        "md5ext": "1997d889ac08ec1d2943cff6e8570c29.svg",
+        "dataFormat": "svg",
+        "bitmapResolution": 1,
+        "rotationCenterX": 40,
+        "rotationCenterY": 40,
+        "tags": [
+          "electronics",
+          "knob",
+          "potentiometer"
+        ]
+      },
+      {
+        "name": "knob-100",
+        "assetId": "7a31fc6752818f571c975f266f5dc264",
+        "md5ext": "7a31fc6752818f571c975f266f5dc264.svg",
+        "dataFormat": "svg",
+        "bitmapResolution": 1,
+        "rotationCenterX": 40,
+        "rotationCenterY": 40,
+        "tags": [
+          "electronics",
+          "knob",
+          "potentiometer"
+        ]
+      }
+    ],
+    "sounds": [
+      {
+        "name": "Click",
+        "assetId": "301899ba36776e860af012236406508b",
+        "md5ext": "301899ba36776e860af012236406508b.wav",
+        "dataFormat": "wav",
+        "tags": [
+          "effects"
+        ],
+        "rate": 22050,
+        "sampleCount": 2205
+      }
+    ],
+    "variables": {},
+    "blocks": {}
+  },
+  {
+    "name": "Servo",
+    "tags": [
+      "electronics",
+      "servo",
+      "motor"
+    ],
+    "isStage": false,
+    "costumes": [
+      {
+        "name": "servo-0",
+        "assetId": "4477c6feb5ccddf9792819e9436d3ba4",
+        "md5ext": "4477c6feb5ccddf9792819e9436d3ba4.svg",
+        "dataFormat": "svg",
+        "bitmapResolution": 1,
+        "rotationCenterX": 50,
+        "rotationCenterY": 45,
+        "tags": [
+          "electronics",
+          "servo",
+          "motor"
+        ]
+      },
+      {
+        "name": "servo-90",
+        "assetId": "f9ccf01a32e35e0d2998361390004dba",
+        "md5ext": "f9ccf01a32e35e0d2998361390004dba.svg",
+        "dataFormat": "svg",
+        "bitmapResolution": 1,
+        "rotationCenterX": 50,
+        "rotationCenterY": 45,
+        "tags": [
+          "electronics",
+          "servo",
+          "motor"
+        ]
+      },
+      {
+        "name": "servo-180",
+        "assetId": "31c431b55f899d55f7afeb5aeb388b9c",
+        "md5ext": "31c431b55f899d55f7afeb5aeb388b9c.svg",
+        "dataFormat": "svg",
+        "bitmapResolution": 1,
+        "rotationCenterX": 50,
+        "rotationCenterY": 45,
+        "tags": [
+          "electronics",
+          "servo",
+          "motor"
+        ]
+      }
+    ],
+    "sounds": [
+      {
+        "name": "Servo Whir",
+        "assetId": "10b42fd6a1e261b41b19fa03c51bbb59",
+        "md5ext": "10b42fd6a1e261b41b19fa03c51bbb59.wav",
+        "dataFormat": "wav",
+        "tags": [
+          "effects"
+        ],
+        "rate": 22050,
+        "sampleCount": 19845
+      }
+    ],
+    "variables": {},
+    "blocks": {}
+  },
+  {
+    "name": "Battery",
+    "tags": [
+      "electronics",
+      "battery",
+      "power"
+    ],
+    "isStage": false,
+    "costumes": [
+      {
+        "name": "battery-full",
+        "assetId": "a5aacdbe41789a2b306aa6cf68e19e27",
+        "md5ext": "a5aacdbe41789a2b306aa6cf68e19e27.svg",
+        "dataFormat": "svg",
+        "bitmapResolution": 1,
+        "rotationCenterX": 50,
+        "rotationCenterY": 30,
+        "tags": [
+          "electronics",
+          "battery",
+          "power"
+        ]
+      },
+      {
+        "name": "battery-half",
+        "assetId": "71a804dbc42aa608f572a92a8301444b",
+        "md5ext": "71a804dbc42aa608f572a92a8301444b.svg",
+        "dataFormat": "svg",
+        "bitmapResolution": 1,
+        "rotationCenterX": 50,
+        "rotationCenterY": 30,
+        "tags": [
+          "electronics",
+          "battery",
+          "power"
+        ]
+      },
+      {
+        "name": "battery-empty",
+        "assetId": "d5b1f8744b6ed03109d0b947050b785c",
+        "md5ext": "d5b1f8744b6ed03109d0b947050b785c.svg",
+        "dataFormat": "svg",
+        "bitmapResolution": 1,
+        "rotationCenterX": 50,
+        "rotationCenterY": 30,
+        "tags": [
+          "electronics",
+          "battery",
+          "power"
+        ]
+      }
+    ],
+    "sounds": [
+      {
+        "name": "Power Down",
+        "assetId": "aeeb49fa33c703a864cf6e86e028c2d3",
+        "md5ext": "aeeb49fa33c703a864cf6e86e028c2d3.wav",
+        "dataFormat": "wav",
+        "tags": [
+          "effects"
+        ],
+        "rate": 22050,
+        "sampleCount": 15435
+      }
+    ],
+    "variables": {},
+    "blocks": {}
+  },
+  {
+    "name": "Light Sensor",
+    "tags": [
+      "electronics",
+      "light",
+      "sensor"
+    ],
+    "isStage": false,
+    "costumes": [
+      {
+        "name": "light-sensor-dark",
+        "assetId": "53064f0900bbd95cbfdce3756765f3b6",
+        "md5ext": "53064f0900bbd95cbfdce3756765f3b6.svg",
+        "dataFormat": "svg",
+        "bitmapResolution": 1,
+        "rotationCenterX": 45,
+        "rotationCenterY": 50,
+        "tags": [
+          "electronics",
+          "light",
+          "sensor"
+        ]
+      },
+      {
+        "name": "light-sensor-bright",
+        "assetId": "7cd15dcb105b3cedbd69519aee771ed2",
+        "md5ext": "7cd15dcb105b3cedbd69519aee771ed2.svg",
+        "dataFormat": "svg",
+        "bitmapResolution": 1,
+        "rotationCenterX": 45,
+        "rotationCenterY": 50,
+        "tags": [
+          "electronics",
+          "light",
+          "sensor"
+        ]
+      }
+    ],
+    "sounds": [
+      {
+        "name": "Chirp",
+        "assetId": "cd169ebe5efc4f514458abf85b63d58e",
+        "md5ext": "cd169ebe5efc4f514458abf85b63d58e.wav",
+        "dataFormat": "wav",
+        "tags": [
+          "effects"
+        ],
+        "rate": 22050,
+        "sampleCount": 8820
+      }
+    ],
+    "variables": {},
+    "blocks": {}
+  },
+  {
+    "name": "Distance Sensor",
+    "tags": [
+      "electronics",
+      "distance",
+      "sensor"
+    ],
+    "isStage": false,
+    "costumes": [
+      {
+        "name": "distance-sensor",
+        "assetId": "d894a59ec4a8ed4a7857a236173f8be0",
+        "md5ext": "d894a59ec4a8ed4a7857a236173f8be0.svg",
+        "dataFormat": "svg",
+        "bitmapResolution": 1,
+        "rotationCenterX": 60,
+        "rotationCenterY": 35,
+        "tags": [
+          "electronics",
+          "distance",
+          "sensor"
+        ]
+      },
+      {
+        "name": "distance-sensor-ping",
+        "assetId": "bf3c38cc5042cebadd940af28cfcbfec",
+        "md5ext": "bf3c38cc5042cebadd940af28cfcbfec.svg",
+        "dataFormat": "svg",
+        "bitmapResolution": 1,
+        "rotationCenterX": 60,
+        "rotationCenterY": 35,
+        "tags": [
+          "electronics",
+          "distance",
+          "sensor"
+        ]
+      }
+    ],
+    "sounds": [
+      {
+        "name": "Sonar",
+        "assetId": "087b86944fd2f90507c355bd6066f645",
+        "md5ext": "087b86944fd2f90507c355bd6066f645.wav",
+        "dataFormat": "wav",
+        "tags": [
+          "space"
+        ],
+        "rate": 22050,
+        "sampleCount": 39690
+      }
+    ],
+    "variables": {},
+    "blocks": {}
+  },
+  {
+    "name": "Motor",
+    "tags": [
+      "electronics",
+      "motor",
+      "spin"
+    ],
+    "isStage": false,
+    "costumes": [
+      {
+        "name": "motor",
+        "assetId": "ac3f7c9093de6071c4d0512e607ceda2",
+        "md5ext": "ac3f7c9093de6071c4d0512e607ceda2.svg",
+        "dataFormat": "svg",
+        "bitmapResolution": 1,
+        "rotationCenterX": 55,
+        "rotationCenterY": 40,
+        "tags": [
+          "electronics",
+          "motor",
+          "spin"
+        ]
+      },
+      {
+        "name": "motor-spin",
+        "assetId": "2590d0a44400301d3aecc8ffdbbeceb3",
+        "md5ext": "2590d0a44400301d3aecc8ffdbbeceb3.svg",
+        "dataFormat": "svg",
+        "bitmapResolution": 1,
+        "rotationCenterX": 55,
+        "rotationCenterY": 40,
+        "tags": [
+          "electronics",
+          "motor",
+          "spin"
+        ]
+      }
+    ],
+    "sounds": [
+      {
+        "name": "Motor Hum",
+        "assetId": "66bc288edfe001b1189db79c283de034",
+        "md5ext": "66bc288edfe001b1189db79c283de034.wav",
+        "dataFormat": "wav",
+        "tags": [
+          "effects"
+        ],
+        "rate": 22050,
+        "sampleCount": 35280
+      }
+    ],
+    "variables": {},
+    "blocks": {}
+  },
+  {
+    "name": "Breadboard",
+    "tags": [
+      "electronics",
+      "breadboard",
+      "prototype"
+    ],
+    "isStage": false,
+    "costumes": [
+      {
+        "name": "breadboard",
+        "assetId": "e352ee36617bbc695290c7dfe1f46791",
+        "md5ext": "e352ee36617bbc695290c7dfe1f46791.svg",
+        "dataFormat": "svg",
+        "bitmapResolution": 1,
+        "rotationCenterX": 80,
+        "rotationCenterY": 56,
+        "tags": [
+          "electronics",
+          "breadboard",
+          "prototype"
+        ]
+      }
+    ],
+    "sounds": [
+      {
+        "name": "Click",
+        "assetId": "301899ba36776e860af012236406508b",
+        "md5ext": "301899ba36776e860af012236406508b.wav",
+        "dataFormat": "wav",
+        "tags": [
+          "effects"
+        ],
+        "rate": 22050,
+        "sampleCount": 2205
+      }
+    ],
+    "variables": {},
+    "blocks": {}
+  },
+  {
+    "name": "Resistor",
+    "tags": [
+      "electronics",
+      "resistor",
+      "part"
+    ],
+    "isStage": false,
+    "costumes": [
+      {
+        "name": "resistor",
+        "assetId": "57ac681a36a5d753214d5642b394f84c",
+        "md5ext": "57ac681a36a5d753214d5642b394f84c.svg",
+        "dataFormat": "svg",
+        "bitmapResolution": 1,
+        "rotationCenterX": 60,
+        "rotationCenterY": 25,
+        "tags": [
+          "electronics",
+          "resistor",
+          "part"
+        ]
+      }
+    ],
+    "sounds": [
+      {
+        "name": "Click",
+        "assetId": "301899ba36776e860af012236406508b",
+        "md5ext": "301899ba36776e860af012236406508b.wav",
+        "dataFormat": "wav",
+        "tags": [
+          "effects"
+        ],
+        "rate": 22050,
+        "sampleCount": 2205
+      }
+    ],
+    "variables": {},
+    "blocks": {}
+  },
+  {
+    "name": "Switch",
+    "tags": [
+      "electronics",
+      "switch",
+      "toggle"
+    ],
+    "isStage": false,
+    "costumes": [
+      {
+        "name": "switch-off",
+        "assetId": "7b4ee5a0c629d4a83518ca386fb186c4",
+        "md5ext": "7b4ee5a0c629d4a83518ca386fb186c4.svg",
+        "dataFormat": "svg",
+        "bitmapResolution": 1,
+        "rotationCenterX": 40,
+        "rotationCenterY": 40,
+        "tags": [
+          "electronics",
+          "switch",
+          "toggle"
+        ]
+      },
+      {
+        "name": "switch-on",
+        "assetId": "f89e7bb719dc097bd1669e190f8c07e9",
+        "md5ext": "f89e7bb719dc097bd1669e190f8c07e9.svg",
+        "dataFormat": "svg",
+        "bitmapResolution": 1,
+        "rotationCenterX": 40,
+        "rotationCenterY": 40,
+        "tags": [
+          "electronics",
+          "switch",
+          "toggle"
+        ]
+      }
+    ],
+    "sounds": [
+      {
+        "name": "Switch Toggle",
+        "assetId": "d6ecd4bb7497ce6b888974ead8b7410e",
+        "md5ext": "d6ecd4bb7497ce6b888974ead8b7410e.wav",
+        "dataFormat": "wav",
+        "tags": [
+          "effects"
+        ],
+        "rate": 22050,
+        "sampleCount": 4851
+      }
+    ],
+    "variables": {},
+    "blocks": {}
+  },
+  {
+    "name": "Light Bulb",
+    "tags": [
+      "electronics",
+      "light",
+      "bulb"
+    ],
+    "isStage": false,
+    "costumes": [
+      {
+        "name": "bulb-off",
+        "assetId": "69b1b1e94198d8c76c012dc199801238",
+        "md5ext": "69b1b1e94198d8c76c012dc199801238.svg",
+        "dataFormat": "svg",
+        "bitmapResolution": 1,
+        "rotationCenterX": 45,
+        "rotationCenterY": 55,
+        "tags": [
+          "electronics",
+          "light",
+          "bulb"
+        ]
+      },
+      {
+        "name": "bulb-on",
+        "assetId": "95e2f033a4e6bcaf8ad55a008279d09a",
+        "md5ext": "95e2f033a4e6bcaf8ad55a008279d09a.svg",
+        "dataFormat": "svg",
+        "bitmapResolution": 1,
+        "rotationCenterX": 45,
+        "rotationCenterY": 55,
+        "tags": [
+          "electronics",
+          "light",
+          "bulb"
+        ]
+      }
+    ],
+    "sounds": [
+      {
+        "name": "Ding",
+        "assetId": "2d10c30680703872be76196728e2448d",
+        "md5ext": "2d10c30680703872be76196728e2448d.wav",
+        "dataFormat": "wav",
+        "tags": [
+          "effects"
+        ],
+        "rate": 22050,
+        "sampleCount": 30870
+      }
+    ],
+    "variables": {},
+    "blocks": {}
+  },
+  {
+    "name": "Speaker",
+    "tags": [
+      "electronics",
+      "speaker",
+      "sound"
+    ],
+    "isStage": false,
+    "costumes": [
+      {
+        "name": "speaker",
+        "assetId": "de21a05e77c700b525093de744c37128",
+        "md5ext": "de21a05e77c700b525093de744c37128.svg",
+        "dataFormat": "svg",
+        "bitmapResolution": 1,
+        "rotationCenterX": 45,
+        "rotationCenterY": 40,
+        "tags": [
+          "electronics",
+          "speaker",
+          "sound"
+        ]
+      },
+      {
+        "name": "speaker-loud",
+        "assetId": "10f7af3cd97b6a08ad9b312c55f25d00",
+        "md5ext": "10f7af3cd97b6a08ad9b312c55f25d00.svg",
+        "dataFormat": "svg",
+        "bitmapResolution": 1,
+        "rotationCenterX": 45,
+        "rotationCenterY": 40,
+        "tags": [
+          "electronics",
+          "speaker",
+          "sound"
+        ]
+      }
+    ],
+    "sounds": [
+      {
+        "name": "Beep",
+        "assetId": "105a3912842938bd11c7213942737619",
+        "md5ext": "105a3912842938bd11c7213942737619.wav",
+        "dataFormat": "wav",
+        "tags": [
+          "effects"
+        ],
+        "rate": 22050,
+        "sampleCount": 6615
+      }
+    ],
+    "variables": {},
+    "blocks": {}
+  },
+  {
+    "name": "Rocket",
+    "tags": [
+      "space",
+      "rocket",
+      "ship"
+    ],
+    "isStage": false,
+    "costumes": [
+      {
+        "name": "rocket",
+        "assetId": "8a8772c7e1bf64231dd2425c539e060e",
+        "md5ext": "8a8772c7e1bf64231dd2425c539e060e.svg",
+        "dataFormat": "svg",
+        "bitmapResolution": 1,
+        "rotationCenterX": 60,
+        "rotationCenterY": 40,
+        "tags": [
+          "space",
+          "rocket",
+          "ship"
+        ]
+      },
+      {
+        "name": "rocket-flame",
+        "assetId": "8ede15051815b2f875ce9ea1e4f3e308",
+        "md5ext": "8ede15051815b2f875ce9ea1e4f3e308.svg",
+        "dataFormat": "svg",
+        "bitmapResolution": 1,
+        "rotationCenterX": 60,
+        "rotationCenterY": 40,
+        "tags": [
+          "space",
+          "rocket",
+          "ship"
+        ]
+      }
+    ],
+    "sounds": [
+      {
+        "name": "Rocket Launch",
+        "assetId": "ee5c6e9a9f6f5fee7a2d97f9116a7d70",
+        "md5ext": "ee5c6e9a9f6f5fee7a2d97f9116a7d70.wav",
+        "dataFormat": "wav",
+        "tags": [
+          "space"
+        ],
+        "rate": 22050,
+        "sampleCount": 42998
+      }
+    ],
+    "variables": {},
+    "blocks": {}
+  },
+  {
+    "name": "Planet",
+    "tags": [
+      "space",
+      "world"
+    ],
+    "isStage": false,
+    "costumes": [
+      {
+        "name": "planet-ringed",
+        "assetId": "4b5e84f04d4b6660d6363c0866d4bf04",
+        "md5ext": "4b5e84f04d4b6660d6363c0866d4bf04.svg",
+        "dataFormat": "svg",
+        "bitmapResolution": 1,
+        "rotationCenterX": 60,
+        "rotationCenterY": 45,
+        "tags": [
+          "space",
+          "world"
+        ]
+      },
+      {
+        "name": "planet-blue",
+        "assetId": "17fab7382b4853f5f0518071bd1660fa",
+        "md5ext": "17fab7382b4853f5f0518071bd1660fa.svg",
+        "dataFormat": "svg",
+        "bitmapResolution": 1,
+        "rotationCenterX": 50,
+        "rotationCenterY": 50,
+        "tags": [
+          "space",
+          "world"
+        ]
+      }
+    ],
+    "sounds": [
+      {
+        "name": "Radar Ping",
+        "assetId": "6e4630c6e851b42b713f5b377bfb4a06",
+        "md5ext": "6e4630c6e851b42b713f5b377bfb4a06.wav",
+        "dataFormat": "wav",
+        "tags": [
+          "space"
+        ],
+        "rate": 22050,
+        "sampleCount": 33075
+      }
+    ],
+    "variables": {},
+    "blocks": {}
+  },
+  {
+    "name": "Moon",
+    "tags": [
+      "space",
+      "night"
+    ],
+    "isStage": false,
+    "costumes": [
+      {
+        "name": "moon",
+        "assetId": "68608d80c18fd3a9d4489b2a7e579221",
+        "md5ext": "68608d80c18fd3a9d4489b2a7e579221.svg",
+        "dataFormat": "svg",
+        "bitmapResolution": 1,
+        "rotationCenterX": 50,
+        "rotationCenterY": 50,
+        "tags": [
+          "space",
+          "night"
+        ]
+      }
+    ],
+    "sounds": [
+      {
+        "name": "Sonar",
+        "assetId": "087b86944fd2f90507c355bd6066f645",
+        "md5ext": "087b86944fd2f90507c355bd6066f645.wav",
+        "dataFormat": "wav",
+        "tags": [
+          "space"
+        ],
+        "rate": 22050,
+        "sampleCount": 39690
+      }
+    ],
+    "variables": {},
+    "blocks": {}
+  },
+  {
+    "name": "Sun",
+    "tags": [
+      "space",
+      "day"
+    ],
+    "isStage": false,
+    "costumes": [
+      {
+        "name": "sun",
+        "assetId": "fb5b35ac2eaf6e0c5b778902eb544d6d",
+        "md5ext": "fb5b35ac2eaf6e0c5b778902eb544d6d.svg",
+        "dataFormat": "svg",
+        "bitmapResolution": 1,
+        "rotationCenterX": 50,
+        "rotationCenterY": 50,
+        "tags": [
+          "space",
+          "day"
+        ]
+      }
+    ],
+    "sounds": [
+      {
+        "name": "Power Up",
+        "assetId": "d4a975e60edb7ca2af6dec9b747bb841",
+        "md5ext": "d4a975e60edb7ca2af6dec9b747bb841.wav",
+        "dataFormat": "wav",
+        "tags": [
+          "effects"
+        ],
+        "rate": 22050,
+        "sampleCount": 13230
+      }
+    ],
+    "variables": {},
+    "blocks": {}
+  },
+  {
+    "name": "Star",
+    "tags": [
+      "space",
+      "sparkle"
+    ],
+    "isStage": false,
+    "costumes": [
+      {
+        "name": "star",
+        "assetId": "fa979b30fb2b0c681c9eb9d565afb3ee",
+        "md5ext": "fa979b30fb2b0c681c9eb9d565afb3ee.svg",
+        "dataFormat": "svg",
+        "bitmapResolution": 1,
+        "rotationCenterX": 50,
+        "rotationCenterY": 50,
+        "tags": [
+          "space",
+          "sparkle"
+        ]
+      },
+      {
+        "name": "star-sparkle",
+        "assetId": "3d7c2fe0be7a39bfba8e87ca8f4b821d",
+        "md5ext": "3d7c2fe0be7a39bfba8e87ca8f4b821d.svg",
+        "dataFormat": "svg",
+        "bitmapResolution": 1,
+        "rotationCenterX": 50,
+        "rotationCenterY": 50,
+        "tags": [
+          "space",
+          "sparkle"
+        ]
+      }
+    ],
+    "sounds": [
+      {
+        "name": "Ding",
+        "assetId": "2d10c30680703872be76196728e2448d",
+        "md5ext": "2d10c30680703872be76196728e2448d.wav",
+        "dataFormat": "wav",
+        "tags": [
+          "effects"
+        ],
+        "rate": 22050,
+        "sampleCount": 30870
+      }
+    ],
+    "variables": {},
+    "blocks": {}
+  },
+  {
+    "name": "UFO",
+    "tags": [
+      "space",
+      "fantasy",
+      "alien"
+    ],
+    "isStage": false,
+    "costumes": [
+      {
+        "name": "ufo",
+        "assetId": "3301e3d04fa861a8b3bfc8ea5aeea1bf",
+        "md5ext": "3301e3d04fa861a8b3bfc8ea5aeea1bf.svg",
+        "dataFormat": "svg",
+        "bitmapResolution": 1,
+        "rotationCenterX": 60,
+        "rotationCenterY": 32,
+        "tags": [
+          "space",
+          "fantasy",
+          "alien"
+        ]
+      },
+      {
+        "name": "ufo-beam",
+        "assetId": "254cf3ae572ebd8e88cbf891325ea81d",
+        "md5ext": "254cf3ae572ebd8e88cbf891325ea81d.svg",
+        "dataFormat": "svg",
+        "bitmapResolution": 1,
+        "rotationCenterX": 60,
+        "rotationCenterY": 32,
+        "tags": [
+          "space",
+          "fantasy",
+          "alien"
+        ]
+      }
+    ],
+    "sounds": [
+      {
+        "name": "Warp",
+        "assetId": "fbdc53c2753eb46bf486060532b99f08",
+        "md5ext": "fbdc53c2753eb46bf486060532b99f08.wav",
+        "dataFormat": "wav",
+        "tags": [
+          "space"
+        ],
+        "rate": 22050,
+        "sampleCount": 26460
+      }
+    ],
+    "variables": {},
+    "blocks": {}
+  },
+  {
+    "name": "Asteroid",
+    "tags": [
+      "space",
+      "rock"
+    ],
+    "isStage": false,
+    "costumes": [
+      {
+        "name": "asteroid",
+        "assetId": "a1f7042b12f10052c4b5a38da56f3791",
+        "md5ext": "a1f7042b12f10052c4b5a38da56f3791.svg",
+        "dataFormat": "svg",
+        "bitmapResolution": 1,
+        "rotationCenterX": 50,
+        "rotationCenterY": 50,
+        "tags": [
+          "space",
+          "rock"
+        ]
+      }
+    ],
+    "sounds": [
+      {
+        "name": "Noise Burst",
+        "assetId": "d9f348e69133649901b9930a8822a656",
+        "md5ext": "d9f348e69133649901b9930a8822a656.wav",
+        "dataFormat": "wav",
+        "tags": [
+          "effects"
+        ],
+        "rate": 22050,
+        "sampleCount": 7717
+      }
+    ],
+    "variables": {},
+    "blocks": {}
+  },
+  {
+    "name": "Satellite",
+    "tags": [
+      "space",
+      "electronics",
+      "orbit"
+    ],
+    "isStage": false,
+    "costumes": [
+      {
+        "name": "satellite",
+        "assetId": "82386db743ffe29618b4661d9f64ba6f",
+        "md5ext": "82386db743ffe29618b4661d9f64ba6f.svg",
+        "dataFormat": "svg",
+        "bitmapResolution": 1,
+        "rotationCenterX": 60,
+        "rotationCenterY": 50,
+        "tags": [
+          "space",
+          "electronics",
+          "orbit"
+        ]
+      }
+    ],
+    "sounds": [
+      {
+        "name": "Computer Chatter",
+        "assetId": "4523d13367b9accaf5f5f8a60c4ad11e",
+        "md5ext": "4523d13367b9accaf5f5f8a60c4ad11e.wav",
+        "dataFormat": "wav",
+        "tags": [
+          "space"
+        ],
+        "rate": 22050,
+        "sampleCount": 19845
+      }
+    ],
+    "variables": {},
+    "blocks": {}
+  },
+  {
+    "name": "Comet",
+    "tags": [
+      "space",
+      "tail"
+    ],
+    "isStage": false,
+    "costumes": [
+      {
+        "name": "comet",
+        "assetId": "e4ae5c7c5a44dd74c989ba54f409957a",
+        "md5ext": "e4ae5c7c5a44dd74c989ba54f409957a.svg",
+        "dataFormat": "svg",
+        "bitmapResolution": 1,
+        "rotationCenterX": 92,
+        "rotationCenterY": 40,
+        "tags": [
+          "space",
+          "tail"
+        ]
+      }
+    ],
+    "sounds": [
+      {
+        "name": "Thruster",
+        "assetId": "e2a9f650eb05980793c29dd6c0ae22ee",
+        "md5ext": "e2a9f650eb05980793c29dd6c0ae22ee.wav",
+        "dataFormat": "wav",
+        "tags": [
+          "space"
+        ],
+        "rate": 22050,
+        "sampleCount": 22050
+      }
+    ],
+    "variables": {},
+    "blocks": {}
+  },
+  {
+    "name": "Heart",
+    "tags": [
+      "shapes",
+      "love"
+    ],
+    "isStage": false,
+    "costumes": [
+      {
+        "name": "heart",
+        "assetId": "dadf0d6728d5581ec4c7d18d88cbc2db",
+        "md5ext": "dadf0d6728d5581ec4c7d18d88cbc2db.svg",
+        "dataFormat": "svg",
+        "bitmapResolution": 1,
+        "rotationCenterX": 50,
+        "rotationCenterY": 45,
+        "tags": [
+          "shapes",
+          "love"
+        ]
+      }
+    ],
+    "sounds": [
+      {
+        "name": "Pop",
+        "assetId": "b708df64e3da02f035bda17923ede28b",
+        "md5ext": "b708df64e3da02f035bda17923ede28b.wav",
+        "dataFormat": "wav",
+        "tags": [
+          "effects"
+        ],
+        "rate": 22050,
+        "sampleCount": 3308
+      }
+    ],
+    "variables": {},
+    "blocks": {}
+  },
+  {
+    "name": "Ball",
+    "tags": [
+      "shapes",
+      "toy"
+    ],
+    "isStage": false,
+    "costumes": [
+      {
+        "name": "ball",
+        "assetId": "8cbe13542c51b22c8d0ebd229d50e528",
+        "md5ext": "8cbe13542c51b22c8d0ebd229d50e528.svg",
+        "dataFormat": "svg",
+        "bitmapResolution": 1,
+        "rotationCenterX": 40,
+        "rotationCenterY": 40,
+        "tags": [
+          "shapes",
+          "toy"
+        ]
+      }
+    ],
+    "sounds": [
+      {
+        "name": "Bounce",
+        "assetId": "05608447854e00d9bbdf90a10e7be088",
+        "md5ext": "05608447854e00d9bbdf90a10e7be088.wav",
+        "dataFormat": "wav",
+        "tags": [
+          "effects",
+          "wacky"
+        ],
+        "rate": 22050,
+        "sampleCount": 15435
+      }
+    ],
+    "variables": {},
+    "blocks": {}
+  },
+  {
+    "name": "Gem",
+    "tags": [
+      "fantasy",
+      "jewel",
+      "treasure"
+    ],
+    "isStage": false,
+    "costumes": [
+      {
+        "name": "gem-blue",
+        "assetId": "1049f4eee7c74a46800fb837621dc187",
+        "md5ext": "1049f4eee7c74a46800fb837621dc187.svg",
+        "dataFormat": "svg",
+        "bitmapResolution": 1,
+        "rotationCenterX": 40,
+        "rotationCenterY": 40,
+        "tags": [
+          "fantasy",
+          "jewel",
+          "treasure"
+        ]
+      },
+      {
+        "name": "gem-green",
+        "assetId": "b66deed05556a98d57229e2ca763814d",
+        "md5ext": "b66deed05556a98d57229e2ca763814d.svg",
+        "dataFormat": "svg",
+        "bitmapResolution": 1,
+        "rotationCenterX": 40,
+        "rotationCenterY": 40,
+        "tags": [
+          "fantasy",
+          "jewel",
+          "treasure"
+        ]
+      },
+      {
+        "name": "gem-red",
+        "assetId": "c47e8d0e6bd317e6497fb45d8d0b7de1",
+        "md5ext": "c47e8d0e6bd317e6497fb45d8d0b7de1.svg",
+        "dataFormat": "svg",
+        "bitmapResolution": 1,
+        "rotationCenterX": 40,
+        "rotationCenterY": 40,
+        "tags": [
+          "fantasy",
+          "jewel",
+          "treasure"
+        ]
+      }
+    ],
+    "sounds": [
+      {
+        "name": "Ping",
+        "assetId": "d5e267b509e25a430f4a090ac2b22477",
+        "md5ext": "d5e267b509e25a430f4a090ac2b22477.wav",
+        "dataFormat": "wav",
+        "tags": [
+          "effects"
+        ],
+        "rate": 22050,
+        "sampleCount": 19845
+      }
+    ],
+    "variables": {},
+    "blocks": {}
+  },
+  {
+    "name": "Coin",
+    "tags": [
+      "fantasy",
+      "treasure",
+      "money"
+    ],
+    "isStage": false,
+    "costumes": [
+      {
+        "name": "coin",
+        "assetId": "d19a1158c956e2053e3a9228aa057777",
+        "md5ext": "d19a1158c956e2053e3a9228aa057777.svg",
+        "dataFormat": "svg",
+        "bitmapResolution": 1,
+        "rotationCenterX": 40,
+        "rotationCenterY": 40,
+        "tags": [
+          "fantasy",
+          "treasure",
+          "money"
+        ]
+      }
+    ],
+    "sounds": [
+      {
+        "name": "Coin",
+        "assetId": "4575afa74ebd512de4ac57508a074495",
+        "md5ext": "4575afa74ebd512de4ac57508a074495.wav",
+        "dataFormat": "wav",
+        "tags": [
+          "effects"
+        ],
+        "rate": 22050,
+        "sampleCount": 11025
+      }
+    ],
+    "variables": {},
+    "blocks": {}
+  },
+  {
+    "name": "Flag",
+    "tags": [
+      "shapes",
+      "goal"
+    ],
+    "isStage": false,
+    "costumes": [
+      {
+        "name": "flag-green",
+        "assetId": "b6e4ced3e76d14d358ec241e67f88696",
+        "md5ext": "b6e4ced3e76d14d358ec241e67f88696.svg",
+        "dataFormat": "svg",
+        "bitmapResolution": 1,
+        "rotationCenterX": 22,
+        "rotationCenterY": 92,
+        "tags": [
+          "shapes",
+          "goal"
+        ]
+      },
+      {
+        "name": "flag-red",
+        "assetId": "13346057dc3f236e66890c58582b9e46",
+        "md5ext": "13346057dc3f236e66890c58582b9e46.svg",
+        "dataFormat": "svg",
+        "bitmapResolution": 1,
+        "rotationCenterX": 22,
+        "rotationCenterY": 92,
+        "tags": [
+          "shapes",
+          "goal"
+        ]
+      }
+    ],
+    "sounds": [
+      {
+        "name": "Click",
+        "assetId": "301899ba36776e860af012236406508b",
+        "md5ext": "301899ba36776e860af012236406508b.wav",
+        "dataFormat": "wav",
+        "tags": [
+          "effects"
+        ],
+        "rate": 22050,
+        "sampleCount": 2205
+      }
+    ],
+    "variables": {},
+    "blocks": {}
+  },
+  {
+    "name": "Cloud",
+    "tags": [
+      "fantasy",
+      "sky",
+      "weather"
+    ],
+    "isStage": false,
+    "costumes": [
+      {
+        "name": "cloud",
+        "assetId": "c09d4285f234f67932cb36c233bf5d8c",
+        "md5ext": "c09d4285f234f67932cb36c233bf5d8c.svg",
+        "dataFormat": "svg",
+        "bitmapResolution": 1,
+        "rotationCenterX": 60,
+        "rotationCenterY": 40,
+        "tags": [
+          "fantasy",
+          "sky",
+          "weather"
+        ]
+      }
+    ],
+    "sounds": [
+      {
+        "name": "Whoosh",
+        "assetId": "08f2a0b0006e8a73f99db71ab9911aa8",
+        "md5ext": "08f2a0b0006e8a73f99db71ab9911aa8.wav",
+        "dataFormat": "wav",
+        "tags": [
+          "effects"
+        ],
+        "rate": 22050,
+        "sampleCount": 19845
+      }
+    ],
+    "variables": {},
+    "blocks": {}
+  },
+  {
+    "name": "Tree",
+    "tags": [
+      "fantasy",
+      "plant",
+      "nature"
+    ],
+    "isStage": false,
+    "costumes": [
+      {
+        "name": "tree",
+        "assetId": "b7f59b28638af580a347837d8082211f",
+        "md5ext": "b7f59b28638af580a347837d8082211f.svg",
+        "dataFormat": "svg",
+        "bitmapResolution": 1,
+        "rotationCenterX": 40,
+        "rotationCenterY": 55,
+        "tags": [
+          "fantasy",
+          "plant",
+          "nature"
+        ]
+      }
+    ],
+    "sounds": [
+      {
+        "name": "Chirp",
+        "assetId": "cd169ebe5efc4f514458abf85b63d58e",
+        "md5ext": "cd169ebe5efc4f514458abf85b63d58e.wav",
+        "dataFormat": "wav",
+        "tags": [
+          "effects"
+        ],
+        "rate": 22050,
+        "sampleCount": 8820
+      }
+    ],
+    "variables": {},
+    "blocks": {}
+  },
+  {
+    "name": "Shapes",
+    "tags": [
+      "shapes",
+      "geometry"
+    ],
+    "isStage": false,
+    "costumes": [
+      {
+        "name": "shape-circle",
+        "assetId": "a56b095ed63301b4f5c17f564b2186a2",
+        "md5ext": "a56b095ed63301b4f5c17f564b2186a2.svg",
+        "dataFormat": "svg",
+        "bitmapResolution": 1,
+        "rotationCenterX": 40,
+        "rotationCenterY": 40,
+        "tags": [
+          "shapes",
+          "geometry"
+        ]
+      },
+      {
+        "name": "shape-square",
+        "assetId": "6c8daf5e47e9205fce5b962943ac3349",
+        "md5ext": "6c8daf5e47e9205fce5b962943ac3349.svg",
+        "dataFormat": "svg",
+        "bitmapResolution": 1,
+        "rotationCenterX": 40,
+        "rotationCenterY": 40,
+        "tags": [
+          "shapes",
+          "geometry"
+        ]
+      },
+      {
+        "name": "shape-triangle",
+        "assetId": "537473ffd618739cd2cbdc0076c63f23",
+        "md5ext": "537473ffd618739cd2cbdc0076c63f23.svg",
+        "dataFormat": "svg",
+        "bitmapResolution": 1,
+        "rotationCenterX": 40,
+        "rotationCenterY": 40,
+        "tags": [
+          "shapes",
+          "geometry"
+        ]
+      },
+      {
+        "name": "shape-hexagon",
+        "assetId": "da5db3f8b6526eae9f6fc98396d2dd00",
+        "md5ext": "da5db3f8b6526eae9f6fc98396d2dd00.svg",
+        "dataFormat": "svg",
+        "bitmapResolution": 1,
+        "rotationCenterX": 40,
+        "rotationCenterY": 40,
+        "tags": [
+          "shapes",
+          "geometry"
+        ]
+      }
+    ],
+    "sounds": [
+      {
+        "name": "Blip",
+        "assetId": "d8bae485dd321242b1bf470685e08983",
+        "md5ext": "d8bae485dd321242b1bf470685e08983.wav",
+        "dataFormat": "wav",
+        "tags": [
+          "effects"
+        ],
+        "rate": 22050,
+        "sampleCount": 2646
+      }
+    ],
+    "variables": {},
+    "blocks": {}
+  },
+  {
+    "name": "Lightning",
+    "tags": [
+      "shapes",
+      "electronics",
+      "bolt",
+      "power"
+    ],
+    "isStage": false,
+    "costumes": [
+      {
+        "name": "lightning",
+        "assetId": "0ce086e9c9e1458dd5c6daae18e8271d",
+        "md5ext": "0ce086e9c9e1458dd5c6daae18e8271d.svg",
+        "dataFormat": "svg",
+        "bitmapResolution": 1,
+        "rotationCenterX": 35,
+        "rotationCenterY": 50,
+        "tags": [
+          "shapes",
+          "electronics",
+          "bolt",
+          "power"
+        ]
+      }
+    ],
+    "sounds": [
+      {
+        "name": "Zap",
+        "assetId": "c78018d755af8b25879b324c8188004e",
+        "md5ext": "c78018d755af8b25879b324c8188004e.wav",
+        "dataFormat": "wav",
+        "tags": [
+          "effects"
+        ],
+        "rate": 22050,
+        "sampleCount": 7717
+      }
+    ],
+    "variables": {},
+    "blocks": {}
+  },
+  {
+    "name": "Trophy",
+    "tags": [
+      "fantasy",
+      "prize",
+      "winner"
+    ],
+    "isStage": false,
+    "costumes": [
+      {
+        "name": "trophy",
+        "assetId": "7b35e54ce86e5e15132844390cc75542",
+        "md5ext": "7b35e54ce86e5e15132844390cc75542.svg",
+        "dataFormat": "svg",
+        "bitmapResolution": 1,
+        "rotationCenterX": 50,
+        "rotationCenterY": 50,
+        "tags": [
+          "fantasy",
+          "prize",
+          "winner"
+        ]
+      }
+    ],
+    "sounds": [
+      {
+        "name": "Success",
+        "assetId": "85a513f1b03dbccea5ee51f4f5bb96bc",
+        "md5ext": "85a513f1b03dbccea5ee51f4f5bb96bc.wav",
+        "dataFormat": "wav",
+        "tags": [
+          "effects"
+        ],
+        "rate": 22050,
+        "sampleCount": 17640
+      }
+    ],
+    "variables": {},
+    "blocks": {}
+  }
+]

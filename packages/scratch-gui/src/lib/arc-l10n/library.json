@@ -1,0 +1,22 @@
+{
+  "en": {
+    "gui.libraryTags.mascots": "Mascots",
+    "gui.libraryTags.electronics": "Electronics",
+    "gui.libraryTags.shapes": "Shapes"
+  },
+  "es": {
+    "gui.libraryTags.mascots": "Mascotas",
+    "gui.libraryTags.electronics": "Electrónica",
+    "gui.libraryTags.shapes": "Formas"
+  },
+  "fr": {
+    "gui.libraryTags.mascots": "Mascottes",
+    "gui.libraryTags.electronics": "Électronique",
+    "gui.libraryTags.shapes": "Formes"
+  },
+  "ru": {
+    "gui.libraryTags.mascots": "Маскоты",
+    "gui.libraryTags.electronics": "Электроника",
+    "gui.libraryTags.shapes": "Фигуры"
+  }
+}

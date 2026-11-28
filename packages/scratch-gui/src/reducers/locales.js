@@ -1,11 +1,12 @@
 import {isRtl} from 'scratch-l10n';
 import editorMessages from 'scratch-l10n/locales/editor-msgs';
 import {rebrandMessages} from '../lib/arc-rebrand';
+import {withArcMessages} from '../lib/arc-l10n';
 
 const UPDATE_LOCALES = 'scratch-gui/locales/UPDATE_LOCALES';
 const SELECT_LOCALE = 'scratch-gui/locales/SELECT_LOCALE';
 
-const arcEditorMessages = rebrandMessages(editorMessages);
+const arcEditorMessages = withArcMessages(rebrandMessages(editorMessages));
 
 const initialState = {
     isRtl: false,
@@ -25,7 +26,7 @@ const reducer = function (state, action) {
             messages: state.messagesByLocale[action.locale]
         });
     case UPDATE_LOCALES: {
-        const rebranded = rebrandMessages(action.messagesByLocale);
+        const rebranded = withArcMessages(rebrandMessages(action.messagesByLocale));
         return Object.assign({}, state, {
             isRtl: state.isRtl,
             locale: state.locale,

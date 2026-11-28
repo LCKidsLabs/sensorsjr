@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="360" viewBox="0 0 480 360">
+<rect width="480" height="360" fill="#f1e6c8"/>
+<rect y="270" width="480" height="90" fill="#b8865a"/><path d="M0 300H480M0 335H480" stroke="#a07548" stroke-width="2"/>
+<rect x="60" y="40" width="360" height="180" rx="6" fill="#8a6540"/><rect x="72" y="52" width="336" height="156" fill="#2f6b4f"/>
+<path d="M72 208H408" stroke="#e8e0cc" stroke-width="6"/><rect x="100" y="203" width="26" height="5" fill="#ffffff"/><rect x="132" y="203" width="14" height="5" fill="#e8a94a"/>
+<path d="M120 90C150 70 170 110 200 90" stroke="#e8f0e8" stroke-width="2" fill="none" opacity="0.6"/>
+<rect x="10" y="60" width="38" height="100" fill="#bfe0f2" stroke="#8a6540" stroke-width="4"/><path d="M29 60V160M10 110H48" stroke="#8a6540" stroke-width="3"/>
+<rect x="432" y="60" width="38" height="100" fill="#bfe0f2" stroke="#8a6540" stroke-width="4"/><path d="M451 60V160M432 110H470" stroke="#8a6540" stroke-width="3"/>
+<circle cx="240" cy="22" r="12" fill="#ffffff" stroke="#8a6540" stroke-width="3"/><path d="M240 22V14M240 22L246 25" stroke="#46526b" stroke-width="2" fill="none"/>
+</svg>

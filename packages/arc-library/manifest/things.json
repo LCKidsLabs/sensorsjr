@@ -1,0 +1,425 @@
+{
+  "sprites": [
+    {
+      "name": "Rocket",
+      "tags": [
+        "space",
+        "rocket",
+        "ship"
+      ],
+      "costumes": [
+        {
+          "name": "rocket",
+          "file": "media/costumes/rocket.svg"
+        },
+        {
+          "name": "rocket-flame",
+          "file": "media/costumes/rocket-flame.svg"
+        }
+      ],
+      "sounds": [
+        {
+          "name": "Rocket Launch",
+          "file": "media/sounds/rocket-launch.wav"
+        }
+      ]
+    },
+    {
+      "name": "Planet",
+      "tags": [
+        "space",
+        "world"
+      ],
+      "costumes": [
+        {
+          "name": "planet-ringed",
+          "file": "media/costumes/planet-ringed.svg"
+        },
+        {
+          "name": "planet-blue",
+          "file": "media/costumes/planet-blue.svg"
+        }
+      ],
+      "sounds": [
+        {
+          "name": "Radar Ping",
+          "file": "media/sounds/radar-ping.wav"
+        }
+      ]
+    },
+    {
+      "name": "Moon",
+      "tags": [
+        "space",
+        "night"
+      ],
+      "costumes": [
+        {
+          "name": "moon",
+          "file": "media/costumes/moon.svg"
+        }
+      ],
+      "sounds": [
+        {
+          "name": "Sonar",
+          "file": "media/sounds/sonar.wav"
+        }
+      ]
+    },
+    {
+      "name": "Sun",
+      "tags": [
+        "space",
+        "day"
+      ],
+      "costumes": [
+        {
+          "name": "sun",
+          "file": "media/costumes/sun.svg"
+        }
+      ],
+      "sounds": [
+        {
+          "name": "Power Up",
+          "file": "media/sounds/power-up.wav"
+        }
+      ]
+    },
+    {
+      "name": "Star",
+      "tags": [
+        "space",
+        "sparkle"
+      ],
+      "costumes": [
+        {
+          "name": "star",
+          "file": "media/costumes/star.svg"
+        },
+        {
+          "name": "star-sparkle",
+          "file": "media/costumes/star-sparkle.svg"
+        }
+      ],
+      "sounds": [
+        {
+          "name": "Ding",
+          "file": "media/sounds/ding.wav"
+        }
+      ]
+    },
+    {
+      "name": "UFO",
+      "tags": [
+        "space",
+        "fantasy",
+        "alien"
+      ],
+      "costumes": [
+        {
+          "name": "ufo",
+          "file": "media/costumes/ufo.svg",
+          "rotationCenterX": 60,
+          "rotationCenterY": 32
+        },
+        {
+          "name": "ufo-beam",
+          "file": "media/costumes/ufo-beam.svg",
+          "rotationCenterX": 60,
+          "rotationCenterY": 32
+        }
+      ],
+      "sounds": [
+        {
+          "name": "Warp",
+          "file": "media/sounds/warp.wav"
+        }
+      ]
+    },
+    {
+      "name": "Asteroid",
+      "tags": [
+        "space",
+        "rock"
+      ],
+      "costumes": [
+        {
+          "name": "asteroid",
+          "file": "media/costumes/asteroid.svg"
+        }
+      ],
+      "sounds": [
+        {
+          "name": "Noise Burst",
+          "file": "media/sounds/noise-burst.wav"
+        }
+      ]
+    },
+    {
+      "name": "Satellite",
+      "tags": [
+        "space",
+        "electronics",
+        "orbit"
+      ],
+      "costumes": [
+        {
+          "name": "satellite",
+          "file": "media/costumes/satellite.svg"
+        }
+      ],
+      "sounds": [
+        {
+          "name": "Computer Chatter",
+          "file": "media/sounds/computer-chatter.wav"
+        }
+      ]
+    },
+    {
+      "name": "Comet",
+      "tags": [
+        "space",
+        "tail"
+      ],
+      "costumes": [
+        {
+          "name": "comet",
+          "file": "media/costumes/comet.svg",
+          "rotationCenterX": 92,
+          "rotationCenterY": 40
+        }
+      ],
+      "sounds": [
+        {
+          "name": "Thruster",
+          "file": "media/sounds/thruster.wav"
+        }
+      ]
+    },
+    {
+      "name": "Heart",
+      "tags": [
+        "shapes",
+        "love"
+      ],
+      "costumes": [
+        {
+          "name": "heart",
+          "file": "media/costumes/heart.svg"
+        }
+      ],
+      "sounds": [
+        {
+          "name": "Pop",
+          "file": "media/sounds/pop.wav"
+        }
+      ]
+    },
+    {
+      "name": "Ball",
+      "tags": [
+        "shapes",
+        "toy"
+      ],
+      "costumes": [
+        {
+          "name": "ball",
+          "file": "media/costumes/ball.svg"
+        }
+      ],
+      "sounds": [
+        {
+          "name": "Bounce",
+          "file": "media/sounds/bounce.wav"
+        }
+      ]
+    },
+    {
+      "name": "Gem",
+      "tags": [
+        "fantasy",
+        "jewel",
+        "treasure"
+      ],
+      "costumes": [
+        {
+          "name": "gem-blue",
+          "file": "media/costumes/gem-blue.svg"
+        },
+        {
+          "name": "gem-green",
+          "file": "media/costumes/gem-green.svg"
+        },
+        {
+          "name": "gem-red",
+          "file": "media/costumes/gem-red.svg"
+        }
+      ],
+      "sounds": [
+        {
+          "name": "Ping",
+          "file": "media/sounds/ping.wav"
+        }
+      ]
+    },
+    {
+      "name": "Coin",
+      "tags": [
+        "fantasy",
+        "treasure",
+        "money"
+      ],
+      "costumes": [
+        {
+          "name": "coin",
+          "file": "media/costumes/coin.svg"
+        }
+      ],
+      "sounds": [
+        {
+          "name": "Coin",
+          "file": "media/sounds/coin.wav"
+        }
+      ]
+    },
+    {
+      "name": "Flag",
+      "tags": [
+        "shapes",
+        "goal"
+      ],
+      "costumes": [
+        {
+          "name": "flag-green",
+          "file": "media/costumes/flag-green.svg",
+          "rotationCenterX": 22,
+          "rotationCenterY": 92
+        },
+        {
+          "name": "flag-red",
+          "file": "media/costumes/flag-red.svg",
+          "rotationCenterX": 22,
+          "rotationCenterY": 92
+        }
+      ],
+      "sounds": [
+        {
+          "name": "Click",
+          "file": "media/sounds/click.wav"
+        }
+      ]
+    },
+    {
+      "name": "Cloud",
+      "tags": [
+        "fantasy",
+        "sky",
+        "weather"
+      ],
+      "costumes": [
+        {
+          "name": "cloud",
+          "file": "media/costumes/cloud.svg"
+        }
+      ],
+      "sounds": [
+        {
+          "name": "Whoosh",
+          "file": "media/sounds/whoosh.wav"
+        }
+      ]
+    },
+    {
+      "name": "Tree",
+      "tags": [
+        "fantasy",
+        "plant",
+        "nature"
+      ],
+      "costumes": [
+        {
+          "name": "tree",
+          "file": "media/costumes/tree.svg"
+        }
+      ],
+      "sounds": [
+        {
+          "name": "Chirp",
+          "file": "media/sounds/chirp.wav"
+        }
+      ]
+    },
+    {
+      "name": "Shapes",
+      "tags": [
+        "shapes",
+        "geometry"
+      ],
+      "costumes": [
+        {
+          "name": "shape-circle",
+          "file": "media/costumes/shape-circle.svg"
+        },
+        {
+          "name": "shape-square",
+          "file": "media/costumes/shape-square.svg"
+        },
+        {
+          "name": "shape-triangle",
+          "file": "media/costumes/shape-triangle.svg"
+        },
+        {
+          "name": "shape-hexagon",
+          "file": "media/costumes/shape-hexagon.svg"
+        }
+      ],
+      "sounds": [
+        {
+          "name": "Blip",
+          "file": "media/sounds/blip.wav"
+        }
+      ]
+    },
+    {
+      "name": "Lightning",
+      "tags": [
+        "shapes",
+        "electronics",
+        "bolt",
+        "power"
+      ],
+      "costumes": [
+        {
+          "name": "lightning",
+          "file": "media/costumes/lightning.svg"
+        }
+      ],
+      "sounds": [
+        {
+          "name": "Zap",
+          "file": "media/sounds/zap.wav"
+        }
+      ]
+    },
+    {
+      "name": "Trophy",
+      "tags": [
+        "fantasy",
+        "prize",
+        "winner"
+      ],
+      "costumes": [
+        {
+          "name": "trophy",
+          "file": "media/costumes/trophy.svg"
+        }
+      ],
+      "sounds": [
+        {
+          "name": "Success",
+          "file": "media/sounds/success.wav"
+        }
+      ]
+    }
+  ]
+}

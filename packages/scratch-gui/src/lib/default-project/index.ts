@@ -1,7 +1,8 @@
 import projectData from './project-data';
 import {TranslatorFunction} from '../../gui-config';
 
-import backdrop from '!raw-loader!./373aad46a05f3ffbeecac8ef4f06b8f7.svg?';
+import beepWav from '!arraybuffer-loader!./105a3912842938bd11c7213942737619.wav?';
+import backdrop from '!raw-loader!./828487a219b08b21fb7e60c049b28d64.svg?';
 import costume1 from '!raw-loader!./38fc42858ba877b1a2edd5614264cbc7.svg?';
 
 
@@ -26,7 +27,12 @@ const defaultProject = (translator?: TranslatorFunction) => {
         dataFormat: 'JSON',
         data: JSON.stringify(projectJson)
     }, {
-        id: '373aad46a05f3ffbeecac8ef4f06b8f7',
+        id: '105a3912842938bd11c7213942737619',
+        assetType: 'Sound',
+        dataFormat: 'WAV',
+        data: new Uint8Array(beepWav)
+    }, {
+        id: '828487a219b08b21fb7e60c049b28d64',
         assetType: 'ImageVector',
         dataFormat: 'SVG',
         data: encoder.encode(backdrop)

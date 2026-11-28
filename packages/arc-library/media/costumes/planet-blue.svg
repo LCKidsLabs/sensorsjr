@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100">
+<defs><clipPath id="planet-blue-c1"><circle cx="50" cy="50" r="40"/></clipPath></defs>
+<circle cx="50" cy="50" r="40" fill="#4895ef"/>
+<g clip-path="url(#planet-blue-c1)">
+<path d="M20 28 C32 16 46 22 44 34 C42 44 28 42 22 48 C14 44 12 34 20 28 Z" fill="#06d6a0"/>
+<path d="M58 60 C70 52 86 56 90 66 C88 80 70 86 62 78 C54 72 54 64 58 60 Z" fill="#06d6a0"/>
+<path d="M60 18 C68 14 76 18 72 24 C68 28 58 24 60 18 Z" fill="#fff" fill-opacity="0.7"/>
+</g>
+<circle cx="50" cy="50" r="40" fill="none" stroke="#2b2d42" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M24 62 A28 28 0 0 0 38 76" fill="none" stroke="#fff" stroke-opacity="0.5" stroke-width="3" stroke-linecap="round"/>
+</svg>

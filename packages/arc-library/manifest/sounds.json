@@ -1,0 +1,316 @@
+{
+    "sounds":  [
+                   {
+                       "name":  "Beep",
+                       "file":  "media/sounds/beep.wav",
+                       "tags":  [
+                                    "effects"
+                                ]
+                   },
+                   {
+                       "name":  "Boop",
+                       "file":  "media/sounds/boop.wav",
+                       "tags":  [
+                                    "effects",
+                                    "wacky"
+                                ]
+                   },
+                   {
+                       "name":  "Blip",
+                       "file":  "media/sounds/blip.wav",
+                       "tags":  [
+                                    "effects"
+                                ]
+                   },
+                   {
+                       "name":  "Chirp",
+                       "file":  "media/sounds/chirp.wav",
+                       "tags":  [
+                                    "effects"
+                                ]
+                   },
+                   {
+                       "name":  "Click",
+                       "file":  "media/sounds/click.wav",
+                       "tags":  [
+                                    "effects"
+                                ]
+                   },
+                   {
+                       "name":  "Pop",
+                       "file":  "media/sounds/pop.wav",
+                       "tags":  [
+                                    "effects"
+                                ]
+                   },
+                   {
+                       "name":  "Ping",
+                       "file":  "media/sounds/ping.wav",
+                       "tags":  [
+                                    "effects"
+                                ]
+                   },
+                   {
+                       "name":  "Ding",
+                       "file":  "media/sounds/ding.wav",
+                       "tags":  [
+                                    "effects"
+                                ]
+                   },
+                   {
+                       "name":  "Buzz",
+                       "file":  "media/sounds/buzz.wav",
+                       "tags":  [
+                                    "effects"
+                                ]
+                   },
+                   {
+                       "name":  "Zap",
+                       "file":  "media/sounds/zap.wav",
+                       "tags":  [
+                                    "effects"
+                                ]
+                   },
+                   {
+                       "name":  "Laser",
+                       "file":  "media/sounds/laser.wav",
+                       "tags":  [
+                                    "effects"
+                                ]
+                   },
+                   {
+                       "name":  "Power Up",
+                       "file":  "media/sounds/power-up.wav",
+                       "tags":  [
+                                    "effects"
+                                ]
+                   },
+                   {
+                       "name":  "Power Down",
+                       "file":  "media/sounds/power-down.wav",
+                       "tags":  [
+                                    "effects"
+                                ]
+                   },
+                   {
+                       "name":  "Coin",
+                       "file":  "media/sounds/coin.wav",
+                       "tags":  [
+                                    "effects"
+                                ]
+                   },
+                   {
+                       "name":  "Jump",
+                       "file":  "media/sounds/jump.wav",
+                       "tags":  [
+                                    "effects"
+                                ]
+                   },
+                   {
+                       "name":  "Bounce",
+                       "file":  "media/sounds/bounce.wav",
+                       "tags":  [
+                                    "effects",
+                                    "wacky"
+                                ]
+                   },
+                   {
+                       "name":  "Whoosh",
+                       "file":  "media/sounds/whoosh.wav",
+                       "tags":  [
+                                    "effects"
+                                ]
+                   },
+                   {
+                       "name":  "Alarm",
+                       "file":  "media/sounds/alarm.wav",
+                       "tags":  [
+                                    "effects"
+                                ]
+                   },
+                   {
+                       "name":  "Siren",
+                       "file":  "media/sounds/siren.wav",
+                       "tags":  [
+                                    "effects"
+                                ]
+                   },
+                   {
+                       "name":  "Error",
+                       "file":  "media/sounds/error.wav",
+                       "tags":  [
+                                    "effects"
+                                ]
+                   },
+                   {
+                       "name":  "Success",
+                       "file":  "media/sounds/success.wav",
+                       "tags":  [
+                                    "effects"
+                                ]
+                   },
+                   {
+                       "name":  "Fail",
+                       "file":  "media/sounds/fail.wav",
+                       "tags":  [
+                                    "effects"
+                                ]
+                   },
+                   {
+                       "name":  "Button Press",
+                       "file":  "media/sounds/button-press.wav",
+                       "tags":  [
+                                    "effects"
+                                ]
+                   },
+                   {
+                       "name":  "Switch Toggle",
+                       "file":  "media/sounds/switch-toggle.wav",
+                       "tags":  [
+                                    "effects"
+                                ]
+                   },
+                   {
+                       "name":  "Servo Whir",
+                       "file":  "media/sounds/servo-whir.wav",
+                       "tags":  [
+                                    "effects"
+                                ]
+                   },
+                   {
+                       "name":  "Motor Hum",
+                       "file":  "media/sounds/motor-hum.wav",
+                       "tags":  [
+                                    "effects"
+                                ]
+                   },
+                   {
+                       "name":  "Noise Burst",
+                       "file":  "media/sounds/noise-burst.wav",
+                       "tags":  [
+                                    "effects"
+                                ]
+                   },
+                   {
+                       "name":  "Phone Ring",
+                       "file":  "media/sounds/phone-ring.wav",
+                       "tags":  [
+                                    "effects"
+                                ]
+                   },
+                   {
+                       "name":  "Rocket Launch",
+                       "file":  "media/sounds/rocket-launch.wav",
+                       "tags":  [
+                                    "space"
+                                ]
+                   },
+                   {
+                       "name":  "Thruster",
+                       "file":  "media/sounds/thruster.wav",
+                       "tags":  [
+                                    "space"
+                                ]
+                   },
+                   {
+                       "name":  "Warp",
+                       "file":  "media/sounds/warp.wav",
+                       "tags":  [
+                                    "space"
+                                ]
+                   },
+                   {
+                       "name":  "Teleport",
+                       "file":  "media/sounds/teleport.wav",
+                       "tags":  [
+                                    "space",
+                                    "wacky"
+                                ]
+                   },
+                   {
+                       "name":  "Radar Ping",
+                       "file":  "media/sounds/radar-ping.wav",
+                       "tags":  [
+                                    "space"
+                                ]
+                   },
+                   {
+                       "name":  "Sonar",
+                       "file":  "media/sounds/sonar.wav",
+                       "tags":  [
+                                    "space"
+                                ]
+                   },
+                   {
+                       "name":  "Robot Talk",
+                       "file":  "media/sounds/robot-talk.wav",
+                       "tags":  [
+                                    "space",
+                                    "wacky"
+                                ]
+                   },
+                   {
+                       "name":  "Computer Chatter",
+                       "file":  "media/sounds/computer-chatter.wav",
+                       "tags":  [
+                                    "space"
+                                ]
+                   },
+                   {
+                       "name":  "Note C4",
+                       "file":  "media/sounds/note-c4.wav",
+                       "tags":  [
+                                    "notes"
+                                ]
+                   },
+                   {
+                       "name":  "Note D4",
+                       "file":  "media/sounds/note-d4.wav",
+                       "tags":  [
+                                    "notes"
+                                ]
+                   },
+                   {
+                       "name":  "Note E4",
+                       "file":  "media/sounds/note-e4.wav",
+                       "tags":  [
+                                    "notes"
+                                ]
+                   },
+                   {
+                       "name":  "Note F4",
+                       "file":  "media/sounds/note-f4.wav",
+                       "tags":  [
+                                    "notes"
+                                ]
+                   },
+                   {
+                       "name":  "Note G4",
+                       "file":  "media/sounds/note-g4.wav",
+                       "tags":  [
+                                    "notes"
+                                ]
+                   },
+                   {
+                       "name":  "Note A4",
+                       "file":  "media/sounds/note-a4.wav",
+                       "tags":  [
+                                    "notes"
+                                ]
+                   },
+                   {
+                       "name":  "Note B4",
+                       "file":  "media/sounds/note-b4.wav",
+                       "tags":  [
+                                    "notes"
+                                ]
+                   },
+                   {
+                       "name":  "Note C5",
+                       "file":  "media/sounds/note-c5.wav",
+                       "tags":  [
+                                    "notes"
+                                ]
+                   }
+               ]
+}

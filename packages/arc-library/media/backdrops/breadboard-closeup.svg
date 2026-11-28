@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="360" viewBox="0 0 480 360">
+<defs>
+<path id="breadboard-closeup-r" d="M12 0h8v8h-8zM31 0h8v8h-8zM50 0h8v8h-8zM69 0h8v8h-8zM88 0h8v8h-8zM107 0h8v8h-8zM126 0h8v8h-8zM145 0h8v8h-8zM164 0h8v8h-8zM183 0h8v8h-8zM202 0h8v8h-8zM221 0h8v8h-8zM240 0h8v8h-8zM259 0h8v8h-8zM278 0h8v8h-8zM297 0h8v8h-8zM316 0h8v8h-8zM335 0h8v8h-8zM354 0h8v8h-8zM373 0h8v8h-8zM392 0h8v8h-8zM411 0h8v8h-8zM430 0h8v8h-8zM449 0h8v8h-8z" fill="#8a8472"/>
+</defs>
+<rect width="480" height="360" fill="#ece6d2"/><rect y="168" width="480" height="24" fill="#d7d0b8"/>
+<rect y="8" width="480" height="3" fill="#e0453a"/><rect y="40" width="480" height="3" fill="#2e6fd0"/><rect y="317" width="480" height="3" fill="#e0453a"/><rect y="349" width="480" height="3" fill="#2e6fd0"/>
+<use href="#breadboard-closeup-r" y="17"/>
+<use href="#breadboard-closeup-r" y="29"/>
+<use href="#breadboard-closeup-r" y="326"/>
+<use href="#breadboard-closeup-r" y="338"/>
+<use href="#breadboard-closeup-r" y="62"/>
+<use href="#breadboard-closeup-r" y="82"/>
+<use href="#breadboard-closeup-r" y="102"/>
+<use href="#breadboard-closeup-r" y="122"/>
+<use href="#breadboard-closeup-r" y="142"/>
+<use href="#breadboard-closeup-r" y="205"/>
+<use href="#breadboard-closeup-r" y="225"/>
+<use href="#breadboard-closeup-r" y="245"/>
+<use href="#breadboard-closeup-r" y="265"/>
+<use href="#breadboard-closeup-r" y="285"/>
+</svg>

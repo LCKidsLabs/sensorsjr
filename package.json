@@ -26,10 +26,12 @@
     "packages/scratch-media-lib-scripts"
   ],
   "scripts": {
-    "build": "cross-env NODE_ENV=production npm run --workspaces build",
+    "build": "node packages/arc-library/scripts/build-library.js && cross-env NODE_ENV=production npm run --workspaces build",
     "clean": "npm run --workspaces clean",
     "prepare": "husky install",
+    "library": "node packages/arc-library/scripts/build-library.js",
     "refresh-gh-workflow": "ts-node scripts/update-gha-workflows.ts",
+    "screenshots": "npm run --workspace arc-sensors-app screenshots",
     "start": "npm --workspace @scratch/scratch-gui start",
     "test": "npm test --workspaces",
     "update-legal": "scripts/update-legal.sh",

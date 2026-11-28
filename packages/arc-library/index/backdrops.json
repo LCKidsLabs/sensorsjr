@@ -1,1 +1,283 @@
-[]
+[
+  {
+    "name": "Space",
+    "assetId": "828487a219b08b21fb7e60c049b28d64",
+    "md5ext": "828487a219b08b21fb7e60c049b28d64.svg",
+    "dataFormat": "svg",
+    "bitmapResolution": 1,
+    "rotationCenterX": 240,
+    "rotationCenterY": 180,
+    "tags": [
+      "space",
+      "dark",
+      "calm"
+    ]
+  },
+  {
+    "name": "Starfield",
+    "assetId": "87197090caf8d57d7ddc6b9b2f61b898",
+    "md5ext": "87197090caf8d57d7ddc6b9b2f61b898.svg",
+    "dataFormat": "svg",
+    "bitmapResolution": 1,
+    "rotationCenterX": 240,
+    "rotationCenterY": 180,
+    "tags": [
+      "space",
+      "stars",
+      "night"
+    ]
+  },
+  {
+    "name": "Nebula",
+    "assetId": "846260f111f42e0d87357cf40cf5ba29",
+    "md5ext": "846260f111f42e0d87357cf40cf5ba29.svg",
+    "dataFormat": "svg",
+    "bitmapResolution": 1,
+    "rotationCenterX": 240,
+    "rotationCenterY": 180,
+    "tags": [
+      "space",
+      "galaxy",
+      "clouds"
+    ]
+  },
+  {
+    "name": "Planet Surface",
+    "assetId": "b9a77b600cdf56b0a73c75cc479bc388",
+    "md5ext": "b9a77b600cdf56b0a73c75cc479bc388.svg",
+    "dataFormat": "svg",
+    "bitmapResolution": 1,
+    "rotationCenterX": 240,
+    "rotationCenterY": 180,
+    "tags": [
+      "space",
+      "alien",
+      "ground"
+    ]
+  },
+  {
+    "name": "Moon Surface",
+    "assetId": "4538b0deafcd1a01cdc0dc54801af08b",
+    "md5ext": "4538b0deafcd1a01cdc0dc54801af08b.svg",
+    "dataFormat": "svg",
+    "bitmapResolution": 1,
+    "rotationCenterX": 240,
+    "rotationCenterY": 180,
+    "tags": [
+      "space",
+      "craters",
+      "lunar"
+    ]
+  },
+  {
+    "name": "Red Planet",
+    "assetId": "73f3d647647486b1834d8d69f73862f1",
+    "md5ext": "73f3d647647486b1834d8d69f73862f1.svg",
+    "dataFormat": "svg",
+    "bitmapResolution": 1,
+    "rotationCenterX": 240,
+    "rotationCenterY": 180,
+    "tags": [
+      "space",
+      "mars",
+      "dust"
+    ]
+  },
+  {
+    "name": "Space Station",
+    "assetId": "205e4db4b7a2298cb92f17334aa9e44f",
+    "md5ext": "205e4db4b7a2298cb92f17334aa9e44f.svg",
+    "dataFormat": "svg",
+    "bitmapResolution": 1,
+    "rotationCenterX": 240,
+    "rotationCenterY": 180,
+    "tags": [
+      "space",
+      "spaceship",
+      "window"
+    ]
+  },
+  {
+    "name": "Launch Pad",
+    "assetId": "5a906a544f179456eebef0e4d2996c4f",
+    "md5ext": "5a906a544f179456eebef0e4d2996c4f.svg",
+    "dataFormat": "svg",
+    "bitmapResolution": 1,
+    "rotationCenterX": 240,
+    "rotationCenterY": 180,
+    "tags": [
+      "space",
+      "rocket",
+      "tower"
+    ]
+  },
+  {
+    "name": "Lab Bench",
+    "assetId": "1394a3aa413d9db7d3d02ee0ac45b830",
+    "md5ext": "1394a3aa413d9db7d3d02ee0ac45b830.svg",
+    "dataFormat": "svg",
+    "bitmapResolution": 1,
+    "rotationCenterX": 240,
+    "rotationCenterY": 180,
+    "tags": [
+      "indoors",
+      "science",
+      "lab"
+    ]
+  },
+  {
+    "name": "Circuit Board",
+    "assetId": "3c043be30b36e8a275d0dcd5816f1ebc",
+    "md5ext": "3c043be30b36e8a275d0dcd5816f1ebc.svg",
+    "dataFormat": "svg",
+    "bitmapResolution": 1,
+    "rotationCenterX": 240,
+    "rotationCenterY": 180,
+    "tags": [
+      "patterns",
+      "electronics",
+      "pcb"
+    ]
+  },
+  {
+    "name": "Breadboard Closeup",
+    "assetId": "d14608f4c9594d9b6df4b004c8c17e7a",
+    "md5ext": "d14608f4c9594d9b6df4b004c8c17e7a.svg",
+    "dataFormat": "svg",
+    "bitmapResolution": 1,
+    "rotationCenterX": 240,
+    "rotationCenterY": 180,
+    "tags": [
+      "patterns",
+      "indoors",
+      "electronics",
+      "prototype"
+    ]
+  },
+  {
+    "name": "Workshop",
+    "assetId": "9dbd9cee05cc99c1f20a30c046a35674",
+    "md5ext": "9dbd9cee05cc99c1f20a30c046a35674.svg",
+    "dataFormat": "svg",
+    "bitmapResolution": 1,
+    "rotationCenterX": 240,
+    "rotationCenterY": 180,
+    "tags": [
+      "indoors",
+      "tools",
+      "maker"
+    ]
+  },
+  {
+    "name": "Classroom",
+    "assetId": "d5a8020ff352658e0b795ff93299e245",
+    "md5ext": "d5a8020ff352658e0b795ff93299e245.svg",
+    "dataFormat": "svg",
+    "bitmapResolution": 1,
+    "rotationCenterX": 240,
+    "rotationCenterY": 180,
+    "tags": [
+      "indoors",
+      "school",
+      "chalkboard"
+    ]
+  },
+  {
+    "name": "Blueprint Grid",
+    "assetId": "f4e9134ea85603e85159264372b6b199",
+    "md5ext": "f4e9134ea85603e85159264372b6b199.svg",
+    "dataFormat": "svg",
+    "bitmapResolution": 1,
+    "rotationCenterX": 240,
+    "rotationCenterY": 180,
+    "tags": [
+      "patterns",
+      "plan",
+      "grid"
+    ]
+  },
+  {
+    "name": "Graph Paper",
+    "assetId": "52792f4ad37522373982ead04ea48e5a",
+    "md5ext": "52792f4ad37522373982ead04ea48e5a.svg",
+    "dataFormat": "svg",
+    "bitmapResolution": 1,
+    "rotationCenterX": 240,
+    "rotationCenterY": 180,
+    "tags": [
+      "patterns",
+      "math",
+      "grid"
+    ]
+  },
+  {
+    "name": "City Night",
+    "assetId": "90f0bedff0ed3642dc9d1e9c15c04ec6",
+    "md5ext": "90f0bedff0ed3642dc9d1e9c15c04ec6.svg",
+    "dataFormat": "svg",
+    "bitmapResolution": 1,
+    "rotationCenterX": 240,
+    "rotationCenterY": 180,
+    "tags": [
+      "outdoors",
+      "town",
+      "buildings"
+    ]
+  },
+  {
+    "name": "Desert",
+    "assetId": "f6abdc1bbc8def65c53770e5c70d31da",
+    "md5ext": "f6abdc1bbc8def65c53770e5c70d31da.svg",
+    "dataFormat": "svg",
+    "bitmapResolution": 1,
+    "rotationCenterX": 240,
+    "rotationCenterY": 180,
+    "tags": [
+      "outdoors",
+      "sand",
+      "cactus"
+    ]
+  },
+  {
+    "name": "Forest",
+    "assetId": "e60ef4f3d9668fc03e6aa852062765cf",
+    "md5ext": "e60ef4f3d9668fc03e6aa852062765cf.svg",
+    "dataFormat": "svg",
+    "bitmapResolution": 1,
+    "rotationCenterX": 240,
+    "rotationCenterY": 180,
+    "tags": [
+      "outdoors",
+      "trees",
+      "nature"
+    ]
+  },
+  {
+    "name": "Ocean",
+    "assetId": "d85ea5618153c8359fed577a09e1ffe0",
+    "md5ext": "d85ea5618153c8359fed577a09e1ffe0.svg",
+    "dataFormat": "svg",
+    "bitmapResolution": 1,
+    "rotationCenterX": 240,
+    "rotationCenterY": 180,
+    "tags": [
+      "outdoors",
+      "sea",
+      "water"
+    ]
+  },
+  {
+    "name": "Sunset",
+    "assetId": "3afe3b3f7930e926877981725f4401bb",
+    "md5ext": "3afe3b3f7930e926877981725f4401bb.svg",
+    "dataFormat": "svg",
+    "bitmapResolution": 1,
+    "rotationCenterX": 240,
+    "rotationCenterY": 180,
+    "tags": [
+      "outdoors",
+      "evening",
+      "sky"
+    ]
+  }
+]

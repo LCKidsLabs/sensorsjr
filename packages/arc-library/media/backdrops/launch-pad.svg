@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="360" viewBox="0 0 480 360">
+<defs><linearGradient id="launch-pad-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4aa6e8"/><stop offset="1" stop-color="#bfe6fa"/></linearGradient></defs>
+<rect width="480" height="360" fill="url(#launch-pad-sky)"/>
+<g fill="#ffffff"><ellipse cx="90" cy="70" rx="36" ry="12"/><ellipse cx="112" cy="60" rx="22" ry="12"/><ellipse cx="360" cy="110" rx="40" ry="12"/><ellipse cx="385" cy="100" rx="24" ry="12"/></g>
+<path d="M0 270Q120 250 240 262T480 256V360H0z" fill="#5faa5a"/>
+<rect y="290" width="480" height="70" fill="#9ea4ad"/><path d="M0 290H480" stroke="#f0c040" stroke-width="5"/><path d="M80 290V360M200 290V360M320 290V360M440 290V360" stroke="#848a94" stroke-width="2"/>
+<g stroke="#d9503f" stroke-width="5" fill="none"><path d="M392 290V70M440 290V70M392 70H440M392 110L440 150M440 110L392 150M392 150L440 190M440 150L392 190M392 190L440 230M440 230L392 270M392 230L440 270"/></g>
+<path d="M392 120H340M392 200H340" stroke="#d9503f" stroke-width="6"/>
+<rect x="386" y="60" width="60" height="10" fill="#8a2f26"/>
+<rect x="30" y="236" width="50" height="54" fill="#e6e8ec"/><path d="M26 236L55 210 84 236z" fill="#d9503f"/><rect x="44" y="258" width="14" height="32" fill="#4a5873"/>
+</svg>

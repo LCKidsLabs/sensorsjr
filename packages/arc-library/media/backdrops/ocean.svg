@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="360" viewBox="0 0 480 360">
+<defs><linearGradient id="ocean-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6cc4f2"/><stop offset="1" stop-color="#d8f2fb"/></linearGradient><linearGradient id="ocean-sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2aa0d8"/><stop offset="1" stop-color="#0b5aa0"/></linearGradient></defs>
+<rect width="480" height="360" fill="url(#ocean-sky)"/>
+<circle cx="390" cy="70" r="28" fill="#ffe27a"/>
+<g fill="#ffffff"><ellipse cx="100" cy="60" rx="40" ry="12"/><ellipse cx="125" cy="50" rx="24" ry="12"/><ellipse cx="260" cy="110" rx="30" ry="9"/></g>
+<rect y="180" width="480" height="180" fill="url(#ocean-sea)"/>
+<g stroke="#bfe8f8" stroke-width="3" fill="none" stroke-linecap="round"><path d="M30 215q10-8 20 0t20 0"/><path d="M200 205q10-8 20 0t20 0"/><path d="M360 225q10-8 20 0t20 0"/><path d="M90 270q10-8 20 0t20 0"/><path d="M280 290q10-8 20 0t20 0"/><path d="M420 320q10-8 20 0t20 0"/><path d="M30 335q10-8 20 0t20 0"/></g>
+<path d="M385 182h50l-8 8h-34z" fill="#a8825a"/><path d="M410 182V150L430 178z" fill="#ffffff"/>
+</svg>

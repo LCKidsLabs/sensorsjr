@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80">
+<polygon points="8,34 24,12 56,12 72,34 40,72" fill="#ef476f" stroke="#2b2d42" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="8,34 24,12 56,12 72,34" fill="#ff9fb4"/>
+<polygon points="8,34 40,34 40,72" fill="#b3203f"/>
+<polygon points="24,12 40,34 56,12" fill="#ef476f"/>
+<polyline points="24,12 40,34 56,12" fill="none" stroke="#2b2d42" stroke-width="2" stroke-linejoin="round"/>
+<line x1="8" y1="34" x2="72" y2="34" stroke="#2b2d42" stroke-width="2"/>
+<line x1="40" y1="34" x2="40" y2="72" stroke="#2b2d42" stroke-width="2"/>
+<polygon points="8,34 24,12 56,12 72,34 40,72" fill="none" stroke="#2b2d42" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M18 30 L28 18" stroke="#fff" stroke-opacity="0.8" stroke-width="3" stroke-linecap="round"/>
+</svg>

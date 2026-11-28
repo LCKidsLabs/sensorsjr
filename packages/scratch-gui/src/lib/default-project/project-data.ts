@@ -31,9 +31,9 @@ const projectData = (translateFunction?: TranslatorFunction): object => {
                 currentCostume: 0,
                 costumes: [
                     {
-                        assetId: '373aad46a05f3ffbeecac8ef4f06b8f7',
+                        assetId: '828487a219b08b21fb7e60c049b28d64',
                         name: translator(messages.backdrop, {index: 1}),
-                        md5ext: '373aad46a05f3ffbeecac8ef4f06b8f7.svg',
+                        md5ext: '828487a219b08b21fb7e60c049b28d64.svg',
                         dataFormat: 'svg',
                         rotationCenterX: 240,
                         rotationCenterY: 180
@@ -61,7 +61,17 @@ const projectData = (translateFunction?: TranslatorFunction): object => {
                         rotationCenterY: 80
                     }
                 ],
-                sounds: [],
+                sounds: [
+                    {
+                        assetId: '105a3912842938bd11c7213942737619',
+                        name: translator(messages.beep),
+                        dataFormat: 'wav',
+                        format: '',
+                        rate: 22050,
+                        sampleCount: 6615,
+                        md5ext: '105a3912842938bd11c7213942737619.wav'
+                    }
+                ],
                 volume: 100,
                 visible: true,
                 x: 0,

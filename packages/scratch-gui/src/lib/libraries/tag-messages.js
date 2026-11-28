@@ -125,5 +125,20 @@ export default defineMessages({
         defaultMessage: 'Letters',
         description: 'Tag for filtering a library for letters',
         id: 'gui.libraryTags.letters'
+    },
+    mascots: {
+        defaultMessage: 'Mascots',
+        description: 'Tag for filtering a library for mascots',
+        id: 'gui.libraryTags.mascots'
+    },
+    electronics: {
+        defaultMessage: 'Electronics',
+        description: 'Tag for filtering a library for electronics',
+        id: 'gui.libraryTags.electronics'
+    },
+    shapes: {
+        defaultMessage: 'Shapes',
+        description: 'Tag for filtering a library for shapes',
+        id: 'gui.libraryTags.shapes'
     }
 });

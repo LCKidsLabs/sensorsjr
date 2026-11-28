@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="360" viewBox="0 0 480 360">
+<defs><linearGradient id="desert-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5cb4ec"/><stop offset="1" stop-color="#fbe3b0"/></linearGradient></defs>
+<rect width="480" height="360" fill="url(#desert-sky)"/>
+<circle cx="380" cy="70" r="30" fill="#ffd54a"/>
+<path d="M0 210L70 165 130 205 210 160 290 210 360 175 420 205 480 185V240H0z" fill="#d9946a"/>
+<path d="M0 250Q120 215 250 245T480 235V360H0z" fill="#efc57a"/>
+<path d="M0 300Q140 270 280 298T480 290V360H0z" fill="#e3b062"/>
+<path d="M0 340Q160 322 320 338T480 334V360H0z" fill="#d49c4d"/>
+<g fill="#4f9a5a"><rect x="60" y="238" width="12" height="46" rx="6"/><rect x="42" y="250" width="8" height="22" rx="4"/><rect x="44" y="266" width="22" height="6"/><rect x="82" y="248" width="8" height="18" rx="4"/><rect x="70" y="260" width="18" height="6"/><rect x="420" y="268" width="10" height="38" rx="5"/><rect x="432" y="278" width="6" height="16" rx="3"/><rect x="424" y="288" width="12" height="5"/></g>
+</svg>

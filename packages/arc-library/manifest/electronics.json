@@ -1,0 +1,472 @@
+{
+  "sprites": [
+    {
+      "name": "Pico",
+      "tags": [
+        "electronics",
+        "microcontroller",
+        "board"
+      ],
+      "costumes": [
+        {
+          "name": "pico",
+          "file": "media/costumes/pico.svg"
+        }
+      ],
+      "sounds": [
+        {
+          "name": "Beep",
+          "file": "media/sounds/beep.wav"
+        }
+      ]
+    },
+    {
+      "name": "Pico W",
+      "tags": [
+        "electronics",
+        "microcontroller",
+        "wifi"
+      ],
+      "costumes": [
+        {
+          "name": "pico-w",
+          "file": "media/costumes/pico-w.svg"
+        }
+      ],
+      "sounds": [
+        {
+          "name": "Beep",
+          "file": "media/sounds/beep.wav"
+        }
+      ]
+    },
+    {
+      "name": "LED",
+      "tags": [
+        "electronics",
+        "led",
+        "light"
+      ],
+      "costumes": [
+        {
+          "name": "led-red-off",
+          "file": "media/costumes/led-red-off.svg"
+        },
+        {
+          "name": "led-red-on",
+          "file": "media/costumes/led-red-on.svg"
+        },
+        {
+          "name": "led-green-off",
+          "file": "media/costumes/led-green-off.svg"
+        },
+        {
+          "name": "led-green-on",
+          "file": "media/costumes/led-green-on.svg"
+        },
+        {
+          "name": "led-blue-off",
+          "file": "media/costumes/led-blue-off.svg"
+        },
+        {
+          "name": "led-blue-on",
+          "file": "media/costumes/led-blue-on.svg"
+        },
+        {
+          "name": "led-yellow-off",
+          "file": "media/costumes/led-yellow-off.svg"
+        },
+        {
+          "name": "led-yellow-on",
+          "file": "media/costumes/led-yellow-on.svg"
+        }
+      ],
+      "sounds": [
+        {
+          "name": "Blip",
+          "file": "media/sounds/blip.wav"
+        }
+      ]
+    },
+    {
+      "name": "Thermometer",
+      "tags": [
+        "electronics",
+        "temperature",
+        "sensor"
+      ],
+      "costumes": [
+        {
+          "name": "thermometer-cold",
+          "file": "media/costumes/thermometer-cold.svg"
+        },
+        {
+          "name": "thermometer-warm",
+          "file": "media/costumes/thermometer-warm.svg"
+        },
+        {
+          "name": "thermometer-hot",
+          "file": "media/costumes/thermometer-hot.svg"
+        }
+      ],
+      "sounds": [
+        {
+          "name": "Ping",
+          "file": "media/sounds/ping.wav"
+        }
+      ]
+    },
+    {
+      "name": "Button",
+      "tags": [
+        "electronics",
+        "button",
+        "input"
+      ],
+      "costumes": [
+        {
+          "name": "button-up",
+          "file": "media/costumes/button-up.svg"
+        },
+        {
+          "name": "button-down",
+          "file": "media/costumes/button-down.svg"
+        }
+      ],
+      "sounds": [
+        {
+          "name": "Button Press",
+          "file": "media/sounds/button-press.wav"
+        }
+      ]
+    },
+    {
+      "name": "Robot",
+      "tags": [
+        "electronics",
+        "robot",
+        "character"
+      ],
+      "costumes": [
+        {
+          "name": "robot-idle",
+          "file": "media/costumes/robot-idle.svg"
+        },
+        {
+          "name": "robot-walk-1",
+          "file": "media/costumes/robot-walk-1.svg"
+        },
+        {
+          "name": "robot-walk-2",
+          "file": "media/costumes/robot-walk-2.svg"
+        },
+        {
+          "name": "robot-wave",
+          "file": "media/costumes/robot-wave.svg"
+        },
+        {
+          "name": "robot-happy",
+          "file": "media/costumes/robot-happy.svg"
+        }
+      ],
+      "sounds": [
+        {
+          "name": "Robot Talk",
+          "file": "media/sounds/robot-talk.wav"
+        }
+      ]
+    },
+    {
+      "name": "Buzzer",
+      "tags": [
+        "electronics",
+        "buzzer",
+        "sound"
+      ],
+      "costumes": [
+        {
+          "name": "buzzer",
+          "file": "media/costumes/buzzer.svg"
+        },
+        {
+          "name": "buzzer-beep",
+          "file": "media/costumes/buzzer-beep.svg"
+        }
+      ],
+      "sounds": [
+        {
+          "name": "Buzz",
+          "file": "media/sounds/buzz.wav"
+        }
+      ]
+    },
+    {
+      "name": "Knob",
+      "tags": [
+        "electronics",
+        "knob",
+        "potentiometer"
+      ],
+      "costumes": [
+        {
+          "name": "knob-0",
+          "file": "media/costumes/knob-0.svg"
+        },
+        {
+          "name": "knob-50",
+          "file": "media/costumes/knob-50.svg"
+        },
+        {
+          "name": "knob-100",
+          "file": "media/costumes/knob-100.svg"
+        }
+      ],
+      "sounds": [
+        {
+          "name": "Click",
+          "file": "media/sounds/click.wav"
+        }
+      ]
+    },
+    {
+      "name": "Servo",
+      "tags": [
+        "electronics",
+        "servo",
+        "motor"
+      ],
+      "costumes": [
+        {
+          "name": "servo-0",
+          "file": "media/costumes/servo-0.svg"
+        },
+        {
+          "name": "servo-90",
+          "file": "media/costumes/servo-90.svg"
+        },
+        {
+          "name": "servo-180",
+          "file": "media/costumes/servo-180.svg"
+        }
+      ],
+      "sounds": [
+        {
+          "name": "Servo Whir",
+          "file": "media/sounds/servo-whir.wav"
+        }
+      ]
+    },
+    {
+      "name": "Battery",
+      "tags": [
+        "electronics",
+        "battery",
+        "power"
+      ],
+      "costumes": [
+        {
+          "name": "battery-full",
+          "file": "media/costumes/battery-full.svg"
+        },
+        {
+          "name": "battery-half",
+          "file": "media/costumes/battery-half.svg"
+        },
+        {
+          "name": "battery-empty",
+          "file": "media/costumes/battery-empty.svg"
+        }
+      ],
+      "sounds": [
+        {
+          "name": "Power Down",
+          "file": "media/sounds/power-down.wav"
+        }
+      ]
+    },
+    {
+      "name": "Light Sensor",
+      "tags": [
+        "electronics",
+        "light",
+        "sensor"
+      ],
+      "costumes": [
+        {
+          "name": "light-sensor-dark",
+          "file": "media/costumes/light-sensor-dark.svg"
+        },
+        {
+          "name": "light-sensor-bright",
+          "file": "media/costumes/light-sensor-bright.svg"
+        }
+      ],
+      "sounds": [
+        {
+          "name": "Chirp",
+          "file": "media/sounds/chirp.wav"
+        }
+      ]
+    },
+    {
+      "name": "Distance Sensor",
+      "tags": [
+        "electronics",
+        "distance",
+        "sensor"
+      ],
+      "costumes": [
+        {
+          "name": "distance-sensor",
+          "file": "media/costumes/distance-sensor.svg"
+        },
+        {
+          "name": "distance-sensor-ping",
+          "file": "media/costumes/distance-sensor-ping.svg"
+        }
+      ],
+      "sounds": [
+        {
+          "name": "Sonar",
+          "file": "media/sounds/sonar.wav"
+        }
+      ]
+    },
+    {
+      "name": "Motor",
+      "tags": [
+        "electronics",
+        "motor",
+        "spin"
+      ],
+      "costumes": [
+        {
+          "name": "motor",
+          "file": "media/costumes/motor.svg"
+        },
+        {
+          "name": "motor-spin",
+          "file": "media/costumes/motor-spin.svg"
+        }
+      ],
+      "sounds": [
+        {
+          "name": "Motor Hum",
+          "file": "media/sounds/motor-hum.wav"
+        }
+      ]
+    },
+    {
+      "name": "Breadboard",
+      "tags": [
+        "electronics",
+        "breadboard",
+        "prototype"
+      ],
+      "costumes": [
+        {
+          "name": "breadboard",
+          "file": "media/costumes/breadboard.svg"
+        }
+      ],
+      "sounds": [
+        {
+          "name": "Click",
+          "file": "media/sounds/click.wav"
+        }
+      ]
+    },
+    {
+      "name": "Resistor",
+      "tags": [
+        "electronics",
+        "resistor",
+        "part"
+      ],
+      "costumes": [
+        {
+          "name": "resistor",
+          "file": "media/costumes/resistor.svg"
+        }
+      ],
+      "sounds": [
+        {
+          "name": "Click",
+          "file": "media/sounds/click.wav"
+        }
+      ]
+    },
+    {
+      "name": "Switch",
+      "tags": [
+        "electronics",
+        "switch",
+        "toggle"
+      ],
+      "costumes": [
+        {
+          "name": "switch-off",
+          "file": "media/costumes/switch-off.svg"
+        },
+        {
+          "name": "switch-on",
+          "file": "media/costumes/switch-on.svg"
+        }
+      ],
+      "sounds": [
+        {
+          "name": "Switch Toggle",
+          "file": "media/sounds/switch-toggle.wav"
+        }
+      ]
+    },
+    {
+      "name": "Light Bulb",
+      "tags": [
+        "electronics",
+        "light",
+        "bulb"
+      ],
+      "costumes": [
+        {
+          "name": "bulb-off",
+          "file": "media/costumes/bulb-off.svg"
+        },
+        {
+          "name": "bulb-on",
+          "file": "media/costumes/bulb-on.svg"
+        }
+      ],
+      "sounds": [
+        {
+          "name": "Ding",
+          "file": "media/sounds/ding.wav"
+        }
+      ]
+    },
+    {
+      "name": "Speaker",
+      "tags": [
+        "electronics",
+        "speaker",
+        "sound"
+      ],
+      "costumes": [
+        {
+          "name": "speaker",
+          "file": "media/costumes/speaker.svg"
+        },
+        {
+          "name": "speaker-loud",
+          "file": "media/costumes/speaker-loud.svg"
+        }
+      ],
+      "sounds": [
+        {
+          "name": "Beep",
+          "file": "media/sounds/beep.wav"
+        }
+      ]
+    }
+  ]
+}

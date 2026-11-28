@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="360" viewBox="0 0 480 360">
+<defs><linearGradient id="red-planet-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a3a3c"/><stop offset="0.6" stop-color="#e08a5a"/><stop offset="1" stop-color="#f4c38a"/></linearGradient></defs>
+<rect width="480" height="360" fill="url(#red-planet-sky)"/>
+<circle cx="100" cy="90" r="32" fill="#fff0cf" opacity="0.25"/><circle cx="100" cy="90" r="22" fill="#fff0cf"/>
+<circle cx="380" cy="60" r="7" fill="#e9d3c0"/><circle cx="410" cy="95" r="4" fill="#e9d3c0"/>
+<path d="M0 215L60 170 100 205 170 150 240 210 310 165 380 205 430 175 480 210V260H0z" fill="#a8503f"/>
+<path d="M0 245Q100 220 200 242T400 236T480 244V360H0z" fill="#c4623f"/>
+<path d="M0 290Q120 268 240 288T480 282V360H0z" fill="#a84c30"/>
+<path d="M0 330Q150 312 300 326T480 322V360H0z" fill="#8a3b26"/>
+<g fill="#6e2d1d"><ellipse cx="60" cy="305" rx="20" ry="7"/><ellipse cx="430" cy="340" rx="24" ry="6"/><ellipse cx="320" cy="300" rx="14" ry="4"/></g>
+</svg>

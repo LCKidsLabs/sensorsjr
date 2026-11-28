@@ -1,0 +1,62 @@
+{
+    "deckId": "getStarted",
+    "stage": {
+        "backdrop": "Space"
+    },
+    "sprite": {
+        "name": "Spaceman",
+        "x": 0,
+        "y": -40,
+        "costume": "spaceman-standing"
+    },
+    "steps": [
+        {
+            "n": 1,
+            "slug": "move",
+            "crop": "code",
+            "blocks": [
+                {"id": "move", "opcode": "motion_movesteps", "x": 60, "y": 60, "inputs": {"STEPS": [1, [4, "10"]]}}
+            ]
+        },
+        {
+            "n": 2,
+            "slug": "say",
+            "crop": "code",
+            "blocks": [
+                {"id": "move", "opcode": "motion_movesteps", "x": 60, "y": 60, "inputs": {"STEPS": [1, [4, "10"]]}},
+                {"id": "say", "opcode": "looks_sayforsecs", "inputs": {"MESSAGE": [1, [10, "Hello!"]], "SECS": [1, [4, "2"]]}}
+            ]
+        },
+        {
+            "n": 3,
+            "slug": "flag",
+            "crop": "code+stage",
+            "clickFlag": true,
+            "blocks": [
+                {"id": "flag", "opcode": "event_whenflagclicked", "x": 60, "y": 60},
+                {"id": "move", "opcode": "motion_movesteps", "inputs": {"STEPS": [1, [4, "10"]]}},
+                {"id": "say", "opcode": "looks_sayforsecs", "inputs": {"MESSAGE": [1, [10, "Hello!"]], "SECS": [1, [4, "2"]]}}
+            ]
+        },
+        {
+            "n": 4,
+            "slug": "sprite",
+            "crop": "library",
+            "openSpriteLibrary": true,
+            "blocks": []
+        },
+        {
+            "n": 5,
+            "slug": "wave",
+            "crop": "code+stage",
+            "clickFlag": true,
+            "blocks": [
+                {"id": "flag", "opcode": "event_whenflagclicked", "x": 60, "y": 60},
+                {"id": "move", "opcode": "motion_movesteps", "inputs": {"STEPS": [1, [4, "10"]]}},
+                {"id": "switch", "opcode": "looks_switchcostumeto", "costumeMenu": "spaceman-waving"},
+                {"id": "say", "opcode": "looks_sayforsecs", "inputs": {"MESSAGE": [1, [10, "Hello!"]], "SECS": [1, [4, "2"]]}}
+            ],
+            "costumes": ["spaceman-standing", "spaceman-waving"]
+        }
+    ]
+}

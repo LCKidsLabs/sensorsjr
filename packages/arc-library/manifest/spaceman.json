@@ -1,0 +1,82 @@
+{
+  "sprites": [
+    {
+      "name": "Spaceman",
+      "tags": [
+        "mascots",
+        "space"
+      ],
+      "costumes": [
+        {
+          "name": "spaceman-standing",
+          "file": "mascots/spaceman-standing.svg",
+          "rotationCenterX": 40,
+          "rotationCenterY": 80
+        },
+        {
+          "name": "spaceman-waving",
+          "file": "mascots/spaceman-waving.svg",
+          "rotationCenterX": 40,
+          "rotationCenterY": 80
+        },
+        {
+          "name": "spaceman-walk-1",
+          "file": "mascots/spaceman-walk-1.svg",
+          "rotationCenterX": 40,
+          "rotationCenterY": 80
+        },
+        {
+          "name": "spaceman-walk-2",
+          "file": "mascots/spaceman-walk-2.svg",
+          "rotationCenterX": 40,
+          "rotationCenterY": 80
+        },
+        {
+          "name": "spaceman-floating",
+          "file": "mascots/spaceman-floating.svg",
+          "rotationCenterX": 40,
+          "rotationCenterY": 80
+        },
+        {
+          "name": "spaceman-archer",
+          "file": "mascots/spaceman-archer.svg",
+          "rotationCenterX": 40,
+          "rotationCenterY": 80
+        }
+      ],
+      "sounds": [
+        {
+          "name": "Beep",
+          "file": "media/sounds/beep.wav"
+        }
+      ]
+    },
+    {
+      "name": "Space Arrow",
+      "tags": [
+        "mascots",
+        "space"
+      ],
+      "costumes": [
+        {
+          "name": "space-arrow",
+          "file": "mascots/space-arrow.svg",
+          "rotationCenterX": 80,
+          "rotationCenterY": 25
+        },
+        {
+          "name": "space-arrow-glow",
+          "file": "mascots/space-arrow-glow.svg",
+          "rotationCenterX": 80,
+          "rotationCenterY": 25
+        }
+      ],
+      "sounds": [
+        {
+          "name": "Whoosh",
+          "file": "media/sounds/whoosh.wav"
+        }
+      ]
+    }
+  ]
+}
