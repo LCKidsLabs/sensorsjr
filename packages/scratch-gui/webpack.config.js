@@ -80,7 +80,7 @@ const baseConfig = new ScratchWebpackConfigBuilder(
     }))
     // Arrow Sensors: swap Scratch's media libraries (CDN cat art) for our own indexes
     .addPlugin(new webpack.NormalModuleReplacementPlugin(
-        /[\/]lib[\/]libraries[\/](sprites|costumes|backdrops|sounds)\.json$/,
+        /[\\/]lib[\\/]libraries[\\/](sprites|costumes|backdrops|sounds)\.json$/,
         resource => {
             resource.request = path.resolve(__dirname, '../arc-library/index', path.basename(resource.request));
         }
