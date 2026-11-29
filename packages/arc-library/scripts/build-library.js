@@ -35,6 +35,13 @@ const SVG_MAX_BYTES = 20 * 1024;
 const BACKDROP_MAX_BYTES = 40 * 1024;
 const BACKDROP_WIDTH = 480;
 const BACKDROP_HEIGHT = 360;
+// Photographic (bitmap) backdrops: JPEG or PNG, 960x720 at bitmapResolution 2 (the same 480x360 stage area).
+const BITMAP_BACKDROP_MAX_BYTES = 350 * 1024;
+const BITMAP_BACKDROP_WIDTH = 960;
+const BITMAP_BACKDROP_HEIGHT = 720;
+const BITMAP_EXTENSIONS = ['jpg', 'png'];
+// A third-party bitmap must be public domain or CC0, and must say where it came from.
+const BITMAP_LICENSE_PATTERN = /^(Public domain|CC0)/;
 
 const SVG_ALLOWED_ELEMENTS = new Set([
     'svg', 'path', 'rect', 'circle', 'ellipse', 'line', 'polyline', 'polygon', 'g', 'defs',
@@ -181,6 +188,78 @@ const validateSvg = (buffer, {slug, isBackdrop = false} = {}) => {
                 errors.push(`id "${id}" is not prefixed "${slug}-"`);
             }
         }
+    }
+    return {errors, width, height};
+};
+
+/**
+ * Check one JPEG or PNG backdrop: signature, pixel size, byte cap, and no embedded metadata (EXIF, XMP,
+ * IPTC, text chunks), so a photographer's camera data or GPS position never ships.
+ * @param {Buffer} buffer - file bytes
+ * @param {string} ext - "jpg" or "png"
+ * @returns {{errors: string[], width: number, height: number}} problems found and the pixel size
+ */
+const validateBitmap = (buffer, ext) => {
+    const errors = [];
+    let width = 0;
+    let height = 0;
+    if (buffer.length >= BITMAP_BACKDROP_MAX_BYTES) {
+        errors.push(`size ${buffer.length} bytes is not under ${BITMAP_BACKDROP_MAX_BYTES}`);
+    }
+    if (ext === 'jpg') {
+        if (buffer.length < 4 || buffer[0] !== 0xFF || buffer[1] !== 0xD8) {
+            errors.push('not a JPEG (bad signature)');
+        } else {
+            let offset = 2;
+            while (offset + 4 <= buffer.length) {
+                if (buffer[offset] !== 0xFF) {
+                    errors.push('corrupt JPEG marker stream');
+                    break;
+                }
+                const marker = buffer[offset + 1];
+                if (marker === 0xFF) {
+                    offset += 1;
+                    continue;
+                }
+                if (marker === 0xD8 || (marker >= 0xD0 && marker <= 0xD7) || marker === 0x01) {
+                    offset += 2;
+                    continue;
+                }
+                if (marker === 0xD9 || marker === 0xDA) break; // end of image / start of scan
+                const length = buffer.readUInt16BE(offset + 2);
+                if (marker === 0xE1 || marker === 0xED || marker === 0xFE) {
+                    errors.push(`has embedded metadata (marker 0x${marker.toString(16)}); strip EXIF/XMP/IPTC/comments`);
+                }
+                const isFrame = marker >= 0xC0 && marker <= 0xCF && marker !== 0xC4 && marker !== 0xC8 && marker !== 0xCC;
+                if (isFrame && width === 0) {
+                    height = buffer.readUInt16BE(offset + 5);
+                    width = buffer.readUInt16BE(offset + 7);
+                }
+                offset += 2 + length;
+            }
+            if (width === 0) errors.push('no JPEG frame header');
+        }
+    } else if (buffer.length < 33 || buffer.toString('latin1', 1, 4) !== 'PNG' || buffer[0] !== 0x89) {
+        errors.push('not a PNG (bad signature)');
+    } else {
+        let offset = 8;
+        while (offset + 8 <= buffer.length) {
+            const size = buffer.readUInt32BE(offset);
+            const type = buffer.toString('latin1', offset + 4, offset + 8);
+            if (type === 'IHDR') {
+                width = buffer.readUInt32BE(offset + 8);
+                height = buffer.readUInt32BE(offset + 12);
+            } else if (['tEXt', 'zTXt', 'iTXt', 'eXIf'].includes(type)) {
+                errors.push(`has embedded metadata (${type} chunk); strip it`);
+            }
+            if (type === 'IDAT' || type === 'IEND') break;
+            offset += 12 + size;
+        }
+        if (width === 0) errors.push('no PNG IHDR chunk');
+    }
+    if (width !== BITMAP_BACKDROP_WIDTH || height !== BITMAP_BACKDROP_HEIGHT) {
+        errors.push(`bitmap backdrop is ${width}x${height}, must be ` +
+            `${BITMAP_BACKDROP_WIDTH}x${BITMAP_BACKDROP_HEIGHT}`);
     }
     return {errors, width, height};
 };
@@ -339,6 +418,24 @@ const buildLibrary = (options = {}) => {
                 entry.svg = validateSvg(entry.buffer, {slug, isBackdrop});
                 for (const message of entry.svg.errors) errors.push(`${relPath}: ${message}`);
             }
+        } else if (kind === 'bitmap') {
+            if (!BITMAP_EXTENSIONS.includes(entry.ext)) {
+                errors.push(`${where}: ${relPath} is not an SVG, .jpg or .png`);
+                return null;
+            }
+            if (!entry.bitmap) {
+                entry.bitmap = validateBitmap(entry.buffer, entry.ext);
+                for (const message of entry.bitmap.errors) errors.push(`${relPath}: ${message}`);
+                const given = overrides[relPath];
+                if (!given) {
+                    errors.push(`${relPath}: a bitmap backdrop needs a "files" entry (source URL, author, license)`);
+                } else {
+                    if (!/^https:\/\//.test(given.source || '')) errors.push(`${relPath}: source must be an https:// URL`);
+                    if (!BITMAP_LICENSE_PATTERN.test(given.license || '')) {
+                        errors.push(`${relPath}: license "${given.license}" must start with "Public domain" or "CC0"`);
+                    }
+                }
+            }
         } else if (kind === 'wav') {
             if (entry.ext !== 'wav') {
                 errors.push(`${where}: ${relPath} is not a .wav`);
@@ -360,8 +457,21 @@ const buildLibrary = (options = {}) => {
     for (const {item} of merged.sounds) soundTagsByFile[item.file] = item.tags || [];
 
     const costumeEntry = (spec, where, tags, backdrop) => {
-        const file = load(spec.file, where, 'svg');
+        const isBitmap = backdrop && /\.(?:jpg|png)$/i.test(spec.file || '');
+        const file = load(spec.file, where, isBitmap ? 'bitmap' : 'svg');
         if (!file) return null;
+        if (isBitmap) {
+            return {
+                name: spec.name,
+                assetId: file.md5,
+                md5ext: `${file.md5}.${file.ext}`,
+                dataFormat: file.ext,
+                bitmapResolution: 2,
+                rotationCenterX: typeof spec.rotationCenterX === 'number' ? spec.rotationCenterX : BACKDROP_WIDTH,
+                rotationCenterY: typeof spec.rotationCenterY === 'number' ? spec.rotationCenterY : BACKDROP_HEIGHT,
+                tags
+            };
+        }
         const defaultX = backdrop ? BACKDROP_WIDTH / 2 : Math.floor(file.svg.width / 2);
         const defaultY = backdrop ? BACKDROP_HEIGHT / 2 : Math.floor(file.svg.height / 2);
         return {
@@ -524,6 +634,7 @@ module.exports = {
     md5Of,
     loadUpstreamMd5s,
     validateSvg,
+    validateBitmap,
     parseWav,
     renderLicenses,
     buildLibrary

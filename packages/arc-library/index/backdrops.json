@@ -279,5 +279,305 @@
       "evening",
       "sky"
     ]
+  },
+  {
+    "name": "Tropical Rainforest",
+    "assetId": "d5a5d03a2f350bdef82a5ccb735a2d3c",
+    "md5ext": "d5a5d03a2f350bdef82a5ccb735a2d3c.jpg",
+    "dataFormat": "jpg",
+    "bitmapResolution": 2,
+    "rotationCenterX": 480,
+    "rotationCenterY": 360,
+    "tags": [
+      "ecosystem",
+      "rainforest",
+      "tropical",
+      "jungle"
+    ]
+  },
+  {
+    "name": "Deciduous Forest",
+    "assetId": "98ed74afb56c2313226862b6151aa624",
+    "md5ext": "98ed74afb56c2313226862b6151aa624.jpg",
+    "dataFormat": "jpg",
+    "bitmapResolution": 2,
+    "rotationCenterX": 480,
+    "rotationCenterY": 360,
+    "tags": [
+      "ecosystem",
+      "deciduous-forest",
+      "autumn",
+      "trees"
+    ]
+  },
+  {
+    "name": "Boreal Forest",
+    "assetId": "bb7c8fd918c45b59741a1eea3c336679",
+    "md5ext": "bb7c8fd918c45b59741a1eea3c336679.jpg",
+    "dataFormat": "jpg",
+    "bitmapResolution": 2,
+    "rotationCenterX": 480,
+    "rotationCenterY": 360,
+    "tags": [
+      "ecosystem",
+      "boreal-forest",
+      "taiga",
+      "spruce"
+    ]
+  },
+  {
+    "name": "Arctic Tundra",
+    "assetId": "99d73ef2c912fb7252fa4261f35e5767",
+    "md5ext": "99d73ef2c912fb7252fa4261f35e5767.jpg",
+    "dataFormat": "jpg",
+    "bitmapResolution": 2,
+    "rotationCenterX": 480,
+    "rotationCenterY": 360,
+    "tags": [
+      "ecosystem",
+      "tundra",
+      "arctic",
+      "cold"
+    ]
+  },
+  {
+    "name": "Polar Ice",
+    "assetId": "44602ba5a5159fd4a3d4e6bf5075f00c",
+    "md5ext": "44602ba5a5159fd4a3d4e6bf5075f00c.jpg",
+    "dataFormat": "jpg",
+    "bitmapResolution": 2,
+    "rotationCenterX": 480,
+    "rotationCenterY": 360,
+    "tags": [
+      "ecosystem",
+      "polar-ice",
+      "arctic",
+      "sea-ice"
+    ]
+  },
+  {
+    "name": "Hot Desert",
+    "assetId": "f446e32952e94d5fdc5732689e2db784",
+    "md5ext": "f446e32952e94d5fdc5732689e2db784.jpg",
+    "dataFormat": "jpg",
+    "bitmapResolution": 2,
+    "rotationCenterX": 480,
+    "rotationCenterY": 360,
+    "tags": [
+      "ecosystem",
+      "hot-desert",
+      "dunes",
+      "sand"
+    ]
+  },
+  {
+    "name": "Savanna",
+    "assetId": "205ec400a8cd5d377d8cc34cece8c5e1",
+    "md5ext": "205ec400a8cd5d377d8cc34cece8c5e1.jpg",
+    "dataFormat": "jpg",
+    "bitmapResolution": 2,
+    "rotationCenterX": 480,
+    "rotationCenterY": 360,
+    "tags": [
+      "ecosystem",
+      "savanna",
+      "grassland",
+      "africa"
+    ]
+  },
+  {
+    "name": "Prairie",
+    "assetId": "22eed6861470bc5b2f206086992b002b",
+    "md5ext": "22eed6861470bc5b2f206086992b002b.jpg",
+    "dataFormat": "jpg",
+    "bitmapResolution": 2,
+    "rotationCenterX": 480,
+    "rotationCenterY": 360,
+    "tags": [
+      "ecosystem",
+      "prairie",
+      "grassland",
+      "meadow"
+    ]
+  },
+  {
+    "name": "Alpine Mountains",
+    "assetId": "d2c4bce58565ffdbad44682a9e78a7a3",
+    "md5ext": "d2c4bce58565ffdbad44682a9e78a7a3.jpg",
+    "dataFormat": "jpg",
+    "bitmapResolution": 2,
+    "rotationCenterX": 480,
+    "rotationCenterY": 360,
+    "tags": [
+      "ecosystem",
+      "alpine",
+      "mountains",
+      "snow"
+    ]
+  },
+  {
+    "name": "Freshwater Lake",
+    "assetId": "45e2e9ce5ed85b20e26042a7083fd9cf",
+    "md5ext": "45e2e9ce5ed85b20e26042a7083fd9cf.jpg",
+    "dataFormat": "jpg",
+    "bitmapResolution": 2,
+    "rotationCenterX": 480,
+    "rotationCenterY": 360,
+    "tags": [
+      "ecosystem",
+      "freshwater-lake",
+      "mountains",
+      "reflection"
+    ]
+  },
+  {
+    "name": "River",
+    "assetId": "27762d7610e0818a545e40ae9147183c",
+    "md5ext": "27762d7610e0818a545e40ae9147183c.jpg",
+    "dataFormat": "jpg",
+    "bitmapResolution": 2,
+    "rotationCenterX": 480,
+    "rotationCenterY": 360,
+    "tags": [
+      "ecosystem",
+      "river",
+      "rapids",
+      "stream"
+    ]
+  },
+  {
+    "name": "Wetland",
+    "assetId": "d3d410371571e9caff51cb29283a9923",
+    "md5ext": "d3d410371571e9caff51cb29283a9923.jpg",
+    "dataFormat": "jpg",
+    "bitmapResolution": 2,
+    "rotationCenterX": 480,
+    "rotationCenterY": 360,
+    "tags": [
+      "ecosystem",
+      "wetland",
+      "marsh",
+      "reeds"
+    ]
+  },
+  {
+    "name": "Mangrove",
+    "assetId": "787e7d44b717396ffd2a5d704012772d",
+    "md5ext": "787e7d44b717396ffd2a5d704012772d.jpg",
+    "dataFormat": "jpg",
+    "bitmapResolution": 2,
+    "rotationCenterX": 480,
+    "rotationCenterY": 360,
+    "tags": [
+      "ecosystem",
+      "mangrove",
+      "swamp",
+      "coast"
+    ]
+  },
+  {
+    "name": "Coral Reef",
+    "assetId": "ac901373cd237dab56da685fd2beddb0",
+    "md5ext": "ac901373cd237dab56da685fd2beddb0.jpg",
+    "dataFormat": "jpg",
+    "bitmapResolution": 2,
+    "rotationCenterX": 480,
+    "rotationCenterY": 360,
+    "tags": [
+      "ecosystem",
+      "coral-reef",
+      "underwater",
+      "fish"
+    ]
+  },
+  {
+    "name": "Kelp Forest",
+    "assetId": "366126ddac81e5db1d0ad6b76ac029d5",
+    "md5ext": "366126ddac81e5db1d0ad6b76ac029d5.jpg",
+    "dataFormat": "jpg",
+    "bitmapResolution": 2,
+    "rotationCenterX": 480,
+    "rotationCenterY": 360,
+    "tags": [
+      "ecosystem",
+      "kelp-forest",
+      "underwater",
+      "ocean"
+    ]
+  },
+  {
+    "name": "Open Ocean",
+    "assetId": "4912b1c7305e55f9744377a0c0dee743",
+    "md5ext": "4912b1c7305e55f9744377a0c0dee743.jpg",
+    "dataFormat": "jpg",
+    "bitmapResolution": 2,
+    "rotationCenterX": 480,
+    "rotationCenterY": 360,
+    "tags": [
+      "ecosystem",
+      "open-ocean",
+      "sea",
+      "sunset"
+    ]
+  },
+  {
+    "name": "Rocky Seashore",
+    "assetId": "a95dc880a10186a2b210e1c16485224c",
+    "md5ext": "a95dc880a10186a2b210e1c16485224c.jpg",
+    "dataFormat": "jpg",
+    "bitmapResolution": 2,
+    "rotationCenterX": 480,
+    "rotationCenterY": 360,
+    "tags": [
+      "ecosystem",
+      "rocky-seashore",
+      "coast",
+      "sea-stacks"
+    ]
+  },
+  {
+    "name": "Cave",
+    "assetId": "483f3fd4d52861df9b2927ef83eaa949",
+    "md5ext": "483f3fd4d52861df9b2927ef83eaa949.jpg",
+    "dataFormat": "jpg",
+    "bitmapResolution": 2,
+    "rotationCenterX": 480,
+    "rotationCenterY": 360,
+    "tags": [
+      "ecosystem",
+      "cave",
+      "caverns",
+      "underground"
+    ]
+  },
+  {
+    "name": "Volcanic Land",
+    "assetId": "165855fea10ba841ecf150399b553791",
+    "md5ext": "165855fea10ba841ecf150399b553791.jpg",
+    "dataFormat": "jpg",
+    "bitmapResolution": 2,
+    "rotationCenterX": 480,
+    "rotationCenterY": 360,
+    "tags": [
+      "ecosystem",
+      "volcano",
+      "lava",
+      "crater"
+    ]
+  },
+  {
+    "name": "Chaparral",
+    "assetId": "d1f42da404f94ad82aedfa7926ae2eb5",
+    "md5ext": "d1f42da404f94ad82aedfa7926ae2eb5.jpg",
+    "dataFormat": "jpg",
+    "bitmapResolution": 2,
+    "rotationCenterX": 480,
+    "rotationCenterY": 360,
+    "tags": [
+      "ecosystem",
+      "chaparral",
+      "shrubland",
+      "hills"
+    ]
   }
 ]
