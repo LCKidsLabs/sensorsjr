@@ -1180,8 +1180,12 @@ class VirtualMachine extends EventEmitter {
      *     updated for a new locale (or empty if locale hasn't changed.)
      */
     setLocale (locale, messages) {
-        if (locale !== formatMessage.setup().locale) {
-            formatMessage.setup({locale: locale, translations: {[locale]: messages}});
+        // format-message starts in 'en' with no translations, so the first call must install the messages
+        // even when the locale is unchanged; otherwise every extension string logs "Translation ... is missing".
+        if (locale !== formatMessage.setup().locale || messages !== this._localeMessages) {
+            this._localeMessages = messages;
+            // format-message rewrites the entries it reads, so it gets a copy rather than the caller's object.
+            formatMessage.setup({locale: locale, translations: {[locale]: Object.assign({}, messages)}});
         }
         return this.extensionManager.refreshBlocks();
     }

@@ -1591,3 +1591,27 @@ test('clearFlyoutBlocks removes all of the flyout blocks', t => {
 
     t.end();
 });
+
+test('setLocale installs the messages for English on the first call, without missing-translation warnings', t => {
+    const formatMessage = require('format-message');
+    const vm = new VirtualMachine();
+    const warnings = [];
+    const originalWarn = console.warn;
+    console.warn = message => warnings.push(message);
+    return vm.setLocale('en', {'arcTest.setLocale.id': 'Translated'})
+        .then(() => {
+            const text = formatMessage({id: 'arcTest.setLocale.id', default: 'Default'});
+            console.warn = originalWarn;
+            t.equal(text, 'Translated');
+            t.same(warnings, []);
+            // the caller's messages object is left alone
+            const messages = {'arcTest.setLocale.id': 'Again'};
+            return vm.setLocale('en', messages).then(() => {
+                t.equal(formatMessage({id: 'arcTest.setLocale.id', default: 'Default'}), 'Again');
+                t.equal(messages['arcTest.setLocale.id'], 'Again');
+            });
+        })
+        .finally(() => {
+            console.warn = originalWarn;
+        });
+});
