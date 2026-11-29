@@ -4,7 +4,7 @@
  */
 
 const VERSION_URL = 'arrowcircuits-version.json';
-const DEFAULT_REPO = 'https://github.com/LCKidsLabs/sensors';
+const DEFAULT_REPO = 'https://github.com/LCKidsLabs/sensorsjr';
 const DEFAULT_BRANCH = 'arrowcircuits';
 
 const FALLBACK_SOURCE_URL = `${DEFAULT_REPO}/tree/${DEFAULT_BRANCH}`;

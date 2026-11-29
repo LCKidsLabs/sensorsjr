@@ -1,6 +1,6 @@
 # Arrow Sensors Junior (Arrow Circuits build of the Scratch editor)
 
-This is the `arrowcircuits` branch (the default branch) of the LCKidsLabs fork of the Scratch editor (https://github.com/LCKidsLabs/sensors), a rebranded fork of scratchfoundation/scratch-editor. It is based on upstream tag `v15.3.0`, commit `ba0da34a331ddf4dc0d2d713b8e0d8ec0486746e`.
+This is the `arrowcircuits` branch (the default branch) of the LCKidsLabs fork of the Scratch editor (https://github.com/LCKidsLabs/sensorsjr), a rebranded fork of scratchfoundation/scratch-editor. It is based on upstream tag `v15.3.0`, commit `ba0da34a331ddf4dc0d2d713b8e0d8ec0486746e`.
 
 It is served as static files at https://sensorsjr.arrowcircuits.com and is part of Arrow Circuits (portal repo `LCKidsLabs/arrowcircuits.com`). The commit that is deployed is always pushed to this public fork first.
 
@@ -9,8 +9,9 @@ Status: built and deployed 2026-11-28 (live commit `0eeb530`). Owner live test p
 ## Rename (2026-11-28)
 
 - This build was "Arrow Sensors" at sensors.arrowcircuits.com. It is now "Arrow Sensors Junior" at sensorsjr.arrowcircuits.com.
-- The BIPES build (`LCKidsLabs/BIPES`) took the name "Arrow Sensors" and the sensors host. User messages here that name that other editor (board busy, the setup page) now say Arrow Sensors.
+- The BIPES build (`LCKidsLabs/sensors`) took the name "Arrow Sensors" and the sensors host. User messages here that name that other editor (board busy, the setup page) now say Arrow Sensors.
 - Kept on purpose: the repo and branch names, the packages `arc-sensors-app` and `arc-library`, the extension id `arcSensors`, the folder `arc_sensors`, all message ids, and file names such as `arc-sensors-logo.svg`.
+- GitHub repo renamed 2026-11-28 from LCKidsLabs/sensors to LCKidsLabs/sensorsjr; the old URL now belongs to the BIPES build's repo. The local clone folder is still sensors.
 - The block category stays "Sensors" (it never said "Arrow Sensors"). The About credit line is unchanged.
 - The menu-bar wordmark text now reads Arrow Sensors Junior (viewBox widened from 1700 to 2240, icon art unchanged). This is provisional and easy to revert.
 

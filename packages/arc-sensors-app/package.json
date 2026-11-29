@@ -7,7 +7,7 @@
   "author": "Arrow Circuits",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/LCKidsLabs/sensors.git"
+    "url": "git+https://github.com/LCKidsLabs/sensorsjr.git"
   },
   "scripts": {
     "build": "cross-env NODE_ENV=production webpack && node scripts/copy-library.js && node scripts/check-no-phone-home.js",
