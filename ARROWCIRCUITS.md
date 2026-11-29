@@ -147,7 +147,7 @@ Node 24 only, in Podman, through the portal repo's `scripts\Invoke-SensorsNode.p
 
 ## Merging upstream
 
-1. Fetch the new release tag (from the portal repo): `scripts\Invoke-OrgGit.ps1 -C ..\sensors fetch --tags https://github.com/scratchfoundation/scratch-editor.git`.
+1. Fetch the new release tag (from the portal repo): `scripts\Invoke-OrgGit.ps1 -C ..\sensorsjr fetch --tags https://github.com/scratchfoundation/scratch-editor.git`.
 2. Merge the tag into `arrowcircuits` and resolve conflicts in the files listed under Upstream files touched.
 3. Rerun the build and the no-phone-home scan.
 4. Update the base tag and commit at the top of this file.
