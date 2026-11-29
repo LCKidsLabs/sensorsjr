@@ -551,7 +551,7 @@ const shot = async (page, name) => {
 };
 
 // sha-256 of the portal's wwwroot/images/logo.svg, which arc-icon.svg must equal byte for byte
-const ARC_ICON_SHA256 = 'b52ffde4d9e453977852a49b7121df4ed58da2026eccb2556077197ef8b1f983';
+const ARC_ICON_SHA256 = 'e16886a016a06e97159ca1235722ca2b6691660a9fe92a080bab7137819d1640';
 const BRAND_NAME = 'Arrow Sensors Junior';
 const CURRENT = () => dto(CURRENT_ID, 'My e2e project', 'E2ESprite');
 
@@ -649,6 +649,31 @@ const caseBrandLockup = async (browser, baseUrl) => {
             results.push(`${width}px ${m.text.w > 1 ? 'icon+text' : 'icon only'}`);
         }
         return results.join(', ');
+    } finally {
+        await context.close();
+    }
+};
+
+// The brand link is a plain link to the editor home: it never opens About on the way
+const caseBrandClick = async (browser, baseUrl) => {
+    const {context, page} = await open(browser, baseUrl, {signedIn: true, current: CURRENT()});
+    try {
+        await waitForEditor(page, 'My e2e project');
+        await page.getByRole('link', {name: BRAND_NAME, exact: true}).waitFor({timeout: 30000});
+        await page.evaluate(() => {
+            window.__arcStillHere = true;
+            window.sessionStorage.removeItem('arcAboutSeen');
+            new MutationObserver(() => {
+                if (document.querySelector('.arc-about-dialog')) window.sessionStorage.setItem('arcAboutSeen', '1');
+            }).observe(document.body, {childList: true, subtree: true});
+        });
+        await page.locator('#arc_brand').click();
+        await page.waitForFunction(() => window.__arcStillHere === undefined, null, {timeout: 30000});
+        await page.waitForLoadState('load');
+        assert(new URL(page.url()).pathname === '/', `brand click landed on ${page.url()}`);
+        assert(await page.locator('.arc-about-dialog').count() === 0, 'About opened after the brand click');
+        assert(await page.evaluate(() => window.sessionStorage.getItem('arcAboutSeen')) === null, 'About appeared during the brand click');
+        return 'brand click goes to / with no About dialog';
     } finally {
         await context.close();
     }
@@ -862,6 +887,47 @@ const caseStandaloneNavigation = async (browser, baseUrl) => {
     }
 };
 
+// The language picker on the standalone page, and the lockup text at a phone-ish width
+const caseStandaloneLanguage = async (browser, baseUrl) => {
+    const {context, page} = await openStandalonePage(browser, baseUrl, '?deck=getStarted&step=2&lang=fr');
+    try {
+        await page.waitForSelector('#tut-count');
+        const select = page.locator('#tut-lang');
+        const options = await select.locator('option').allTextContents();
+        assert(JSON.stringify(options) === JSON.stringify(['English', 'Español', 'Français', 'Русский']), `language options: ${options}`);
+        assert(await select.inputValue() === 'fr', 'the picker does not show the ?lang language');
+        assert(await select.getAttribute('aria-label') === 'Langue', 'the picker has no French label');
+        assert(await page.locator('#tut-nav').getAttribute('aria-label') === 'Étapes du tutoriel', 'step nav has no French label');
+        assert(await page.locator('#tut-count').textContent() === 'Étape 2 sur 5', 'French count is wrong');
+        await select.selectOption('ru');
+        assert(await page.locator('#tut-count').textContent() === 'Шаг 2 из 5', 'changing the language did not re-render');
+        assert(page.url().endsWith('?deck=getStarted&step=2&lang=ru'), `url is ${page.url()}`);
+        assert(await page.evaluate(() => document.documentElement.lang) === 'ru', 'html lang did not follow');
+        assert(await select.evaluate(s => document.activeElement === s), 'focus left the language picker');
+        await page.emulateMedia({media: 'print'});
+        assert(!await select.isVisible(), 'the language picker shows in print');
+        await page.emulateMedia({media: 'screen'});
+
+        // 520 px wide: the lockup text stays; 360 px: it collapses
+        await page.setViewportSize({width: 520, height: 760});
+        assert(await page.locator('#arc_brand .arc-brand-text').evaluate(t => t.getBoundingClientRect().width > 50), 'lockup text is hidden at 520');
+        await page.setViewportSize({width: 360, height: 760});
+        assert(await page.locator('#arc_brand .arc-brand-text').evaluate(t => t.getBoundingClientRect().width <= 1), 'lockup text shows at 360');
+
+        // no ?lang: the browser language, when it is one of the four
+        const spanish = await browser.newContext({locale: 'es-MX'});
+        const spage = await spanish.newPage();
+        await spage.goto(`${baseUrl}tutorial.html?deck=getStarted`);
+        await spage.waitForSelector('#tut-count');
+        assert(await spage.locator('#tut-count').textContent() === 'Paso 1 de 5', 'es-MX browser did not give Spanish');
+        assert(spage.url().endsWith('lang=es'), `url is ${spage.url()}`);
+        await spanish.close();
+        return 'options, ?lang default, re-render, replaceState, print, 520/360 lockup, navigator default';
+    } finally {
+        await context.close();
+    }
+};
+
 // Acceptance check 9
 const caseStandalonePrint = async (browser, baseUrl) => {
     const {context, page} = await openStandalonePage(browser, baseUrl, '?deck=getStarted&step=2');
@@ -967,10 +1033,12 @@ const main = async () => {
             await run('(h) tutorial deep link: the trafficLight deck opens at step 1 with its photo', () => caseTrafficLightTutorial(browser, baseUrl));
             await run('(i) new sprites: Paint and the library load their assets', () => caseNewSprites(browser, baseUrl));
             await run('(j) brand lockup: icon and text, colours, icon bytes, link, narrow collapse', () => caseBrandLockup(browser, baseUrl));
+            await run('(j2) brand click: plain link to /, no About dialog', () => caseBrandClick(browser, baseUrl));
             await run('(k) tutorials pop-out: button, popup on the same deck and step, panel closes, window reused', () => casePopout(browser, baseUrl));
             await run('(l) pop-out fallbacks: new tab, synthetic link, panel stays when nothing opens', () => casePopoutFallbacks(browser, baseUrl));
             await run('(m) standalone page: direct open, reload, bookmark, clamping, picker', () => caseStandalonePage(browser, baseUrl));
             await run('(n) standalone page: buttons, arrow keys, replaceState, end disabling', () => caseStandaloneNavigation(browser, baseUrl));
+            await run('(n2) standalone page: language picker, navigator default, 520 px lockup', () => caseStandaloneLanguage(browser, baseUrl));
             await run('(o) standalone page in print: all steps, lockup and title, no nav', () => caseStandalonePrint(browser, baseUrl));
             await run('(p) no missing-translation warnings from the Sensors blocks', () => caseNoMissingTranslations(browser, baseUrl));
         }

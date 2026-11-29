@@ -78,3 +78,6 @@ TRADEMARK text eol=lf
 # Use CRLF for Windows-specific file types
 *.bat text eol=crlf
 *.cmd text eol=crlf
+
+# Byte-identical to the portal logo (LF); the e2e check hashes it
+packages/scratch-gui/src/components/menu-bar/arc-icon.svg -text

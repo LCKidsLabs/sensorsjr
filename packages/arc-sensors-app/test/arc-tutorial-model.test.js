@@ -42,3 +42,24 @@ describe('helpers', () => {
         expect(fill('Step {x}', {})).toBe('Step {x}');
     });
 });
+
+describe('language picker', () => {
+    const {LANGUAGES, LANGUAGE_NAMES, detectLanguage} = require('../src/tutorial-model');
+
+    test('every language has its own name', () => {
+        expect(LANGUAGES.map(l => LANGUAGE_NAMES[l])).toEqual(['English', 'Español', 'Français', 'Русский']);
+    });
+
+    test('the browser language picks one of the four, else English', () => {
+        expect(detectLanguage('es-MX')).toBe('es');
+        expect(detectLanguage('FR')).toBe('fr');
+        expect(detectLanguage('ru-RU')).toBe('ru');
+        expect(detectLanguage('de-DE')).toBe('en');
+        expect(detectLanguage(undefined)).toBe('en');
+    });
+
+    test('?lang beats the browser default', () => {
+        expect(parseParams('?deck=getStarted&lang=fr', ids, count, detectLanguage('es')).lang).toBe('fr');
+        expect(parseParams('?deck=getStarted', ids, count, detectLanguage('es')).lang).toBe('es');
+    });
+});

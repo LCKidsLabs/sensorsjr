@@ -42,15 +42,6 @@
 .inactive {
     opacity: 0;
 }
-.scratch-logo {
-    height:  1.6rem;
-    vertical-align: middle;
-}
-
-.scratch-logo.clickable {
-    cursor: pointer;
-}
-
 .menu-bar-item {
     display: flex;
     padding: 0 0.25rem;

@@ -4,6 +4,12 @@ const LANGUAGES = ['en', 'es', 'fr', 'ru'];
 
 const normalizeLanguage = lang => (LANGUAGES.indexOf(lang) === -1 ? 'en' : lang);
 
+// Each language's own name, for the language picker.
+const LANGUAGE_NAMES = {en: 'English', es: 'Español', fr: 'Français', ru: 'Русский'};
+
+// The browser's language ("es-MX") as one of the four, or English.
+const detectLanguage = navigatorLanguage => normalizeLanguage(String(navigatorLanguage || '').slice(0, 2).toLowerCase());
+
 // A step number from the URL, as a whole number between 1 and total (1 when it is missing or not a number).
 const clampStep = (value, total) => {
     const n = parseInt(value, 10);
@@ -33,4 +39,4 @@ const fill = (template, values) => String(template).replace(/\{(\w+)\}/g, (all, 
     Object.prototype.hasOwnProperty.call(values, key) ? values[key] : all
 ));
 
-module.exports = {LANGUAGES, normalizeLanguage, clampStep, parseParams, buildSearch, fill};
+module.exports = {LANGUAGES, LANGUAGE_NAMES, detectLanguage, normalizeLanguage, clampStep, parseParams, buildSearch, fill};

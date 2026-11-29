@@ -5,7 +5,7 @@ import deckMessages from '../../scratch-gui/src/lib/arc-l10n/decks.json';
 import tutorialMessages from '../../scratch-gui/src/lib/arc-l10n/tutorial.json';
 import brandIcon from '../../scratch-gui/src/components/menu-bar/arc-icon.svg';
 
-const {parseParams, buildSearch, fill} = require('./tutorial-model');
+const {LANGUAGES, LANGUAGE_NAMES, detectLanguage, parseParams, buildSearch, fill} = require('./tutorial-model');
 
 const BRAND = 'Arrow Sensors Junior';
 
@@ -34,29 +34,44 @@ const el = (tag, props, children) => {
     return node;
 };
 
-const brand = () => {
+const params = parseParams(window.location.search, deckIds, id => stepsOf(id).length, detectLanguage(window.navigator.language));
+const {deck} = params;
+let {step, lang} = params;
+
+const root = document.getElementById('tut-root');
+// The arrow-key handler of the deck on screen; null on the picker.
+let stepBy = null;
+
+const header = () => {
     const a = el('a', {
         id: 'arc_brand', 'class': 'arc-brand', 'href': '/', 'aria-label': BRAND, 'title': `${BRAND} home`
     }, [
         el('img', {'class': 'arc-brand-icon', 'src': brandIcon, 'alt': '', 'width': '32', 'height': '32'}),
         el('span', {'class': 'arc-brand-text', 'text': BRAND})
     ]);
-    return el('header', {}, [a]);
+    const label = ui('arc.tutorialPage.language', lang);
+    const select = el('select', {id: 'tut-lang', 'aria-label': label, 'title': label},
+        LANGUAGES.map(code => {
+            const option = el('option', {value: code, text: LANGUAGE_NAMES[code]});
+            if (code === lang) option.selected = true;
+            return option;
+        }));
+    select.addEventListener('change', () => {
+        lang = select.value;
+        render();
+        document.getElementById('tut-lang').focus();
+    });
+    return el('header', {}, [a, select]);
 };
-
-const root = document.getElementById('tut-root');
-const params = parseParams(window.location.search, deckIds, id => stepsOf(id).length, 'en');
-let {step} = params;
-const {deck, lang} = params;
-document.documentElement.lang = lang;
 
 const renderPicker = () => {
     const title = ui('arc.tutorialPage.choose', lang);
     document.title = `${title} - ${BRAND}`;
+    window.history.replaceState(null, '', `${window.location.pathname}?lang=${lang}`);
     const list = el('ul', {'class': 'picker'}, deckIds.map(id => el('li', {}, [
         el('a', {href: `?deck=${encodeURIComponent(id)}&lang=${lang}`, text: textOf(decks[id].name, lang)})
     ])));
-    root.append(brand(), el('div', {'class': 'page'}, [
+    root.append(header(), el('div', {'class': 'page'}, [
         el('h1', {id: 'tut-title', text: title}),
         el('main', {}, [list])
     ]));
@@ -80,7 +95,7 @@ const renderDeck = () => {
     const count = el('span', {id: 'tut-count', 'aria-live': 'polite'});
     const next = el('button', {type: 'button', id: 'tut-next', text: ui('arc.tutorialPage.next', lang)});
     const print = el('button', {type: 'button', id: 'tut-print', text: ui('arc.tutorialPage.print', lang)});
-    const nav = el('nav', {id: 'tut-nav'}, [prev, count, next, print]);
+    const nav = el('nav', {id: 'tut-nav', 'aria-label': ui('arc.tutorialPage.steps', lang)}, [prev, count, next, print]);
 
     const show = () => {
         sections.forEach((section, i) => {
@@ -109,13 +124,9 @@ const renderDeck = () => {
     prev.addEventListener('click', () => go(-1));
     next.addEventListener('click', () => go(1));
     print.addEventListener('click', () => window.print());
-    document.addEventListener('keydown', e => {
-        if (e.altKey || e.ctrlKey || e.metaKey) return;
-        if (e.key === 'ArrowLeft') go(-1);
-        else if (e.key === 'ArrowRight') go(1);
-    });
+    stepBy = go;
 
-    root.append(brand(), el('div', {'class': 'page'}, [
+    root.append(header(), el('div', {'class': 'page'}, [
         el('h1', {id: 'tut-title', text: name}),
         el('main', {}, sections),
         nav
@@ -123,5 +134,25 @@ const renderDeck = () => {
     show();
 };
 
-if (deck) renderDeck();
-else renderPicker();
+// One keyboard handler for the life of the page; it follows whichever deck is on screen.
+document.addEventListener('keydown', e => {
+    if (!stepBy || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.target && e.target.tagName === 'SELECT') return;
+    if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        stepBy(-1);
+    } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        stepBy(1);
+    }
+});
+
+const render = () => {
+    document.documentElement.lang = lang;
+    stepBy = null;
+    root.textContent = '';
+    if (deck) renderDeck();
+    else renderPicker();
+};
+
+render();
