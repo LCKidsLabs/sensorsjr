@@ -1,5 +1,5 @@
 import PropTypes from 'prop-types';
-import React, {Fragment, useEffect} from 'react';
+import React, {Fragment, useCallback, useEffect} from 'react';
 import classNames from 'classnames';
 import {FormattedMessage, defineMessages, useIntl} from 'react-intl';
 import Draggable from 'react-draggable';
@@ -19,6 +19,7 @@ import {translateVideo} from '../../lib/libraries/decks/translate-video.js';
 import {translateImage} from '../../lib/libraries/decks/translate-image.js';
 
 import {KEY} from '../../lib/navigation-keys.js';
+import {openStandalone, standaloneUrl} from '../../lib/arc-tutorial-popout.js';
 
 const labelMap = defineMessages({
     tutorialsIcon: {
@@ -60,13 +61,30 @@ const labelMap = defineMessages({
         id: 'gui.cards.nextStepButton',
         defaultMessage: 'Next step',
         description: 'Title for button to go to next step in how-to card'
+    },
+    popout: {
+        id: 'arc.cards.popout',
+        defaultMessage: 'Open in a new window',
+        description: 'Title for button to open the how-to in its own window'
     }
 });
 
-const CardHeader = ({onCloseCards, onShrinkExpandCards, onShowAll, totalSteps, step, expanded}) => {
+// Bootstrap Icons 1.11.3 (MIT) box-arrow-up-right, the two paths copied as they are in the icon file.
+/* eslint-disable @stylistic/max-len */
+const BOX_ARROW_BOX = 'M8.636 3.5a.5.5 0 0 0-.5-.5H1.5A1.5 1.5 0 0 0 0 4.5v10A1.5 1.5 0 0 0 1.5 16h10a1.5 1.5 0 0 0 1.5-1.5V7.864a.5.5 0 0 0-1 0V14.5a.5.5 0 0 1-.5.5h-10a.5.5 0 0 1-.5-.5v-10a.5.5 0 0 1 .5-.5h6.636a.5.5 0 0 0 .5-.5';
+const BOX_ARROW_ARROW = 'M16 .5a.5.5 0 0 0-.5-.5h-5a.5.5 0 0 0 0 1h3.793L6.146 9.146a.5.5 0 1 0 .708.708L15 1.707V5.5a.5.5 0 0 0 1 0z';
+/* eslint-enable @stylistic/max-len */
+
+const CardHeader = ({
+    deckId, locale, onCloseCards, onShrinkExpandCards, onShowAll, totalSteps, step, expanded
+}) => {
     const intl = useIntl();
     const headerClassName = expanded ? styles.headerButtons :
         classNames(styles.headerButtons, styles.headerButtonsHidden);
+    const popoutLabel = intl.formatMessage(labelMap.popout);
+    const handlePopout = useCallback(() => {
+        if (openStandalone(standaloneUrl(deckId, step + 1, locale))) onCloseCards();
+    }, [deckId, step, locale, onCloseCards]);
 
     return (<div className={headerClassName}>
         <button
@@ -96,6 +114,33 @@ const CardHeader = ({onCloseCards, onShrinkExpandCards, onShowAll, totalSteps, s
             </div>
         ) : null}
         <div className={styles.headerButtonsRight}>
+            <button
+                type="button"
+                id="arc_tut_popout"
+                className={classNames(styles.shrinkExpandButton, 'arc-tut-icon', 'arc-tut-popout')}
+                title={popoutLabel}
+                aria-label={popoutLabel}
+                onClick={handlePopout}
+            >
+                <svg
+                    viewBox="0 0 16 16"
+                    width="16"
+                    height="16"
+                    fill="currentColor"
+                    aria-hidden="true"
+                    focusable="false"
+                >
+                    <path
+                        fillRule="evenodd"
+                        d={BOX_ARROW_BOX}
+                    />
+                    <path
+                        fillRule="evenodd"
+                        d={BOX_ARROW_ARROW}
+                    />
+                </svg>
+                <span className="arc-tut-popout-label">{popoutLabel}</span>
+            </button>
             <button
                 className={styles.shrinkExpandButton}
                 onClick={onShrinkExpandCards}
@@ -211,7 +256,9 @@ NextPrevButtons.propTypes = {
     onPrevStep: PropTypes.func
 };
 CardHeader.propTypes = {
+    deckId: PropTypes.string,
     expanded: PropTypes.bool.isRequired,
+    locale: PropTypes.string,
     onCloseCards: PropTypes.func.isRequired,
     onShowAll: PropTypes.func.isRequired,
     onShrinkExpandCards: PropTypes.func.isRequired,
@@ -415,6 +462,8 @@ const Cards = props => {
                 <div className={styles.cardContainer}>
                     <div className={styles.card}>
                         <CardHeader
+                            deckId={content[activeDeckId].urlId || activeDeckId}
+                            locale={locale}
                             expanded={expanded}
                             step={step}
                             totalSteps={steps.length}

@@ -66,7 +66,7 @@ import remixIcon from './icon--remix.svg';
 import dropdownCaret from './dropdown-caret.svg';
 import debugIcon from '../debug-modal/icons/icon--debug.svg';
 
-import arcLogo from './arc-sensors-logo.svg';
+import arcIcon from './arc-icon.svg';
 
 import sharedMessages from '../../lib/shared-messages';
 
@@ -96,14 +96,7 @@ const ariaMessages = defineMessages({
     }
 });
 
-const scratchLogo = arcLogo;
-const scratchLogoAndroid = arcLogo;
-const ninetiesLogo = arcLogo;
-const catLogo = arcLogo;
-const prehistoricLogo = arcLogo;
-const oldtimeyLogo = arcLogo;
-
-const getScratchLogo = platform => (platform === PLATFORM.ANDROID ? scratchLogoAndroid : scratchLogo);
+const scratchLogo = arcIcon;
 
 const MenuBarItemTooltip = ({
     children,
@@ -233,19 +226,6 @@ class MenuBar extends React.Component {
                 document.documentElement.style.height = '';
             }
 
-            // Change logo for modes
-            if (mode === '1990') {
-                document.getElementById('logo_img').src = ninetiesLogo;
-            } else if (mode === '2020') {
-                document.getElementById('logo_img').src = catLogo;
-            } else if (mode === '1920') {
-                document.getElementById('logo_img').src = oldtimeyLogo;
-            } else if (mode === '220022BC') {
-                document.getElementById('logo_img').src = prehistoricLogo;
-            } else {
-                document.getElementById('logo_img').src = getScratchLogo(this.props.platform);
-            }
-
             this.props.onSetTimeTravelMode(mode);
         };
     }
@@ -335,21 +315,24 @@ class MenuBar extends React.Component {
             >
                 <div className={styles.mainMenu}>
                     <div className={styles.fileGroup}>
-                        <button
-                            aria-label={this.props.intl.formatMessage(ariaMessages.home)}
-                            className={classNames(styles.menuBarItem)}
+                        <a
+                            id="arc_brand"
+                            className="arc-brand"
+                            href="/"
+                            aria-label="Arrow Sensors Junior"
+                            title="Arrow Sensors Junior home"
                             onClick={this.props.onClickLogo}
                         >
                             <img
-                                id="logo_img"
-                                alt="Arrow Sensors Junior"
-                                className={classNames(styles.scratchLogo, {
-                                    [styles.clickable]: typeof this.props.onClickLogo !== 'undefined'
-                                })}
+                                className="arc-brand-icon"
+                                src={this.props.logo}
+                                alt=""
+                                width="32"
+                                height="32"
                                 draggable={false}
-                                src={getScratchLogo(this.props.platform)}
                             />
-                        </button>
+                            <span className="arc-brand-text">{'Arrow Sensors Junior'}</span>
+                        </a>
                         {(this.props.canChangeColorMode || this.props.canChangeLanguage || this.props.canChangeTheme) &&
                         (<SettingsMenu
                             canChangeLanguage={this.props.canChangeLanguage}

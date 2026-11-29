@@ -56,9 +56,9 @@ describe('Menu bar settings', () => {
 
     test('Logo should be clickable', async () => {
         await loadUri(uri);
-        await clickXpath('//img[@alt="Scratch"]');
+        await clickXpath('//a[@id="arc_brand"]');
         const currentUrl = await driver.getCurrentUrl();
-        await expect(currentUrl).toEqual('https://scratch.mit.edu/');
+        await expect(new URL(currentUrl).pathname).toEqual('/');
     });
 
     test('(GH#4064) Project name should be editable', async () => {

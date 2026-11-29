@@ -319,3 +319,17 @@ body .card-container {
 .hidden {
     display: none;
 }
+
+/* Pop-out button: fixed global names so tests and the standalone page's docs can find it. */
+:global(.arc-tut-popout) svg {
+    margin-bottom: 2px;
+}
+
+:global(.arc-tut-popout-label) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}

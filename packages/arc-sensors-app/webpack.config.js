@@ -71,12 +71,17 @@ module.exports = {
     mode: 'production',
     target: 'web',
     devtool: 'source-map',
-    entry: {app: path.resolve(__dirname, 'src/index.js')},
+    entry: {
+        app: path.resolve(__dirname, 'src/index.js'),
+        // tutorial.html: one tutorial deck outside the editor (the editor's pop-out opens it)
+        tutorial: path.resolve(__dirname, 'src/tutorial.js')
+    },
     output: {
         path: path.resolve(__dirname, 'build'),
         filename: 'chunks/[name].[contenthash].js',
         chunkFilename: 'chunks/[name].[contenthash].js',
         publicPath: '',
+        assetModuleFilename: 'static/tutorial/[name].[hash][ext]',
         clean: true
     },
     externals: {
@@ -84,7 +89,15 @@ module.exports = {
     },
     module: {
         rules: [
-            {test: /\.css$/, use: ['style-loader', 'css-loader']}
+            {test: /\.css$/, use: ['style-loader', 'css-loader']},
+            {
+                // the tutorial page reads the editor's deck list (JSX) from scratch-gui's source
+                test: /\.jsx$/,
+                include: path.resolve(__dirname, '../scratch-gui/src'),
+                loader: 'babel-loader',
+                options: {babelrc: false, configFile: false, presets: ['@babel/preset-env', '@babel/preset-react']}
+            },
+            {test: /\.(svg|png|jpe?g)$/, include: path.resolve(__dirname, '../scratch-gui/src'), type: 'asset'}
         ]
     },
     optimization: {splitChunks: false, runtimeChunk: false},
@@ -93,12 +106,22 @@ module.exports = {
         new CopyGuiDistPlugin(),
         new HtmlWebpackPlugin({
             template: path.resolve(__dirname, 'src/index.html'),
+            chunks: ['app'],
             filename: 'index.html',
             title: 'Arrow Sensors Junior',
             favicon: path.resolve(__dirname, 'src/favicon.svg'),
             inject: 'body',
             scriptLoading: 'blocking',
             templateParameters: {guiScript: guiFileName}
+        }),
+        new HtmlWebpackPlugin({
+            template: path.resolve(__dirname, 'src/tutorial.html'),
+            chunks: ['tutorial'],
+            filename: 'tutorial.html',
+            title: 'Arrow Sensors Junior tutorials',
+            favicon: path.resolve(__dirname, 'src/favicon.svg'),
+            inject: 'body',
+            scriptLoading: 'blocking'
         })
     ]
 };

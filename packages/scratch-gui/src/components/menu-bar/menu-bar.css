@@ -236,3 +236,47 @@
         margin-right: 0;
     }
 }
+
+/* Brand lockup: the Arrow Circuits icon and the editor name, one link to the editor's home. */
+:global(.arc-brand) {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 40px;
+    padding: 0 8px;
+    border-radius: 8px;
+    color: #fff;
+    text-decoration: none;
+    font: 600 20px/1 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    white-space: nowrap;
+}
+
+:global(.arc-brand:hover) {
+    background: rgba(255, 255, 255, .18);
+}
+
+:global(.arc-brand:focus-visible) {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+}
+
+:global(.arc-brand-icon) {
+    width: 32px;
+    height: 32px;
+    flex: none;
+    background: #fff;
+    border-radius: 6px;
+    padding: 2px;
+    box-sizing: border-box;
+}
+
+@media (max-width: 720px) {
+    :global(.arc-brand-text) {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+    }
+}

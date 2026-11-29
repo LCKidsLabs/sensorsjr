@@ -1,0 +1,38 @@
+{
+  "en": {
+    "arc.cards.popout": "Open in a new window",
+    "arc.tutorialPage.prev": "Previous step",
+    "arc.tutorialPage.next": "Next step",
+    "arc.tutorialPage.print": "Print",
+    "arc.tutorialPage.count": "Step {step} of {total}",
+    "arc.tutorialPage.choose": "Choose a tutorial",
+    "arc.tutorialPage.stepNumber": "Step {step}"
+  },
+  "es": {
+    "arc.cards.popout": "Abrir en una ventana nueva",
+    "arc.tutorialPage.prev": "Paso anterior",
+    "arc.tutorialPage.next": "Paso siguiente",
+    "arc.tutorialPage.print": "Imprimir",
+    "arc.tutorialPage.count": "Paso {step} de {total}",
+    "arc.tutorialPage.choose": "Elige un tutorial",
+    "arc.tutorialPage.stepNumber": "Paso {step}"
+  },
+  "fr": {
+    "arc.cards.popout": "Ouvrir dans une nouvelle fenêtre",
+    "arc.tutorialPage.prev": "Étape précédente",
+    "arc.tutorialPage.next": "Étape suivante",
+    "arc.tutorialPage.print": "Imprimer",
+    "arc.tutorialPage.count": "Étape {step} sur {total}",
+    "arc.tutorialPage.choose": "Choisissez un tutoriel",
+    "arc.tutorialPage.stepNumber": "Étape {step}"
+  },
+  "ru": {
+    "arc.cards.popout": "Открыть в новом окне",
+    "arc.tutorialPage.prev": "Предыдущий шаг",
+    "arc.tutorialPage.next": "Следующий шаг",
+    "arc.tutorialPage.print": "Печать",
+    "arc.tutorialPage.count": "Шаг {step} из {total}",
+    "arc.tutorialPage.choose": "Выберите урок",
+    "arc.tutorialPage.stepNumber": "Шаг {step}"
+  }
+}

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="google" value="notranslate">
+    <title><%= htmlWebpackPlugin.options.title %></title>
+    <style>
+      * { box-sizing: border-box; }
+      html, body { margin: 0; }
+      body { background: #fff; color: #1b1b1f; font: 400 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+      header { background: #855cd6; padding: 4px 16px; }
+      .arc-brand { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 8px; border-radius: 8px; color: #fff; text-decoration: none; font: 600 20px/1 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; white-space: nowrap; }
+      .arc-brand:hover { background: rgba(255, 255, 255, .18); }
+      .arc-brand:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+      .arc-brand-icon { width: 32px; height: 32px; flex: none; background: #fff; border-radius: 6px; padding: 2px; }
+      @media (max-width: 720px) {
+        .arc-brand-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+      }
+      .page { max-width: 720px; margin: 0 auto; padding: 16px; }
+      h1 { font-size: 1.5rem; line-height: 1.25; margin: 8px 0 16px; }
+      .tut-step img { display: block; max-width: 100%; height: auto; margin: 0 auto 12px; }
+      .tut-step h2 { font-size: 1rem; margin: 0 0 8px; color: #4b3a7a; }
+      .tut-step p { margin: 0 0 16px; font-size: 1.1rem; }
+      #tut-nav { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
+      #tut-nav button { font: inherit; min-height: 40px; padding: 0 16px; border-radius: 8px; border: 2px solid #6b46c1; background: #fff; color: #4b2f94; cursor: pointer; }
+      #tut-nav button:hover:not(:disabled) { background: #f0eafc; }
+      #tut-nav button:disabled { opacity: .45; cursor: default; }
+      #tut-nav button:focus-visible { outline: 2px solid #4b2f94; outline-offset: 2px; }
+      .picker { list-style: none; padding: 0; margin: 0; }
+      .picker li { margin: 0 0 8px; }
+      .picker a { color: #4b2f94; font-size: 1.1rem; }
+      @media print {
+        body { color: #000; background: #fff; font-size: 12pt; }
+        #tut-nav { display: none !important; }
+        .tut-step[hidden] { display: block !important; }
+        .tut-step { break-inside: avoid; margin-bottom: 16pt; }
+        .tut-step img { max-width: 100%; }
+        header { background: #fff; border-bottom: 1px solid #000; }
+        .arc-brand { color: #000; }
+        .arc-brand-icon { border: 1px solid #000; }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="tut-root"></div>
+  </body>
+</html>
