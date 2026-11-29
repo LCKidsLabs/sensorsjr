@@ -32,6 +32,20 @@ describe('arc-storage', () => {
         expect(storage.getLibraryAssetUrl('abc', 'SVG')).toBe('library/abc.svg');
     });
 
+    test('web-store URLs are absolute against the page, so the asset worker (chunks/*.js) cannot misresolve them', () => {
+        const storage = createArcStorage({
+            ScratchStorage: FakeStorage, buildDefaultProject: defaults, baseUrl: 'https://sensorsjr.example/'
+        });
+        const [library, music] = storage.scratchStorage.stores;
+        expect(library.getConfig({assetId: 'abc', dataFormat: 'svg'})).toBe('https://sensorsjr.example/library/abc.svg');
+        expect(music.getConfig({assetId: 'm', dataFormat: 'wav'}))
+            .toBe('https://sensorsjr.example/static/extension-assets/scratch3_music/m.wav');
+        // a worker at /chunks/x.js resolving a relative URL would get /chunks/library/abc.svg
+        expect(new URL('library/abc.svg', 'https://sensorsjr.example/chunks/x.js').pathname).toBe('/chunks/library/abc.svg');
+        expect(new URL(library.getConfig({assetId: 'abc', dataFormat: 'svg'}), 'https://sensorsjr.example/chunks/x.js').pathname)
+            .toBe('/library/abc.svg');
+    });
+
     test('portal asset store comes after the library and music stores and is skipped without a resolver', () => {
         const storage = createArcStorage({ScratchStorage: FakeStorage, buildDefaultProject: defaults});
         const stores = storage.scratchStorage.stores;

@@ -11,11 +11,18 @@ const LIBRARY_DIR = 'library';
 const getLibraryAssetUrl = (assetId, dataFormat) =>
     `${LIBRARY_DIR}/${assetId}.${String(dataFormat).toLowerCase()}`;
 
+// scratch-storage fetches assets in a Web Worker whose script is chunks/<name>.js, and a relative URL resolves
+// against that script, not the page (library/x.svg becomes chunks/library/x.svg, a 404). The URLs the web stores
+// return are therefore made absolute against the page first.
+const pageBase = () => (typeof document !== 'undefined' && document.baseURI ? document.baseURI : null);
+const absoluteUrl = (relative, base) => (base ? new URL(relative, base).href : relative);
+
 /**
- * @param {object} gui The scratch-gui standalone exports: {ScratchStorage, buildDefaultProject}.
+ * @param {object} gui The scratch-gui standalone exports: {ScratchStorage, buildDefaultProject}, plus an optional
+ *   baseUrl (default: the page's document.baseURI) that web-store URLs are resolved against.
  * @returns {object} A GUIStorage.
  */
-const createArcStorage = ({ScratchStorage, buildDefaultProject}) => {
+const createArcStorage = ({ScratchStorage, buildDefaultProject, baseUrl = pageBase()}) => {
     const scratchStorage = new ScratchStorage();
     let translator;
 
@@ -32,13 +39,13 @@ const createArcStorage = ({ScratchStorage, buildDefaultProject}) => {
 
     scratchStorage.addWebStore(
         [scratchStorage.AssetType.ImageVector, scratchStorage.AssetType.ImageBitmap, scratchStorage.AssetType.Sound],
-        asset => getLibraryAssetUrl(asset.assetId, asset.dataFormat)
+        asset => absoluteUrl(getLibraryAssetUrl(asset.assetId, asset.dataFormat), baseUrl)
     );
 
     // the music extension's samples
     scratchStorage.addWebStore(
         [scratchStorage.AssetType.Sound],
-        asset => `static/extension-assets/scratch3_music/${asset.assetId}.${asset.dataFormat}`
+        asset => absoluteUrl(`static/extension-assets/scratch3_music/${asset.assetId}.${asset.dataFormat}`, baseUrl)
     );
 
     // Portal project assets (owner copies, or a read-only view's copies), after the library store.

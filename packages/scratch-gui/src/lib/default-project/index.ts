@@ -1,5 +1,6 @@
 import projectData from './project-data';
 import {TranslatorFunction} from '../../gui-config';
+import {EMPTY_COSTUME_ID, EMPTY_COSTUME_SVG, EMPTY_SOUND_ID, emptySoundWav} from '../empty-assets';
 
 import beepWav from '!arraybuffer-loader!./105a3912842938bd11c7213942737619.wav?';
 import backdrop from '!raw-loader!./828487a219b08b21fb7e60c049b28d64.svg?';
@@ -41,6 +42,17 @@ const defaultProject = (translator?: TranslatorFunction) => {
         assetType: 'ImageVector',
         dataFormat: 'SVG',
         data: encoder.encode(costume1)
+    }, {
+        // What Paint (new sprite, costume or backdrop) starts from; see empty-assets.js.
+        id: EMPTY_COSTUME_ID,
+        assetType: 'ImageVector',
+        dataFormat: 'SVG',
+        data: encoder.encode(EMPTY_COSTUME_SVG)
+    }, {
+        id: EMPTY_SOUND_ID,
+        assetType: 'Sound',
+        dataFormat: 'WAV',
+        data: emptySoundWav()
     }];
 };
 

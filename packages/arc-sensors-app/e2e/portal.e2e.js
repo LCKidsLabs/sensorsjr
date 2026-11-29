@@ -493,6 +493,37 @@ const caseTrafficLightTutorial = async (browser, baseUrl) => {
     }
 };
 
+const caseNewSprites = async (browser, baseUrl) => {
+    // Library assets are fetched by a worker at chunks/*.js; a page-relative URL would 404 there (a "?" sprite).
+    const current = dto(CURRENT_ID, 'My e2e project', 'E2ESprite');
+    const {context, page} = await open(browser, baseUrl, {signedIn: true, current});
+    const bad = [];
+    page.on('response', r => {
+        const u = new URL(r.url());
+        if (u.origin === new URL(baseUrl).origin && r.status() >= 400 && /\.(svg|wav|png)$/.test(u.pathname)) bad.push(`${r.status()} ${u.pathname}`);
+    });
+    try {
+        await waitForEditor(page, 'My e2e project');
+        const addMenu = '[class*="sprite-selector_add-button"] [class*="action-menu_main-button"]';
+        const spriteNames = () => page.evaluate(() => Array.from(document.querySelectorAll('[class*="sprite-selector-item_sprite-name"]')).map(e => e.textContent));
+        const pick = async (label, expectedName) => {
+            await page.locator(addMenu).first().hover();
+            await sleep(500);
+            await page.locator(`[class*="action-menu_more-buttons"] button[aria-label="${label}"]`).first().click({force: true});
+            await waitUntil(async () => (await spriteNames()).length > 1 && (!expectedName || (await spriteNames()).includes(expectedName)), 15000, `a new sprite from ${label}`);
+        };
+        await pick('Paint', 'Sprite1');
+        await page.locator(addMenu).first().click();
+        await page.locator('[class*="library-item_library-item"]').nth(1).click({timeout: 15000});
+        await waitUntil(async () => (await spriteNames()).length === 3, 15000, 'the library sprite');
+        await sleep(2000);
+        assert(bad.length === 0, `asset requests failed: ${bad.join(', ')}`);
+        return 'Paint and library sprites load with no 4xx asset requests';
+    } finally {
+        await context.close();
+    }
+};
+
 const caseLive = async (browser, baseUrl) => {
     const response = await fetch(baseUrl);
     assert(response.ok, `${baseUrl} answered ${response.status}`);
@@ -556,6 +587,7 @@ const main = async () => {
             await run('(f) simulated board: panel shows, Board says simulated, block reads the slider', () => caseSimulatedBoard(browser, baseUrl));
             await run('(g) tutorial deep link: the getStarted deck opens at step 1', () => caseTutorialLink(browser, baseUrl));
             await run('(h) tutorial deep link: the trafficLight deck opens at step 1 with its photo', () => caseTrafficLightTutorial(browser, baseUrl));
+            await run('(i) new sprites: Paint and the library load their assets', () => caseNewSprites(browser, baseUrl));
         }
     } finally {
         await browser.close();
