@@ -84,11 +84,6 @@ const ariaMessages = defineMessages({
         defaultMessage: 'Debug',
         description: 'accessibility text for the debug button'
     },
-    home: {
-        id: 'gui.menuBar.home',
-        defaultMessage: 'Home',
-        description: 'accessibility text for the home button'
-    },
     myStuff: {
         id: 'gui.menuBar.myStuff',
         defaultMessage: 'My Stuff',
@@ -321,7 +316,6 @@ class MenuBar extends React.Component {
                             href="/"
                             aria-label="Arrow Sensors Junior"
                             title="Arrow Sensors Junior home"
-                            onClick={this.props.onClickLogo}
                         >
                             <img
                                 className="arc-brand-icon"

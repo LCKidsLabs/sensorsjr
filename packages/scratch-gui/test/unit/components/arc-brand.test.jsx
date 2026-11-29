@@ -55,10 +55,11 @@ describe('Brand lockup in the menu bar', () => {
         expect(container.querySelector('#logo_img')).toBeNull();
     });
 
-    test('onClickLogo, when given, is called on click', () => {
+    test('a click is left to the browser: onClickLogo is not called and the link is not cancelled', () => {
         const onClickLogo = jest.fn();
         const {container} = render({onClickLogo});
-        fireEvent.click(container.querySelector('#arc_brand'));
-        expect(onClickLogo).toHaveBeenCalledTimes(1);
+        const proceeded = fireEvent.click(container.querySelector('#arc_brand'));
+        expect(onClickLogo).not.toHaveBeenCalled();
+        expect(proceeded).toBe(true);
     });
 });

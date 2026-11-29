@@ -69,7 +69,6 @@ const render = () => {
         isPlayerOnly: view.readOnly,
         projectTitle: view.projectTitle,
         onClickAbout: openAbout,
-        onClickLogo: openAbout,
         onShare: () => session && session.share(),
         onSeeCommunity: () => {},
         arcOnNew: () => session && session.newProject(),
